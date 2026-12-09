@@ -1,0 +1,3834 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GATE 2027 DA: Complete Notes, Examples &amp; Practice</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:auto;padding:1rem 1.2rem;line-height:1.6;color:#222}
+h1{border-bottom:3px solid #2b6cb0;padding-bottom:.3rem;margin-top:3rem}
+h2{color:#2b6cb0;border-bottom:1px solid #ddd;margin-top:2rem}
+table{border-collapse:collapse;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid #ccc;padding:.35rem .6rem;vertical-align:top}
+th{background:#eef4fb}
+code,pre{background:#f5f5f5;border-radius:4px}
+pre{padding:.7rem;overflow-x:auto}
+blockquote{border-left:4px solid #f0b429;background:#fffbea;margin:1rem 0;padding:.5rem 1rem}
+#TOC{background:#f7fafc;border:1px solid #e2e8f0;padding:.5rem 1.5rem;border-radius:6px}
+@media print{h1{page-break-before:always}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">GATE 2027 DA: Complete Notes, Examples &amp;
+Practice</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#gate-2027-data-science-artificial-intelligence-da" id="toc-gate-2027-data-science-artificial-intelligence-da">GATE 2027 —
+Data Science &amp; Artificial Intelligence (DA)</a>
+<ul>
+<li><a href="#complete-notes-worked-examples-pyq-pattern-questions-solutions" id="toc-complete-notes-worked-examples-pyq-pattern-questions-solutions">Complete
+Notes, Worked Examples, PYQ-Pattern Questions &amp; Solutions</a></li>
+</ul></li>
+<li><a href="#section-1-probability-statistics" id="toc-section-1-probability-statistics">Section 1 — Probability &amp;
+Statistics</a>
+<ul>
+<li><a href="#counting" id="toc-counting">1.1 Counting</a></li>
+<li><a href="#probability-basics" id="toc-probability-basics">1.2
+Probability basics</a></li>
+<li><a href="#random-variables-expectation-and-variance" id="toc-random-variables-expectation-and-variance">1.3 Random variables,
+expectation and variance</a></li>
+<li><a href="#standard-distributions-memorise-this-table" id="toc-standard-distributions-memorise-this-table">1.4 Standard
+distributions (memorise this table)</a></li>
+<li><a href="#sampling-clt-and-inference" id="toc-sampling-clt-and-inference">1.5 Sampling, CLT and
+inference</a></li>
+<li><a href="#traps-that-gate-likes-to-set" id="toc-traps-that-gate-likes-to-set">1.6 Traps that GATE likes to
+set</a></li>
+<li><a href="#worked-examples" id="toc-worked-examples">1.7 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions" id="toc-pyq-pattern-practice-questions">1.8 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-2-linear-algebra" id="toc-section-2-linear-algebra">Section 2 — Linear Algebra</a>
+<ul>
+<li><a href="#vector-spaces-and-subspaces" id="toc-vector-spaces-and-subspaces">2.1 Vector spaces and
+subspaces</a></li>
+<li><a href="#the-four-fundamental-subspaces-rank-and-nullity" id="toc-the-four-fundamental-subspaces-rank-and-nullity">2.2 The four
+fundamental subspaces, rank and nullity</a></li>
+<li><a href="#systems-of-linear-equations-ax-b" id="toc-systems-of-linear-equations-ax-b">2.3 Systems of linear
+equations: Ax = b</a></li>
+<li><a href="#determinants" id="toc-determinants">2.4
+Determinants</a></li>
+<li><a href="#eigenvalues-and-eigenvectors" id="toc-eigenvalues-and-eigenvectors">2.5 Eigenvalues and
+eigenvectors</a></li>
+<li><a href="#special-matrices" id="toc-special-matrices">2.6 Special
+matrices</a></li>
+<li><a href="#partitioned-block-matrices" id="toc-partitioned-block-matrices">2.7 Partitioned (block)
+matrices</a></li>
+<li><a href="#quadratic-forms" id="toc-quadratic-forms">2.8 Quadratic
+forms</a></li>
+<li><a href="#lu-decomposition" id="toc-lu-decomposition">2.9 LU
+decomposition</a></li>
+<li><a href="#singular-value-decomposition-svd" id="toc-singular-value-decomposition-svd">2.10 Singular value
+decomposition (SVD)</a></li>
+<li><a href="#worked-examples-1" id="toc-worked-examples-1">2.11 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-1" id="toc-pyq-pattern-practice-questions-1">2.12 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-3-calculus-optimization-single-variable" id="toc-section-3-calculus-optimization-single-variable">Section 3 —
+Calculus &amp; Optimization (single variable)</a>
+<ul>
+<li><a href="#limits" id="toc-limits">3.1 Limits</a></li>
+<li><a href="#continuity-and-differentiability" id="toc-continuity-and-differentiability">3.2 Continuity and
+differentiability</a></li>
+<li><a href="#derivatives-you-must-know" id="toc-derivatives-you-must-know">3.3 Derivatives you must
+know</a></li>
+<li><a href="#taylor-series" id="toc-taylor-series">3.4 Taylor
+series</a></li>
+<li><a href="#maxima-and-minima" id="toc-maxima-and-minima">3.5 Maxima
+and minima</a></li>
+<li><a href="#worked-examples-2" id="toc-worked-examples-2">3.6 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-2" id="toc-pyq-pattern-practice-questions-2">3.7 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-4-programming-python-data-structures-algorithms" id="toc-section-4-programming-python-data-structures-algorithms">Section
+4 — Programming (Python), Data Structures &amp; Algorithms</a>
+<ul>
+<li><a href="#python-essentials-that-gate-tests" id="toc-python-essentials-that-gate-tests">4.1 Python essentials that
+GATE tests</a></li>
+<li><a href="#complexity-basics" id="toc-complexity-basics">4.2
+Complexity basics</a></li>
+<li><a href="#stacks" id="toc-stacks">4.3 Stacks</a></li>
+<li><a href="#queues" id="toc-queues">4.4 Queues</a></li>
+<li><a href="#linked-lists" id="toc-linked-lists">4.5 Linked
+lists</a></li>
+<li><a href="#trees" id="toc-trees">4.6 Trees</a></li>
+<li><a href="#hash-tables" id="toc-hash-tables">4.7 Hash tables</a></li>
+<li><a href="#searching" id="toc-searching">4.8 Searching</a></li>
+<li><a href="#sorting" id="toc-sorting">4.9 Sorting</a></li>
+<li><a href="#graph-theory-basics" id="toc-graph-theory-basics">4.10
+Graph theory basics</a></li>
+<li><a href="#graph-traversals" id="toc-graph-traversals">4.11 Graph
+traversals</a></li>
+<li><a href="#shortest-paths" id="toc-shortest-paths">4.12 Shortest
+paths</a></li>
+<li><a href="#worked-examples-3" id="toc-worked-examples-3">4.13 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-3" id="toc-pyq-pattern-practice-questions-3">4.14 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-5-database-management-data-warehousing" id="toc-section-5-database-management-data-warehousing">Section 5 —
+Database Management &amp; Data Warehousing</a>
+<ul>
+<li><a href="#er-model" id="toc-er-model">5.1 ER model</a></li>
+<li><a href="#relational-model-and-keys" id="toc-relational-model-and-keys">5.2 Relational model and
+keys</a></li>
+<li><a href="#relational-algebra" id="toc-relational-algebra">5.3
+Relational algebra</a></li>
+<li><a href="#tuple-relational-calculus-trc" id="toc-tuple-relational-calculus-trc">5.4 Tuple relational calculus
+(TRC)</a></li>
+<li><a href="#sql" id="toc-sql">5.5 SQL</a></li>
+<li><a href="#functional-dependencies-and-normalisation" id="toc-functional-dependencies-and-normalisation">5.6 Functional
+dependencies and normalisation</a></li>
+<li><a href="#file-organisation-and-indexing" id="toc-file-organisation-and-indexing">5.7 File organisation and
+indexing</a></li>
+<li><a href="#data-preprocessing-and-transformation" id="toc-data-preprocessing-and-transformation">5.8 Data preprocessing
+and transformation</a></li>
+<li><a href="#data-warehousing" id="toc-data-warehousing">5.9 Data
+warehousing</a></li>
+<li><a href="#worked-examples-4" id="toc-worked-examples-4">5.10 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-4" id="toc-pyq-pattern-practice-questions-4">5.11 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-6-machine-learning" id="toc-section-6-machine-learning">Section 6 — Machine Learning</a>
+<ul>
+<li><a href="#the-setup" id="toc-the-setup">6.1 The setup</a></li>
+<li><a href="#simple-linear-regression" id="toc-simple-linear-regression">6.2 Simple linear regression</a></li>
+<li><a href="#multiple-linear-regression" id="toc-multiple-linear-regression">6.3 Multiple linear
+regression</a></li>
+<li><a href="#ridge-regression-l2-regularisation" id="toc-ridge-regression-l2-regularisation">6.4 Ridge regression (L2
+regularisation)</a></li>
+<li><a href="#logistic-regression" id="toc-logistic-regression">6.5
+Logistic regression</a></li>
+<li><a href="#k-nearest-neighbours-knn" id="toc-k-nearest-neighbours-knn">6.6 k-Nearest Neighbours
+(kNN)</a></li>
+<li><a href="#naive-bayes-classifier" id="toc-naive-bayes-classifier">6.7 Naive Bayes classifier</a></li>
+<li><a href="#linear-discriminant-analysis-lda" id="toc-linear-discriminant-analysis-lda">6.8 Linear Discriminant
+Analysis (LDA)</a></li>
+<li><a href="#support-vector-machine-svm" id="toc-support-vector-machine-svm">6.9 Support Vector Machine
+(SVM)</a></li>
+<li><a href="#decision-trees" id="toc-decision-trees">6.10 Decision
+trees</a></li>
+<li><a href="#biasvariance-trade-off" id="toc-biasvariance-trade-off">6.11 Bias–variance trade-off</a></li>
+<li><a href="#cross-validation" id="toc-cross-validation">6.12
+Cross-validation</a></li>
+<li><a href="#neural-networks-perceptron-mlp-and-feed-forward-networks" id="toc-neural-networks-perceptron-mlp-and-feed-forward-networks">6.13
+Neural networks: perceptron, MLP and feed-forward networks</a></li>
+<li><a href="#clustering" id="toc-clustering">6.14 Clustering</a></li>
+<li><a href="#principal-component-analysis-pca" id="toc-principal-component-analysis-pca">6.15 Principal Component
+Analysis (PCA)</a></li>
+<li><a href="#worked-examples-5" id="toc-worked-examples-5">6.16 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-5" id="toc-pyq-pattern-practice-questions-5">6.17 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+<li><a href="#section-7-artificial-intelligence" id="toc-section-7-artificial-intelligence">Section 7 — Artificial
+Intelligence</a>
+<ul>
+<li><a href="#search-problem-formulation" id="toc-search-problem-formulation">7.1 Search: problem
+formulation</a></li>
+<li><a href="#uninformed-blind-search" id="toc-uninformed-blind-search">7.2 Uninformed (blind) search</a></li>
+<li><a href="#informed-heuristic-search" id="toc-informed-heuristic-search">7.3 Informed (heuristic)
+search</a></li>
+<li><a href="#adversarial-search-games" id="toc-adversarial-search-games">7.4 Adversarial search
+(games)</a></li>
+<li><a href="#propositional-logic" id="toc-propositional-logic">7.5
+Propositional logic</a></li>
+<li><a href="#predicate-first-order-logic" id="toc-predicate-first-order-logic">7.6 Predicate (first-order)
+logic</a></li>
+<li><a href="#reasoning-under-uncertainty-bayesian-networks" id="toc-reasoning-under-uncertainty-bayesian-networks">7.7 Reasoning
+under uncertainty: Bayesian networks</a></li>
+<li><a href="#worked-examples-6" id="toc-worked-examples-6">7.8 Worked
+examples</a></li>
+<li><a href="#pyq-pattern-practice-questions-6" id="toc-pyq-pattern-practice-questions-6">7.9 PYQ-pattern practice
+questions</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="gate-2027-data-science-artificial-intelligence-da">GATE 2027 —
+Data Science &amp; Artificial Intelligence (DA)</h1>
+<h2 id="complete-notes-worked-examples-pyq-pattern-questions-solutions">Complete
+Notes, Worked Examples, PYQ-Pattern Questions &amp; Solutions</h2>
+<p>Organising Institute: <strong>IIT Madras</strong> (GATE 2027)</p>
+<h3 id="how-these-notes-are-organised">How these notes are
+organised</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Section</th>
+<th>Typical weight*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>01_Probability_Statistics.md</code></td>
+<td>Probability &amp; Statistics</td>
+<td>High (≈ 12–16 marks)</td>
+</tr>
+<tr class="even">
+<td><code>02_Linear_Algebra.md</code></td>
+<td>Linear Algebra</td>
+<td>High (≈ 10–14 marks)</td>
+</tr>
+<tr class="odd">
+<td><code>03_Calculus_Optimization.md</code></td>
+<td>Calculus &amp; Optimization</td>
+<td>Medium (≈ 5–8 marks)</td>
+</tr>
+<tr class="even">
+<td><code>04_Programming_DSA.md</code></td>
+<td>Python, Data Structures, Algorithms</td>
+<td>High (≈ 10–14 marks)</td>
+</tr>
+<tr class="odd">
+<td><code>05_DBMS_Warehousing.md</code></td>
+<td>DBMS &amp; Data Warehousing</td>
+<td>Medium (≈ 8–10 marks)</td>
+</tr>
+<tr class="even">
+<td><code>06_Machine_Learning.md</code></td>
+<td>Machine Learning</td>
+<td>Very high (≈ 15–20 marks)</td>
+</tr>
+<tr class="odd">
+<td><code>07_Artificial_Intelligence.md</code></td>
+<td>AI: Search, Logic, Uncertainty</td>
+<td>Medium (≈ 8–10 marks)</td>
+</tr>
+<tr class="even">
+<td>General Aptitude (GA)</td>
+<td>Verbal + quantitative + reasoning</td>
+<td>15 marks (fixed)</td>
+</tr>
+</tbody>
+</table>
+<p>*Weights are rough estimates based on how the DA papers from 2024 to
+2026 were distributed. They change from year to year, so treat them as a
+guide for planning your time.</p>
+<p>Each section file has this structure: 1. <strong>Concept
+notes</strong>: definitions, key results and formulas 2.
+<strong>Shortcuts and traps</strong>: points that GATE likes to test 3.
+<strong>Worked examples</strong>: complete step-by-step solutions 4.
+<strong>PYQ-pattern practice questions</strong>: in the style of real DA
+questions (MCQ / MSQ / NAT) 5. <strong>Answer key with
+solutions</strong></p>
+<blockquote>
+<p><strong>About PYQs.</strong> The practice questions follow the topics
+and formats that keep appearing in the GATE DA papers since 2024 (DA was
+introduced that year). They are <strong>not</strong> copied word for
+word from those papers. For the real papers, download the official
+question papers and answer keys for <strong>DA 2024, 2025 and
+2026</strong> from the “Previous Year Question Papers” section of the
+GATE website. Solve them under timed conditions <strong>after</strong>
+you finish each section here.</p>
+</blockquote>
+<hr />
+<h3 id="exam-pattern-check-the-gate-2027-information-brochure-for-the-final-version">Exam
+pattern (check the GATE 2027 information brochure for the final
+version)</h3>
+<ul>
+<li><strong>Duration:</strong> 3 hours. <strong>Total:</strong> 65
+questions, 100 marks (GA 15 + subject 85)</li>
+<li><strong>Question types:</strong>
+<ul>
+<li><strong>MCQ</strong>: one correct option. Negative marking: −1/3 for
+a 1-mark question, −2/3 for a 2-mark question</li>
+<li><strong>MSQ</strong>: one or more correct options. <strong>No
+negative marking</strong>, but every correct option must be selected and
+no wrong one</li>
+<li><strong>NAT</strong>: you type a numerical answer. <strong>No
+negative marking</strong>. Pay attention to the rounding range</li>
+</ul></li>
+<li><strong>Virtual calculator</strong> only. Practise with the online
+GATE virtual calculator so you get used to it.</li>
+</ul>
+<h3 id="week-study-plan-adjust-it-to-the-time-you-have">16-week study
+plan (adjust it to the time you have)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Weeks</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–3</td>
+<td>Probability &amp; Statistics (the foundation for ML and
+AI-uncertainty)</td>
+</tr>
+<tr class="even">
+<td>4–5</td>
+<td>Linear Algebra (the foundation for PCA, SVD, regression)</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Calculus &amp; Optimization</td>
+</tr>
+<tr class="even">
+<td>7–9</td>
+<td>Python + DSA (trace a lot of code by hand)</td>
+</tr>
+<tr class="odd">
+<td>10–11</td>
+<td>DBMS + Warehousing</td>
+</tr>
+<tr class="even">
+<td>12–14</td>
+<td>Machine Learning</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>AI</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Full mock tests + the official 2024/2025/2026 DA papers, then revise
+weak areas</td>
+</tr>
+</tbody>
+</table>
+<p>Spend about 30 minutes a day on General Aptitude throughout. It gives
+you 15 marks for relatively little effort.</p>
+<h3 id="strategy-tips">Strategy tips</h3>
+<ol type="1">
+<li><strong>Make a formula sheet</strong> for each section as you go.
+The “Key formulas” boxes in these notes are a good starting point.</li>
+<li><strong>Python output questions</strong> come up every year. Run
+small snippets in your head and then check them in a real
+interpreter.</li>
+<li><strong>For an MSQ, check every option independently.</strong> Don’t
+stop when you find one correct option.</li>
+<li><strong>NAT answers:</strong> keep 3–4 decimal places in
+intermediate steps and round only at the end.</li>
+<li><strong>First pass:</strong> do all the 1-mark questions and the
+easy 2-mark questions. <strong>Second pass:</strong> do the long
+calculations.</li>
+</ol>
+<h1 id="section-1-probability-statistics">Section 1 — Probability &amp;
+Statistics</h1>
+<hr />
+<h2 id="counting">1.1 Counting</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arrange r out of n distinct objects (order matters)</td>
+<td>nPr = n! / (n−r)!</td>
+</tr>
+<tr class="even">
+<td>Choose r out of n (order does not matter)</td>
+<td>nCr = n! / (r!(n−r)!)</td>
+</tr>
+<tr class="odd">
+<td>Arrangements of n objects with repeats n₁, n₂, …</td>
+<td>n! / (n₁! n₂! …)</td>
+</tr>
+<tr class="even">
+<td>Circular arrangements of n distinct objects</td>
+<td>(n−1)!</td>
+</tr>
+<tr class="odd">
+<td>Choose r from n <strong>with repetition</strong> (multisets)</td>
+<td>C(n+r−1, r)</td>
+</tr>
+<tr class="even">
+<td>Put n identical balls into k distinct boxes</td>
+<td>C(n+k−1, k−1)</td>
+</tr>
+<tr class="odd">
+<td>… with every box non-empty</td>
+<td>C(n−1, k−1)</td>
+</tr>
+<tr class="even">
+<td>Onto functions from an n-set to a k-set</td>
+<td>Σᵢ (−1)ⁱ C(k,i)(k−i)ⁿ</td>
+</tr>
+<tr class="odd">
+<td>Derangements (no element in its own place)</td>
+<td>Dₙ = n! Σ (−1)ⁱ / i! ≈ n!/e</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inclusion–exclusion:</strong> |A ∪ B ∪ C| = |A|+|B|+|C| −
+|A∩B| − |B∩C| − |A∩C| + |A∩B∩C|</p>
+<hr />
+<h2 id="probability-basics">1.2 Probability basics</h2>
+<p><strong>Axioms (Kolmogorov):</strong> (i) P(A) ≥ 0, (ii) P(S) = 1,
+(iii) for mutually exclusive events, P(∪Aᵢ) = Σ P(Aᵢ).</p>
+<p>Results that follow from the axioms: - P(Aᶜ) = 1 − P(A) - P(A ∪ B) =
+P(A) + P(B) − P(A ∩ B) - If A ⊆ B then P(A) ≤ P(B)</p>
+<p><strong>Conditional probability:</strong> P(A | B) = P(A ∩ B) / P(B),
+when P(B) &gt; 0</p>
+<p><strong>Multiplication rule:</strong> P(A ∩ B) = P(A | B) P(B)</p>
+<p><strong>Independence:</strong> P(A ∩ B) = P(A)P(B), which is the same
+as P(A|B) = P(A). - Mutual independence of A, B, C needs
+<strong>all</strong> pairwise conditions <strong>and</strong> P(A∩B∩C) =
+P(A)P(B)P(C). - If A and B are independent, then so are A and Bᶜ, Aᶜ and
+B, and Aᶜ and Bᶜ.</p>
+<p><strong>Mutually exclusive vs independent (frequently
+tested):</strong> if A and B are mutually exclusive and both have
+positive probability, they <strong>cannot</strong> be independent,
+because P(A∩B) = 0 ≠ P(A)P(B).</p>
+<p><strong>Law of total probability:</strong> P(B) = Σᵢ P(B | Aᵢ) P(Aᵢ),
+where {Aᵢ} is a partition of S</p>
+<p><strong>Bayes’ theorem:</strong> P(Aⱼ | B) = P(B | Aⱼ) P(Aⱼ) / Σᵢ P(B
+| Aᵢ) P(Aᵢ)</p>
+<p><strong>Joint, marginal and conditional distributions:</strong> -
+Discrete: p_X(x) = Σ_y p(x,y), and p(y|x) = p(x,y)/p_X(x) - Continuous:
+f_X(x) = ∫ f(x,y) dy, and f(y|x) = f(x,y)/f_X(x) (this is the
+<strong>conditional PDF</strong>)</p>
+<hr />
+<h2 id="random-variables-expectation-and-variance">1.3 Random variables,
+expectation and variance</h2>
+<ul>
+<li><strong>PMF</strong> (discrete): p(x) = P(X = x), with Σ p(x) =
+1</li>
+<li><strong>PDF</strong> (continuous): f(x) ≥ 0 and ∫ f = 1. For a
+continuous X, P(X = a) = 0.</li>
+<li><strong>CDF</strong>: F(x) = P(X ≤ x). It is non-decreasing,
+right-continuous, F(−∞) = 0, F(∞) = 1, and f = F′.</li>
+</ul>
+<p><strong>Expectation:</strong> E[X] = Σ x p(x) or ∫ x f(x) dx. In
+general E[g(X)] = Σ g(x)p(x).</p>
+<p><strong>Properties:</strong> - E[aX + b] = aE[X] + b - E[X + Y] =
+E[X] + E[Y] <strong>always</strong>, even when X and Y are dependent -
+E[XY] = E[X]E[Y] when X and Y are independent - Var(X) = E[X²] − (E[X])²
+- Var(aX + b) = a² Var(X) - Var(X + Y) = Var X + Var Y + 2 Cov(X,Y) -
+For a non-negative integer random variable: E[X] = Σ_{k≥1} P(X ≥ k)</p>
+<p><strong>Covariance and correlation:</strong> - Cov(X,Y) = E[XY] −
+E[X]E[Y] - ρ = Cov(X,Y) / (σ_X σ_Y), and −1 ≤ ρ ≤ 1 - Cov(aX+b, cY+d) =
+ac Cov(X,Y). Correlation does not change under a positive linear
+transformation. - Independent ⇒ Cov = 0. <strong>The converse is
+false.</strong> (Worked example 5 shows why.)</p>
+<p><strong>Measures of central tendency:</strong> -
+<strong>Mean</strong> = Σxᵢ / n - <strong>Median</strong> = the middle
+value of the sorted data (the average of the two middle values when n is
+even). For a continuous random variable, F(m) = 0.5. -
+<strong>Mode</strong> = the most frequent value, or the value where the
+PDF peaks - Empirical relation for moderately skewed data: Mode ≈ 3
+Median − 2 Mean - Sample standard deviation: s = √( Σ(xᵢ − x̄)² / (n−1)
+). The population version divides by n.</p>
+<p><strong>Conditional expectation and variance:</strong> - E[X | Y = y]
+= Σ x p(x|y) - <strong>Law of total expectation:</strong> E[X] = E[ E[X
+| Y] ] - <strong>Law of total variance:</strong> Var(X) = E[ Var(X|Y) ]
++ Var( E[X|Y] )</p>
+<hr />
+<h2 id="standard-distributions-memorise-this-table">1.4 Standard
+distributions (memorise this table)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Distribution</th>
+<th>PMF / PDF</th>
+<th>Mean</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bernoulli(p)</td>
+<td>pˣ(1−p)^{1−x}, x ∈ {0,1}</td>
+<td>p</td>
+<td>p(1−p)</td>
+</tr>
+<tr class="even">
+<td>Binomial(n,p)</td>
+<td>C(n,x) pˣ(1−p)^{n−x}</td>
+<td>np</td>
+<td>np(1−p)</td>
+</tr>
+<tr class="odd">
+<td>Discrete uniform{1..n}</td>
+<td>1/n</td>
+<td>(n+1)/2</td>
+<td>(n²−1)/12</td>
+</tr>
+<tr class="even">
+<td>Geometric(p) (trials until first success)</td>
+<td>(1−p)^{x−1} p</td>
+<td>1/p</td>
+<td>(1−p)/p²</td>
+</tr>
+<tr class="odd">
+<td>Poisson(λ)</td>
+<td>e^{−λ} λˣ / x!</td>
+<td>λ</td>
+<td>λ</td>
+</tr>
+<tr class="even">
+<td>Continuous uniform(a,b)</td>
+<td>1/(b−a)</td>
+<td>(a+b)/2</td>
+<td>(b−a)²/12</td>
+</tr>
+<tr class="odd">
+<td>Exponential(λ)</td>
+<td>λe^{−λx}, x ≥ 0</td>
+<td>1/λ</td>
+<td>1/λ²</td>
+</tr>
+<tr class="even">
+<td>Normal(μ, σ²)</td>
+<td>(1/(σ√2π)) e^{−(x−μ)²/2σ²}</td>
+<td>μ</td>
+<td>σ²</td>
+</tr>
+<tr class="odd">
+<td>Standard normal Z</td>
+<td>N(0,1)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Chi-squared χ²ₖ</td>
+<td>sum of k independent Z²</td>
+<td>k</td>
+<td>2k</td>
+</tr>
+<tr class="odd">
+<td>Student’s t with ν df</td>
+<td>Z / √(χ²_ν/ν)</td>
+<td>0 (ν&gt;1)</td>
+<td>ν/(ν−2) (ν&gt;2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key facts:</strong> - <strong>Exponential</strong> CDF: F(x)
+= 1 − e^{−λx}. It is <strong>memoryless</strong>: P(X &gt; s+t | X &gt;
+s) = P(X &gt; t). It is the only continuous distribution with this
+property. The geometric distribution is its discrete counterpart. -
+<strong>Poisson</strong> is the limit of Binomial when n → ∞ and p → 0
+with np = λ fixed. The sum of independent Poissons is Poisson(λ₁ + λ₂).
+- If events arrive as a Poisson process with rate λ, the time between
+arrivals is Exponential(λ). - <strong>Normal:</strong> Z = (X − μ)/σ.
+The 68–95–99.7 rule applies. aX + b ~ N(aμ+b, a²σ²). A sum of
+independent normals is normal. - Values of Φ to remember: Φ(1) = 0.8413,
+Φ(1.645) = 0.95, Φ(1.96) = 0.975, Φ(2) = 0.9772, Φ(2.576) = 0.995, Φ(3)
+= 0.9987 - <strong>t-distribution:</strong> symmetric with heavier tails
+than the normal. As ν → ∞, t → N(0,1). - <strong>χ²:</strong>
+right-skewed and non-negative. A sum of independent χ² variables is χ²
+with the degrees of freedom added. - For X, Y iid Uniform(0,1): E[max] =
+2/3 and E[min] = 1/3. In general, for n iid U(0,1), E[max] = n/(n+1). -
+The minimum of independent Exp(λ₁), Exp(λ₂) is Exp(λ₁ + λ₂).</p>
+<hr />
+<h2 id="sampling-clt-and-inference">1.5 Sampling, CLT and inference</h2>
+<p><strong>Central Limit Theorem:</strong> if X₁,…,Xₙ are iid with mean
+μ and variance σ², then for large n (rule of thumb n ≥ 30)</p>
+<p>X̄ ≈ N(μ, σ²/n), which means Z = (X̄ − μ)/(σ/√n) ≈ N(0,1).</p>
+<p>The <strong>standard error</strong> of X̄ is σ/√n.</p>
+<p><strong>Confidence intervals (CI):</strong> | Case | CI for μ | |—|—|
+| σ known (or n large) | x̄ ± z_{α/2} · σ/√n | | σ unknown, small n,
+normal population | x̄ ± t_{α/2, n−1} · s/√n | | Proportion | p̂ ± z_{α/2}
+√(p̂(1−p̂)/n) |</p>
+<p>z values: 90% → 1.645, 95% → 1.96, 99% → 2.576. The width of the
+interval is proportional to 1/√n. <strong>To halve the width, you need 4
+times the sample size.</strong></p>
+<p><strong>Hypothesis testing framework:</strong> - H₀ is the null
+hypothesis and H₁ is the alternative. - <strong>Type I error
+(α):</strong> rejecting H₀ when it is true. <strong>Type II error
+(β):</strong> failing to reject H₀ when it is false. Power = 1 − β. -
+<strong>p-value:</strong> the probability of getting a result at least
+as extreme as the one observed, assuming H₀ is true. Reject H₀ if
+p-value &lt; α.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Statistic</th>
+<th>Used when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>z-test</td>
+<td>z = (x̄ − μ₀)/(σ/√n)</td>
+<td>σ known, or n large</td>
+</tr>
+<tr class="even">
+<td>One-sample t-test</td>
+<td>t = (x̄ − μ₀)/(s/√n), df = n−1</td>
+<td>σ unknown, small sample</td>
+</tr>
+<tr class="odd">
+<td>Two-sample t (pooled)</td>
+<td>t = (x̄₁ − x̄₂)/(s_p √(1/n₁ + 1/n₂)), df = n₁+n₂−2</td>
+<td>equal variances</td>
+</tr>
+<tr class="even">
+<td>Paired t-test</td>
+<td>t = d̄/(s_d/√n), df = n−1</td>
+<td>before/after measurements on the same subjects</td>
+</tr>
+<tr class="odd">
+<td>χ² goodness of fit</td>
+<td>χ² = Σ (O − E)² / E, df = k − 1 − (number of estimated
+parameters)</td>
+<td>does the data fit a distribution?</td>
+</tr>
+<tr class="even">
+<td>χ² independence</td>
+<td>same formula, E = (row total × column total)/N, df = (r−1)(c−1)</td>
+<td>are two categorical variables independent?</td>
+</tr>
+</tbody>
+</table>
+<p>Two-tailed vs one-tailed: for α = 0.05, the critical z is 1.96 for a
+two-tailed test and 1.645 for a one-tailed test.</p>
+<hr />
+<h2 id="traps-that-gate-likes-to-set">1.6 Traps that GATE likes to
+set</h2>
+<ul>
+<li>“Independent” vs “mutually exclusive” (see the note in 1.2)</li>
+<li>Pairwise independence does <strong>not</strong> imply mutual
+independence. Example: two coin tosses, with A = first toss heads, B =
+second toss heads, C = both tosses the same.</li>
+<li>Correlation 0 does <strong>not</strong> imply independence. It only
+means there is no <em>linear</em> relationship.</li>
+<li>Using n−1 vs n when computing the standard deviation. Read the
+question carefully.</li>
+<li>For a continuous random variable, P(X ≤ a) = P(X &lt; a).</li>
+<li>Var(X − Y) = Var X + Var Y − 2Cov. For independent X and Y it is a
+<strong>sum</strong>, not a difference.</li>
+</ul>
+<hr />
+<h2 id="worked-examples">1.7 Worked examples</h2>
+<p><strong>Example 1 (Bayes: medical test).</strong> 1% of a population
+has a disease. A test detects it with probability 0.99, and it gives a
+false positive for 5% of healthy people. If a person tests positive,
+what is the probability they have the disease?</p>
+<p><em>Solution.</em> - P(D) = 0.01, P(+|D) = 0.99, P(+|Dᶜ) = 0.05 -
+P(+) = 0.99(0.01) + 0.05(0.99) = 0.0099 + 0.0495 = 0.0594 - P(D|+) =
+0.0099 / 0.0594 = <strong>0.1667</strong></p>
+<p>The answer is only about 17% because the disease is rare. This is
+called the base-rate fallacy.</p>
+<hr />
+<p><strong>Example 2 (memoryless property).</strong> The lifetime X of a
+bulb is Exponential with λ = 2 per year. Given that the bulb has lasted
+1 year, find P(X &gt; 3).</p>
+<p><em>Solution.</em> By the memoryless property, P(X &gt; 3 | X &gt; 1)
+= P(X &gt; 2) = e^{−2·2} = e^{−4} = <strong>0.0183</strong>.</p>
+<hr />
+<p><strong>Example 3 (Binomial).</strong> A fair coin is tossed 5 times.
+Find P(at least 4 heads).</p>
+<p><em>Solution.</em> [C(5,4) + C(5,5)] / 2⁵ = (5 + 1)/32 =
+<strong>0.1875</strong>.</p>
+<hr />
+<p><strong>Example 4 (two uniforms).</strong> X and Y are iid U(0,1).
+Find P(X + Y ≤ 1), P(XY ≤ 1/2) and E[max(X,Y)].</p>
+<p><em>Solution.</em> - P(X + Y ≤ 1) is the area of the triangle under
+the line x + y = 1, which is <strong>1/2</strong>. - P(XY ≤ 1/2) = 1 −
+P(XY &gt; 1/2). We have P(XY &gt; 1/2) = ∫<em>{1/2}^{1} (1 − 1/(2x)) dx
+= [x − ½ ln x]</em>{1/2}^{1} = 1/2 − ½ ln 2 = 0.1534. So P(XY ≤ 1/2) =
+<strong>0.8466</strong>. - Let M = max(X,Y). Then P(M ≤ m) = m², so f(m)
+= 2m and E[M] = ∫₀¹ 2m² dm = <strong>2/3</strong>.</p>
+<hr />
+<p><strong>Example 5 (zero covariance but dependent).</strong> X is
+uniform on {−1, 0, 1} and Y = X². Find Cov(X,Y).</p>
+<p><em>Solution.</em> E[X] = 0 and E[XY] = E[X³] = 0, so Cov = 0 − 0 =
+<strong>0</strong>. But Y is completely determined by X, so X and Y are
+not independent. For example, P(Y = 0 | X = 0) = 1, while P(Y = 0) =
+1/3.</p>
+<hr />
+<p><strong>Example 6 (joint PDF, marginal and conditional).</strong>
+f(x,y) = c(x + y) for 0 ≤ x, y ≤ 1. Find c, f_X(x), P(X &lt; 1/2) and
+f(y | x).</p>
+<p><em>Solution.</em> - The total integral is ∫∫ (x+y) dx dy = 1/2 + 1/2
+= 1, so <strong>c = 1</strong>. - f_X(x) = ∫₀¹ (x + y) dy = <strong>x +
+1/2</strong> - P(X &lt; 1/2) = ∫₀^{1/2} (x + ½) dx = 1/8 + 1/4 =
+<strong>3/8</strong> - f(y | x) = (x + y)/(x + 1/2) for 0 ≤ y ≤ 1</p>
+<hr />
+<p><strong>Example 7 (CLT).</strong> The population has mean 50 and
+standard deviation 10, and the sample size is n = 100. Find P(X̄ &gt;
+52).</p>
+<p><em>Solution.</em> The standard error is 10/√100 = 1, so z = (52 −
+50)/1 = 2. P(Z &gt; 2) = 1 − 0.9772 = <strong>0.0228</strong>.</p>
+<hr />
+<p><strong>Example 8 (confidence interval).</strong> n = 36, x̄ = 100, σ
+= 12. Find the 95% CI.</p>
+<p><em>Solution.</em> The standard error is 12/6 = 2. The CI is 100 ±
+1.96 × 2 = 100 ± 3.92 = <strong>(96.08, 103.92)</strong>.</p>
+<hr />
+<p><strong>Example 9 (t-test).</strong> n = 16, x̄ = 52, s = 8. Test H₀:
+μ = 50 against H₁: μ ≠ 50 at α = 0.05 (t₀.₀₂₅,₁₅ = 2.131).</p>
+<p><em>Solution.</em> t = (52 − 50)/(8/4) = <strong>1.0</strong>. Since
+|1.0| &lt; 2.131, we <strong>do not reject H₀</strong>.</p>
+<hr />
+<p><strong>Example 10 (χ² goodness of fit).</strong> A die is rolled 60
+times and gives the counts 8, 12, 9, 11, 6, 14. Is it fair at α = 0.05
+(χ²₀.₀₅,₅ = 11.07)?</p>
+<p><em>Solution.</em> Each expected count is 10. χ² = (4 + 4 + 1 + 1 +
+16 + 16)/10 = <strong>4.2</strong>, with df = 5. Since 4.2 &lt; 11.07,
+the data is consistent with a fair die.</p>
+<hr />
+<p><strong>Example 11 (χ² test of independence).</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Likes ML</th>
+<th>Doesn’t</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CS</td>
+<td>30</td>
+<td>10</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>Non-CS</td>
+<td>20</td>
+<td>40</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>50</td>
+<td>50</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p><em>Solution.</em> The expected counts are E₁₁ = 40·50/100 = 20, E₁₂
+= 20, E₂₁ = 30, E₂₂ = 30. χ² = (10²/20) + (10²/20) + (10²/30) + (10²/30)
+= 5 + 5 + 3.33 + 3.33 = <strong>16.67</strong>, with df = (2−1)(2−1) =
+1. The critical value is 3.84, so we <strong>reject
+independence</strong>.</p>
+<hr />
+<p><strong>Example 12 (counting).</strong> In how many ways can 10
+identical chocolates be distributed among 4 children? What if every
+child must get at least one?</p>
+<p><em>Solution.</em> With no restriction: C(10+3, 3) = C(13,3) =
+<strong>286</strong>. If every child gets at least one: C(9,3) =
+<strong>84</strong>.</p>
+<hr />
+<p><strong>Example 13 (law of total expectation).</strong> N ~
+Poisson(λ) customers arrive, and each one buys something with
+probability p, independently. Find E[number of buyers].</p>
+<p><em>Solution.</em> Let B be the number of buyers. Given N, B ~ Bin(N,
+p), so E[B | N] = Np. Then E[B] = E[Np] = <strong>λp</strong>. In fact B
+~ Poisson(λp). This is called “thinning” a Poisson.</p>
+<hr />
+<p><strong>Example 14 (expected number of trials).</strong> A fair die
+is rolled until a 6 appears. Find the expected number of rolls.</p>
+<p><em>Solution.</em> The number of rolls is Geometric(1/6), so E =
+<strong>6</strong>.</p>
+<hr />
+<p><strong>Example 15 (law of total variance).</strong> Y ~ U(0,1), and
+given Y, X ~ U(0, Y). Find E[X] and Var(X).</p>
+<p><em>Solution.</em> - E[X | Y] = Y/2, so E[X] = 1/4. - Var(X | Y) =
+Y²/12, so E[Var(X|Y)] = (1/12)(1/3) = 1/36. - Var(E[X|Y]) = Var(Y/2) =
+(1/4)(1/12) = 1/48. - Var(X) = 1/36 + 1/48 = (4 + 3)/144 =
+<strong>7/144</strong>.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions">1.8 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (MCQ).</strong> A and B are events with P(A) = 0.4, P(B) =
+0.5 and P(A ∪ B) = 0.7. Which of these is true? (A) A and B are mutually
+exclusive (B) A and B are independent (C) P(A|B) = 0.4 (D) both (B) and
+(C)</p>
+<p><strong>Q2 (NAT).</strong> Two fair dice are rolled. Find the
+probability that the sum is 8, given that at least one die shows 3.</p>
+<p><strong>Q3 (NAT).</strong> X ~ Poisson(2). Find P(X ≥ 2) to 3 decimal
+places.</p>
+<p><strong>Q4 (MSQ).</strong> Which statements are always true? (A)
+Var(X+Y) = Var X + Var Y (B) E[X+Y] = E X + E Y (C) If Cov(X,Y) = 0 then
+X and Y are independent (D) Var(2X+3) = 4 Var X</p>
+<p><strong>Q5 (NAT).</strong> The PDF is f(x) = kx² on [0, 3]. Find P(1
+≤ X ≤ 2).</p>
+<p><strong>Q6 (NAT).</strong> X ~ N(10, 4). Find P(8 &lt; X &lt; 12),
+using Φ(1) = 0.8413.</p>
+<p><strong>Q7 (MCQ).</strong> An urn has 3 red and 5 blue balls. Two
+balls are drawn without replacement. Given that the second ball is red,
+what is the probability that the first was red? (A) 2/7 (B) 3/8 (C) 3/7
+(D) 1/4</p>
+<p><strong>Q8 (NAT).</strong> X has CDF F(x) = 1 − e^{−x/2} for x ≥ 0.
+Find the median.</p>
+<p><strong>Q9 (MCQ).</strong> In a 95% confidence interval, the sample
+size goes from 100 to 400. The width of the interval (A) halves (B)
+becomes a quarter (C) doubles (D) stays the same</p>
+<p><strong>Q10 (NAT).</strong> Data: 2, 4, 4, 4, 5, 5, 7, 9. Find the
+population standard deviation.</p>
+<p><strong>Q11 (MCQ).</strong> X and Y are independent, each
+Exponential(1). The distribution of min(X,Y) is (A) Exp(1) (B) Exp(2)
+(C) Exp(1/2) (D) Uniform</p>
+<p><strong>Q12 (NAT).</strong> Three machines produce 50%, 30% and 20%
+of the items. Their defect rates are 1%, 2% and 3%. An item is found to
+be defective. Find the probability that it came from machine 3.</p>
+<p><strong>Q13 (NAT).</strong> Find the correlation coefficient between
+X and Y = 3 − 2X, where Var(X) = 5.</p>
+<p><strong>Q14 (MCQ).</strong> Which test would you use to check whether
+gender and preference for a product are independent? (A) z-test (B)
+paired t-test (C) χ² test (D) one-sample t-test</p>
+<p><strong>Q15 (NAT).</strong> How many 5-letter arrangements can be
+made from the letters of “LEVEL”?</p>
+<hr />
+<h3 id="answer-key-with-solutions">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>(D).</strong> P(A∩B) = 0.4 + 0.5 − 0.7 = 0.2, which equals
+P(A)P(B) = 0.2, so A and B are independent. Then P(A|B) = 0.2/0.5 =
+0.4.</li>
+<li><strong>2/11 ≈ 0.1818.</strong> 11 outcomes have at least one 3. Of
+these, the ones with sum 8 are (3,5) and (5,3).</li>
+<li><strong>0.594.</strong> 1 − e^{−2}(1 + 2) = 1 − 3(0.1353) =
+0.5940.</li>
+<li><strong>(B), (D).</strong> (A) needs Cov = 0. (C) is false in
+general.</li>
+<li><strong>7/27 ≈ 0.2593.</strong> k·27/3 = 1 gives k = 1/9. Then
+(1/9)(8 − 1)/3 = 7/27.</li>
+<li><strong>0.6826.</strong> σ = 2, so the interval is from z = −1 to z
+= 1: 2(0.8413) − 1.</li>
+<li><strong>(A).</strong> By symmetry P(2nd red) = 3/8. P(1st red ∩ 2nd
+red) = (3/8)(2/7). Dividing gives 2/7.</li>
+<li><strong>2 ln 2 ≈ 1.386.</strong> Solve e^{−m/2} = 1/2.</li>
+<li><strong>(A).</strong> The width is proportional to 1/√n, and √4 =
+2.</li>
+<li><strong>2.</strong> The mean is 5. The squared deviations are 9, 1,
+1, 1, 0, 0, 4, 16, which sum to 32. 32/8 = 4, and √4 = 2.</li>
+<li><strong>(B).</strong> The rates add.</li>
+<li><strong>0.3529.</strong> P(D) = 0.005 + 0.006 + 0.006 = 0.017. Then
+0.006/0.017 = 0.3529.</li>
+<li><strong>−1.</strong> Y is an exact linear function of X with a
+negative slope.</li>
+<li><strong>(C).</strong></li>
+<li><strong>30.</strong> 5!/(2!·2!·1!) = 120/4 = 30 (L repeated twice, E
+repeated twice).</li>
+</ol>
+<h1 id="section-2-linear-algebra">Section 2 — Linear Algebra</h1>
+<hr />
+<h2 id="vector-spaces-and-subspaces">2.1 Vector spaces and
+subspaces</h2>
+<p>A <strong>vector space</strong> V over ℝ is a set that is closed
+under addition and scalar multiplication and satisfies the 8 axioms (it
+contains a zero vector, has additive inverses, and so on).</p>
+<p><strong>Subspace test:</strong> W ⊆ V is a subspace if and only if
+(i) 0 ∈ W, and (ii) u, v ∈ W ⇒ u + v ∈ W, and (iii) c ∈ ℝ, u ∈ W ⇒ cu ∈
+W.</p>
+<p>These sets are typical <strong>non-subspaces</strong>: - {(x,y) : xy
+= 0}, the union of the two axes (not closed under addition) - {(x,y) : x
++ y = 1}, which does not contain 0 - {(x,y) : x ≥ 0}, which is not
+closed under multiplication by −1</p>
+<p>The intersection of two subspaces is a subspace. Their union is a
+subspace <strong>only</strong> if one contains the other.</p>
+<p><strong>Span, basis and dimension:</strong> - Span{v₁,…,vₖ} is the
+set of all linear combinations of the vᵢ. - The vectors are
+<strong>linearly independent</strong> if c₁v₁ + … + cₖvₖ = 0 ⇒ all cᵢ =
+0. - A <strong>basis</strong> is a linearly independent spanning set.
+The <strong>dimension</strong> is the number of vectors in a basis. - In
+ℝⁿ, more than n vectors are always dependent. - n vectors in ℝⁿ are
+independent if and only if det[v₁ … vₙ] ≠ 0. - dim(U + W) = dim U + dim
+W − dim(U ∩ W) - dim(n×n matrices) = n², dim(symmetric n×n) = n(n+1)/2,
+dim(skew-symmetric) = n(n−1)/2, dim(polynomials of degree ≤ n) =
+n+1.</p>
+<hr />
+<h2 id="the-four-fundamental-subspaces-rank-and-nullity">2.2 The four
+fundamental subspaces, rank and nullity</h2>
+<p>For an m×n matrix A of rank r:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Subspace</th>
+<th>Lives in</th>
+<th>Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Column space C(A)</td>
+<td>ℝᵐ</td>
+<td>r</td>
+</tr>
+<tr class="even">
+<td>Row space C(Aᵀ)</td>
+<td>ℝⁿ</td>
+<td>r</td>
+</tr>
+<tr class="odd">
+<td>Null space N(A)</td>
+<td>ℝⁿ</td>
+<td>n − r</td>
+</tr>
+<tr class="even">
+<td>Left null space N(Aᵀ)</td>
+<td>ℝᵐ</td>
+<td>m − r</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rank–nullity theorem:</strong> rank(A) + nullity(A) = n (the
+number of columns).</p>
+<p><strong>Facts about rank:</strong> - rank(A) = rank(Aᵀ) = rank(AᵀA) =
+rank(AAᵀ) - rank(AB) ≤ min(rank A, rank B) - rank(A + B) ≤ rank A + rank
+B - Multiplying by an invertible matrix does not change the rank. - A
+rank-1 matrix can be written as uvᵀ.</p>
+<p>To find the rank, row-reduce to echelon form and count the non-zero
+rows (pivots).</p>
+<hr />
+<h2 id="systems-of-linear-equations-ax-b">2.3 Systems of linear
+equations: Ax = b</h2>
+<p><strong>Consistency (Rouché–Capelli):</strong> for the augmented
+matrix [A | b], with n unknowns, - rank A ≠ rank [A|b] → <strong>no
+solution</strong> - rank A = rank [A|b] = n → <strong>unique
+solution</strong> - rank A = rank [A|b] &lt; n → <strong>infinitely many
+solutions</strong>, with n − r free parameters</p>
+<p>A homogeneous system Ax = 0 always has the trivial solution. It has a
+non-trivial solution if and only if rank &lt; n, which for a square A is
+the same as det A = 0.</p>
+<p><strong>Gaussian elimination:</strong> use row operations to reach
+upper-triangular (echelon) form, then back-substitute. It takes about
+<strong>n³/3</strong> multiplications. Gauss–Jordan goes on to reduced
+row echelon form (RREF).</p>
+<p><strong>General solution</strong> = particular solution + any vector
+in N(A).</p>
+<hr />
+<h2 id="determinants">2.4 Determinants</h2>
+<ul>
+<li>det(AB) = det A · det B</li>
+<li>det(Aᵀ) = det A</li>
+<li>det(A⁻¹) = 1/det A</li>
+<li>det(kA) = kⁿ det A for an n×n matrix</li>
+<li>Swapping two rows flips the sign. Adding a multiple of one row to
+another changes nothing.</li>
+<li>The determinant of a triangular or diagonal matrix is the product of
+its diagonal entries.</li>
+<li>det A = product of the eigenvalues</li>
+<li>det(adj A) = (det A)^{n−1}</li>
+</ul>
+<hr />
+<h2 id="eigenvalues-and-eigenvectors">2.5 Eigenvalues and
+eigenvectors</h2>
+<p>Av = λv with v ≠ 0. The <strong>characteristic equation</strong> is
+det(A − λI) = 0.</p>
+<p><strong>Properties:</strong> - Σλᵢ = trace(A) and Πλᵢ = det(A) - A
+and Aᵀ have the same eigenvalues. - Eigenvalues of A^k, A⁻¹, A + cI and
+cA are λ^k, 1/λ, λ + c and cλ, with the <strong>same</strong>
+eigenvectors. - The eigenvalues of a triangular matrix are its diagonal
+entries. - A is singular if and only if 0 is an eigenvalue. -
+Eigenvectors for distinct eigenvalues are linearly independent. -
+<strong>Real symmetric matrices</strong> have real eigenvalues,
+orthogonal eigenvectors and are always diagonalisable: A = QΛQᵀ (the
+spectral theorem). - <strong>Similar matrices</strong> (B = P⁻¹AP) have
+the same eigenvalues, trace, determinant and rank. -
+<strong>Diagonalisable</strong> if and only if there are n independent
+eigenvectors, which means the geometric multiplicity equals the
+algebraic multiplicity for every eigenvalue. - 1 ≤ geometric
+multiplicity ≤ algebraic multiplicity -
+<strong>Cayley–Hamilton:</strong> A satisfies its own characteristic
+polynomial. You can use this to compute A⁻¹ or A^k. - For a 2×2 matrix:
+λ² − (tr A)λ + det A = 0 - Rank-one matrix uvᵀ (n×n): its eigenvalues
+are vᵀu (once) and 0 (n−1 times). - The all-ones matrix J (n×n) has
+eigenvalues n, 0, …, 0. So aI + bJ has eigenvalues a + nb, a, …, a.</p>
+<hr />
+<h2 id="special-matrices">2.6 Special matrices</h2>
+<p><strong>Orthogonal matrix Q:</strong> QᵀQ = QQᵀ = I, so Q⁻¹ = Qᵀ. -
+Its columns (and rows) are orthonormal. - det Q = ±1, and every
+eigenvalue has |λ| = 1. - It preserves lengths and angles: ‖Qx‖ = ‖x‖.
+Rotations and reflections are examples. - A product of orthogonal
+matrices is orthogonal.</p>
+<p><strong>Idempotent matrix:</strong> A² = A. - Its eigenvalues are
+only 0 or 1, and <strong>rank = trace</strong>. - I − A is also
+idempotent. - The only invertible idempotent matrix is I. - It is always
+diagonalisable.</p>
+<p><strong>Projection matrix</strong> (orthogonal projection onto C(A),
+where A has full column rank): <strong>P = A(AᵀA)⁻¹Aᵀ</strong> - P² = P
+(idempotent) and Pᵀ = P (symmetric). - Its eigenvalues are 0 and 1, and
+rank P = trace P = dim C(A). - Projection onto a single vector a: P =
+aaᵀ / (aᵀa), and proj_a(b) = (aᵀb / aᵀa) a. - I − P projects onto the
+orthogonal complement (the left null space). - <strong>Least
+squares:</strong> the solution of Ax ≈ b is x̂ = (AᵀA)⁻¹Aᵀb, and Ax̂ = Pb.
+This is the link to linear regression in Section 6.</p>
+<p><strong>Nilpotent matrix:</strong> A^k = 0 for some k. All its
+eigenvalues are 0 and its trace is 0.</p>
+<p><strong>Symmetric (Aᵀ = A) and skew-symmetric (Aᵀ = −A):</strong> a
+skew-symmetric matrix has 0 or purely imaginary eigenvalues. For odd n,
+det(skew) = 0.</p>
+<hr />
+<h2 id="partitioned-block-matrices">2.7 Partitioned (block)
+matrices</h2>
+<p>You can multiply block matrices by treating each block as a single
+entry, as long as the sizes match.</p>
+<p>M = [A B; C D] with A invertible: - <strong>det M = det A · det(D −
+CA⁻¹B)</strong>. The matrix D − CA⁻¹B is called the <strong>Schur
+complement</strong> of A. - A block-diagonal matrix has det M = det A ·
+det D, and its eigenvalues are those of A together with those of D. - A
+block upper-triangular matrix [A B; 0 D] also has det = det A · det D. -
+Inverse of a block-diagonal matrix: diag(A⁻¹, D⁻¹).</p>
+<hr />
+<h2 id="quadratic-forms">2.8 Quadratic forms</h2>
+<p>Q(x) = xᵀAx, where A is symmetric. For example, ax² + 2bxy + cy²
+corresponds to A = [a b; b c].</p>
+<p><strong>Classification:</strong> | Type | Eigenvalues | Leading
+principal minors | |—|—|—| | Positive definite | all &gt; 0 | all &gt; 0
+| | Positive semi-definite | all ≥ 0 | (check <strong>all</strong>
+principal minors ≥ 0) | | Negative definite | all &lt; 0 | signs
+alternate: −, +, −, … | | Indefinite | mixed signs | — |</p>
+<p>AᵀA is always PSD. It is PD if and only if A has full column rank.
+<strong>Covariance matrices are PSD.</strong> Max of xᵀAx over ‖x‖ = 1
+is λ_max, and min is λ_min (the Rayleigh quotient).</p>
+<hr />
+<h2 id="lu-decomposition">2.9 LU decomposition</h2>
+<p>A = LU, where L is unit lower-triangular (the multipliers from
+Gaussian elimination) and U is upper-triangular (the echelon form). - If
+a zero pivot appears you must swap rows, and you get PA = LU. - To solve
+Ax = b: first solve Ly = b (forward substitution), then Ux = y (back
+substitution). - Factorising once costs O(n³). Each extra right-hand
+side costs only O(n²). - det A = product of the diagonal entries of U
+(when no row swaps are needed).</p>
+<hr />
+<h2 id="singular-value-decomposition-svd">2.10 Singular value
+decomposition (SVD)</h2>
+<p><strong>Every</strong> m×n matrix can be written as A = UΣVᵀ, where -
+U (m×m) is orthogonal. Its columns are eigenvectors of AAᵀ (the left
+singular vectors). - V (n×n) is orthogonal. Its columns are eigenvectors
+of AᵀA (the right singular vectors). - Σ (m×n) is diagonal with σ₁ ≥ σ₂
+≥ … ≥ 0, where <strong>σᵢ = √(eigenvalues of AᵀA)</strong>.</p>
+<p><strong>Facts:</strong> - rank A = the number of non-zero singular
+values. - ‖A‖₂ = σ₁, and ‖A‖<em>F = √(Σσᵢ²) = √(trace(AᵀA)). - |det A| =
+Πσᵢ for a square A. - For a symmetric PSD matrix, σᵢ = λᵢ. For a general
+symmetric matrix, σᵢ = |λᵢ|. - <strong>Eckart–Young:</strong> the best
+rank-k approximation is A_k = Σ</em>{i≤k} σᵢ uᵢ vᵢᵀ, with error ‖A −
+A_k‖₂ = σ_{k+1}. - <strong>Pseudo-inverse:</strong> A⁺ = VΣ⁺Uᵀ. It gives
+the minimum-norm least-squares solution. - PCA is the SVD of the centred
+data matrix (see Section 6).</p>
+<hr />
+<h2 id="worked-examples-1">2.11 Worked examples</h2>
+<p><strong>Example 1.</strong> Find the eigenvalues and eigenvectors of
+A = [2 1; 1 2].</p>
+<p><em>Solution.</em> tr = 4 and det = 3, so λ² − 4λ + 3 = 0 and
+<strong>λ = 3, 1</strong>. - For λ = 3: (A − 3I)v = 0 gives v = (1, 1).
+- For λ = 1: v = (1, −1).</p>
+<p>The two eigenvectors are orthogonal, as expected for a symmetric
+matrix.</p>
+<hr />
+<p><strong>Example 2.</strong> Find the rank and nullity of A = [1 2 3;
+2 4 6; 1 1 1].</p>
+<p><em>Solution.</em> R₂ − 2R₁ gives a zero row. R₃ − R₁ gives (0, −1,
+−2). That leaves 2 pivots, so <strong>rank = 2</strong> and
+<strong>nullity = 3 − 2 = 1</strong>.</p>
+<hr />
+<p><strong>Example 3 (projection).</strong> Project b = (3, 0, 3) onto a
+= (1, 2, 2).</p>
+<p><em>Solution.</em> aᵀb = 3 + 0 + 6 = 9 and aᵀa = 9, so proj = (9/9)a
+= <strong>(1, 2, 2)</strong>. The projection matrix is P = aaᵀ/9, with
+rank 1 and trace (1 + 4 + 4)/9 = 1.</p>
+<hr />
+<p><strong>Example 4 (LU).</strong> Factorise A = [2 1; 4 5].</p>
+<p><em>Solution.</em> The multiplier is l₂₁ = 4/2 = 2, and R₂ − 2R₁ =
+(0, 3). <strong>L = [1 0; 2 1], U = [2 1; 0 3]</strong>. Check: det A =
+2·3 = 6 = 10 − 4 ✓.</p>
+<hr />
+<p><strong>Example 5 (SVD).</strong> Find the singular values of A = [3
+0; 4 5].</p>
+<p><em>Solution.</em> AᵀA = [3 4; 0 5][3 0; 4 5] = [25 20; 20 25]. Its
+eigenvalues are 25 ± 20, which gives 45 and 5. <strong>σ₁ = √45 = 3√5 ≈
+6.708 and σ₂ = √5 ≈ 2.236.</strong> Check: σ₁σ₂ = 15 = |det A| ✓. Also
+σ₁² + σ₂² = 50 = 9 + 16 + 25 = ‖A‖_F² ✓.</p>
+<hr />
+<p><strong>Example 6 (system with parameters).</strong> Consider x + y +
+z = 6, x + 2y + 3z = 10, x + 2y + λz = μ.</p>
+<p><em>Solution.</em> Row reduction gives the rows [1 1 1 | 6], [0 1 2 |
+4], [0 0 λ−3 | μ−10]. - λ ≠ 3 → <strong>unique solution</strong> - λ = 3
+and μ ≠ 10 → <strong>no solution</strong> - λ = 3 and μ = 10 →
+<strong>infinitely many solutions</strong></p>
+<hr />
+<p><strong>Example 7 (Gaussian elimination).</strong> Solve x + y + z =
+6, 2x + y − z = 1, x − y + 2z = 5.</p>
+<p><em>Solution.</em> - R₂ − 2R₁ gives −y − 3z = −11. - R₃ − R₁ gives
+−2y + z = −1. - From the first: y = 11 − 3z. Substituting into the
+second: −22 + 6z + z = −1, so 7z = 21 and z = 3. - Then y = 2 and x =
+1.</p>
+<p><strong>The solution is (1, 2, 3).</strong></p>
+<hr />
+<p><strong>Example 8 (all-ones matrix).</strong> A is the 4×4 matrix
+with every entry equal to 1. Find the eigenvalues of A and of A + 2I,
+and det(A + 2I).</p>
+<p><em>Solution.</em> A = J has eigenvalues 4, 0, 0, 0. Adding 2I shifts
+them to 6, 2, 2, 2. So det(A + 2I) = 6·8 = <strong>48</strong>.</p>
+<hr />
+<p><strong>Example 9 (idempotent).</strong> A is a 5×5 idempotent matrix
+with trace 3. Find rank A and det(A + I).</p>
+<p><em>Solution.</em> The eigenvalues are 1 (three times) and 0 (twice).
+So rank = trace = <strong>3</strong>. The eigenvalues of A + I are 2, 2,
+2, 1, 1, so det = <strong>8</strong>.</p>
+<hr />
+<p><strong>Example 10 (Cayley–Hamilton).</strong> A = [1 2; 3 4]. Find
+A⁻¹ using Cayley–Hamilton.</p>
+<p><em>Solution.</em> The characteristic polynomial is λ² − 5λ − 2 = 0,
+so A² − 5A − 2I = 0. Multiplying by A⁻¹: A − 5I − 2A⁻¹ = 0, so A⁻¹ = (A
+− 5I)/2 = <strong>[−2 1; 1.5 −0.5]</strong>.</p>
+<hr />
+<p><strong>Example 11 (quadratic form).</strong> Classify Q = 2x² + 2xy
++ 2y² and Q₂ = x² + 4xy + y².</p>
+<p><em>Solution.</em> - Q corresponds to [2 1; 1 2], with eigenvalues 3
+and 1 → <strong>positive definite</strong>. - Q₂ corresponds to [1 2; 2
+1], with eigenvalues 3 and −1 → <strong>indefinite</strong>.</p>
+<hr />
+<p><strong>Example 12 (block determinant).</strong> M = [A 0; C D],
+where A = [1 2; 0 3] and D = [2 0; 5 4]. Find det M.</p>
+<p><em>Solution.</em> The matrix is block lower-triangular, so det M =
+det A · det D = 3·8 = <strong>24</strong>.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-1">2.12 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (NAT).</strong> A is 3×3 with eigenvalues 1, 2, 3. Find
+det(A² − A + I).</p>
+<p><strong>Q2 (MSQ).</strong> P is a non-zero, non-identity orthogonal
+projection matrix. Which statements are true? (A) P² = P (B) P is
+invertible (C) the eigenvalues of P are 0 and 1 (D) I − P is also a
+projection matrix</p>
+<p><strong>Q3 (NAT).</strong> Find the dimension of the null space of
+the 4×6 matrix A whose rank is 3.</p>
+<p><strong>Q4 (MCQ).</strong> The vectors (1, 2, 3), (4, 5, 6) and (7,
+8, k) are linearly dependent when k is (A) 9 (B) 8 (C) 10 (D) 0</p>
+<p><strong>Q5 (NAT).</strong> Q is a 3×3 orthogonal matrix and x = (1,
+2, 2). Find ‖Qx‖₂.</p>
+<p><strong>Q6 (NAT).</strong> A = [4 0; 3 −5]. Find the largest singular
+value.</p>
+<p><strong>Q7 (MCQ).</strong> Ax = b, where A is 3×4 with rank 3. The
+system (A) has no solution for some b (B) has a unique solution (C) has
+infinitely many solutions for every b (D) has infinitely many solutions
+only for b = 0</p>
+<p><strong>Q8 (NAT).</strong> u = (1, 2) and v = (3, 1). Find the
+non-zero eigenvalue of uvᵀ.</p>
+<p><strong>Q9 (MSQ).</strong> Which of these are subspaces of ℝ³? (A) {x
+: x₁ + x₂ + x₃ = 0} (B) {x : x₁ = x₂²} (C) {x : x₁ = 2x₂, x₃ = 0} (D) {x
+: x₁x₂ = 0}</p>
+<p><strong>Q10 (NAT).</strong> In the LU decomposition of A = [1 2 0; 2
+5 1; 0 3 4] (with unit diagonal in L), find u₃₃.</p>
+<p><strong>Q11 (MCQ).</strong> A is a real symmetric 3×3 matrix with
+eigenvalues 2, 0, −1. The quadratic form xᵀAx is (A) PD (B) PSD (C)
+indefinite (D) ND</p>
+<p><strong>Q12 (NAT).</strong> Find the trace of the projection matrix
+onto the column space of A = [1 0; 0 1; 1 1].</p>
+<hr />
+<h3 id="answer-key-with-solutions-1">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>21.</strong> For each λ, compute λ² − λ + 1: 1, 3, 7. The
+product is 21.</li>
+<li><strong>(A), (C), (D).</strong> P is singular because 0 is an
+eigenvalue.</li>
+<li><strong>3.</strong> 6 − 3 = 3.</li>
+<li><strong>(A).</strong> The determinant is 1(5k − 48) − 2(4k − 42) +
+3(32 − 35) = 5k − 48 − 8k + 84 − 9 = −3k + 27, which is 0 when k =
+9.</li>
+<li><strong>3.</strong> Orthogonal matrices preserve length, and ‖x‖ =
+√9.</li>
+<li><strong>2√10 ≈ 6.325.</strong> AᵀA = [25 −15; −15 25] has
+eigenvalues 40 and 10, so σ₁ = √40.</li>
+<li><strong>(C).</strong> rank = 3 = m, so the column space is all of ℝ³
+and there is always a solution. There are 4 − 3 = 1 free variables.</li>
+<li><strong>5.</strong> vᵀu = 3 + 2 = 5.</li>
+<li><strong>(A), (C).</strong> (B) is not closed under addition. (D) is
+a union of two planes.</li>
+<li><strong>u₃₃ = 1.</strong> R₂ − 2R₁ gives (0, 1, 1). R₃ − 3R₂ gives
+(0, 0, 4 − 3) = (0, 0, 1).</li>
+<li><strong>(C).</strong></li>
+<li><strong>2.</strong> trace = rank = 2, because the columns are
+independent.</li>
+</ol>
+<h1 id="section-3-calculus-optimization-single-variable">Section 3 —
+Calculus &amp; Optimization (single variable)</h1>
+<hr />
+<h2 id="limits">3.1 Limits</h2>
+<p>lim_{x→a} f(x) = L means that f(x) gets arbitrarily close to L as x
+approaches a. The limit <strong>exists</strong> only if the left-hand
+limit (LHL) equals the right-hand limit (RHL).</p>
+<p><strong>Standard limits:</strong> | Limit | Value | |—|—| | sin x / x
+(x→0) | 1 | | tan x / x | 1 | | (1 − cos x)/x² | 1/2 | | (eˣ − 1)/x | 1
+| | (aˣ − 1)/x | ln a | | ln(1+x)/x | 1 | | (1 + x)^{1/x} (x→0) | e | |
+(1 + a/x)^x (x→∞) | e^a | | xⁿ/eˣ (x→∞) | 0 (exponential beats
+polynomial) | | ln x / x^p (x→∞, p&gt;0) | 0 (polynomial beats log) | |
+x ln x (x→0⁺) | 0 | | x^x (x→0⁺) | 1 |</p>
+<p><strong>Indeterminate forms:</strong> 0/0, ∞/∞, 0·∞, ∞ − ∞, 0⁰, 1^∞,
+∞⁰. - <strong>L’Hôpital’s rule:</strong> for 0/0 or ∞/∞, lim f/g = lim
+f′/g′. - <strong>1^∞ form:</strong> lim f^g = e^{lim g(f − 1)}. -
+<strong>0⁰ and ∞⁰ forms:</strong> take logs first. -
+<strong>Taylor-series method:</strong> this is usually the fastest for
+limits as x → 0.</p>
+<hr />
+<h2 id="continuity-and-differentiability">3.2 Continuity and
+differentiability</h2>
+<p><strong>Continuous at a</strong> means lim_{x→a} f(x) = f(a), that
+is, LHL = RHL = f(a).</p>
+<p>Types of discontinuity: - <strong>Removable:</strong> the limit
+exists but is not equal to f(a) - <strong>Jump:</strong> LHL ≠ RHL -
+<strong>Infinite:</strong> the function blows up near a -
+<strong>Oscillatory:</strong> for example sin(1/x) at 0</p>
+<p><strong>Differentiable at a</strong> means f′(a) = lim_{h→0} (f(a+h)
+− f(a))/h exists, so the left derivative equals the right derivative. -
+<strong>Differentiable ⇒ continuous. The converse is false.</strong> For
+example, |x| is continuous at 0 but not differentiable there. - Classic
+GATE functions: - f(x) = x sin(1/x), f(0) = 0: continuous at 0 but
+<strong>not</strong> differentiable. - f(x) = x² sin(1/x), f(0) = 0:
+differentiable at 0 with f′(0) = 0, but f′ is <strong>not
+continuous</strong> at 0. - |x − a| creates a “corner” at x = a. - ⌊x⌋
+is discontinuous at every integer.</p>
+<p><strong>Intermediate Value Theorem:</strong> if f is continuous on
+[a,b], then f takes every value between f(a) and f(b). A common use: if
+f(a) and f(b) have opposite signs, then f has a root in (a,b).</p>
+<p><strong>Rolle’s theorem:</strong> if f is continuous on [a,b],
+differentiable on (a,b) and f(a) = f(b), then there is some c ∈ (a,b)
+with f′(c) = 0.</p>
+<p><strong>Lagrange Mean Value Theorem (LMVT):</strong> there is some c
+∈ (a,b) with f′(c) = (f(b) − f(a))/(b − a).</p>
+<p><strong>Cauchy MVT:</strong> f′(c)/g′(c) = (f(b) − f(a))/(g(b) −
+g(a)).</p>
+<hr />
+<h2 id="derivatives-you-must-know">3.3 Derivatives you must know</h2>
+<table>
+<thead>
+<tr class="header">
+<th>f</th>
+<th>f′</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>xⁿ</td>
+<td>nxⁿ⁻¹</td>
+</tr>
+<tr class="even">
+<td>eˣ, aˣ</td>
+<td>eˣ, aˣ ln a</td>
+</tr>
+<tr class="odd">
+<td>ln x</td>
+<td>1/x</td>
+</tr>
+<tr class="even">
+<td>sin x, cos x, tan x</td>
+<td>cos x, −sin x, sec²x</td>
+</tr>
+<tr class="odd">
+<td>sigmoid σ(x) = 1/(1+e^{−x})</td>
+<td>σ(x)(1 − σ(x))</td>
+</tr>
+<tr class="even">
+<td>tanh x</td>
+<td>1 − tanh²x</td>
+</tr>
+<tr class="odd">
+<td>ReLU max(0, x)</td>
+<td>0 for x &lt; 0, 1 for x &gt; 0 (not differentiable at 0)</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: - Product rule: (uv)′ = u′v + uv′ - Quotient rule: (u/v)′ =
+(u′v − uv′)/v² - Chain rule: d/dx f(g(x)) = f′(g(x))·g′(x). This is the
+basis of backpropagation.</p>
+<hr />
+<h2 id="taylor-series">3.4 Taylor series</h2>
+<p>Around x = a: f(x) = f(a) + f′(a)(x − a) + f″(a)(x − a)²/2! + … +
+f⁽ⁿ⁾(a)(x − a)ⁿ/n! + …</p>
+<p>A <strong>Maclaurin series</strong> is the Taylor series at a = 0: |
+Function | Series | Valid for | |—|—|—| | eˣ | 1 + x + x²/2! + x³/3! + …
+| all x | | sin x | x − x³/3! + x⁵/5! − … | all x | | cos x | 1 − x²/2!
++ x⁴/4! − … | all x | | ln(1 + x) | x − x²/2 + x³/3 − … | −1 &lt; x ≤ 1
+| | 1/(1 − x) | 1 + x + x² + … | |x| &lt; 1 | | (1 + x)ⁿ | 1 + nx +
+n(n−1)x²/2! + … | |x| &lt; 1 | | tan x | x + x³/3 + 2x⁵/15 + … | |x|
+&lt; π/2 |</p>
+<p><strong>Uses:</strong> - Approximating values of functions -
+Evaluating limits - Optimisation: f(x + h) ≈ f(x) + f′(x)h + ½ f″(x)h².
+This is the idea behind <strong>gradient descent</strong> (first order)
+and <strong>Newton’s method</strong> (second order).</p>
+<p>The <strong>coefficient of xⁿ</strong> in a Maclaurin series is
+f⁽ⁿ⁾(0)/n!. So <strong>f⁽ⁿ⁾(0) = n! × (coefficient of xⁿ)</strong>.</p>
+<hr />
+<h2 id="maxima-and-minima">3.5 Maxima and minima</h2>
+<ul>
+<li><strong>Critical points:</strong> points where f′(x) = 0 or where f′
+does not exist.</li>
+<li><strong>First-derivative test:</strong> if f′ changes from + to −,
+the point is a local max. If it changes from − to +, it is a local min.
+If the sign does not change, the point is neither (for example x³ at
+0).</li>
+<li><strong>Second-derivative test:</strong> at a point with f′(c) = 0,
+f″(c) &lt; 0 means a local max and f″(c) &gt; 0 means a local min. If
+f″(c) = 0, use a higher derivative: if the first non-zero derivative has
+<strong>even</strong> order n, the point is an extremum. If it has odd
+order, the point is an <strong>inflection point</strong>.</li>
+<li><strong>Global extrema on [a,b]:</strong> evaluate f at every
+critical point and at both endpoints, then compare.</li>
+<li><strong>Convex function:</strong> f″ ≥ 0 everywhere. <strong>A local
+min of a convex function is a global min.</strong> Examples: x², eˣ,
+|x|, −ln x. Concave means f″ ≤ 0.</li>
+<li><strong>Inflection point:</strong> a point where f″ changes
+sign.</li>
+</ul>
+<p><strong>Optimisation in one variable.</strong> Write the objective as
+a function of one variable using the constraint, then set its derivative
+to zero, then check that the point is really a max/min and check the
+endpoints.</p>
+<p><strong>Gradient descent:</strong> x_{k+1} = x_k − η f′(x_k). - If η
+is too large, the iterates oscillate or diverge. - For f(x) = ax²/2,
+gradient descent converges when 0 &lt; η &lt; 2/a.</p>
+<p><strong>Newton’s method for optimisation:</strong> x_{k+1} = x_k −
+f′(x_k)/f″(x_k). For a quadratic it converges in one step.</p>
+<hr />
+<h2 id="worked-examples-2">3.6 Worked examples</h2>
+<p><strong>Example 1.</strong> lim_{x→∞} (1 + 2/x)^x =
+<strong>e²</strong>.</p>
+<p><strong>Example 2.</strong> lim_{x→0} (sin x − x)/x³.
+<em>Solution.</em> sin x − x = −x³/6 + …, so the limit is
+<strong>−1/6</strong>.</p>
+<p><strong>Example 3.</strong> lim_{x→0} (eˣ − 1 − x)/x².
+<em>Solution.</em> eˣ − 1 − x = x²/2 + …, so the limit is
+<strong>1/2</strong>.</p>
+<p><strong>Example 4.</strong> lim_{x→0} (1 + sin x)^{1/x}.
+<em>Solution.</em> This is a 1^∞ form, so the limit is e^{lim sin x / x}
+= <strong>e</strong>.</p>
+<p><strong>Example 5.</strong> lim_{x→0⁺} x^x. <em>Solution.</em> ln y =
+x ln x → 0, so y → <strong>1</strong>.</p>
+<p><strong>Example 6 (continuity).</strong> f(x) = sin(3x)/x for x ≠ 0
+and f(0) = k. Find k so that f is continuous. <em>Solution.</em>
+sin(3x)/x = 3 · sin(3x)/(3x) → 3, so <strong>k = 3</strong>.</p>
+<p><strong>Example 7 (differentiability).</strong> Is f(x) = |x − 1| +
+|x − 2| differentiable everywhere? Find its minimum. <em>Solution.</em>
+It has corners at x = 1 and x = 2, so it is not differentiable there.
+For x in [1, 2], f = (x − 1) + (2 − x) = 1. So the <strong>minimum is
+1</strong>, attained on the whole interval [1, 2]. In general, Σ|x − aᵢ|
+is minimised at the <strong>median</strong> of the aᵢ. (Similarly, Σ(x −
+aᵢ)² is minimised at the <strong>mean</strong>.)</p>
+<p><strong>Example 8 (global extrema).</strong> f(x) = x³ − 6x² + 9x + 1
+on [0, 4]. <em>Solution.</em> f′ = 3x² − 12x + 9 = 3(x − 1)(x − 3), so
+the critical points are x = 1 and x = 3. f(0) = 1, f(1) = 5, f(3) = 1,
+f(4) = 64 − 96 + 36 + 1 = 5. <strong>Global max = 5</strong> (at x = 1
+and x = 4). <strong>Global min = 1</strong> (at x = 0 and x = 3). Note
+that x = 1 is a local max (f″(1) = −6 &lt; 0) and x = 3 is a local min
+(f″(3) = 6 &gt; 0).</p>
+<p><strong>Example 9.</strong> Maximise f(x) = x e^{−x}.
+<em>Solution.</em> f′ = e^{−x}(1 − x) = 0 gives x = 1. Then f″(1) =
+e^{−1}(1 − 2) &lt; 0, so this is a max. The <strong>maximum value is 1/e
+≈ 0.3679</strong>.</p>
+<p><strong>Example 10 (box problem).</strong> Squares of side x are cut
+from the corners of a 12×12 sheet, and the sides are folded up to make a
+box. Find the maximum volume. <em>Solution.</em> V = x(12 − 2x)². V′ =
+(12 − 2x)² − 4x(12 − 2x) = (12 − 2x)(12 − 6x) = 0 gives x = 2 (x = 6
+gives V = 0). <strong>V_max = 2·64 = 128.</strong></p>
+<p><strong>Example 11 (Taylor approximation).</strong> Estimate ln(1.1)
+using the first three terms. <em>Solution.</em> 0.1 − 0.005 + 0.000333 =
+<strong>0.09533</strong>. The true value is 0.09531.</p>
+<p><strong>Example 12 (n-th derivative from the series).</strong> f(x) =
+x² eˣ. Find f⁽⁵⁾(0). <em>Solution.</em> x² eˣ = Σ x^{n+2}/n!, so the
+coefficient of x⁵ is 1/3! = 1/6. Then f⁽⁵⁾(0) = 5!/6 =
+<strong>20</strong>.</p>
+<p><strong>Example 13 (LMVT).</strong> For f(x) = x² on [1, 3], find c.
+<em>Solution.</em> 2c = (9 − 1)/2 = 4, so <strong>c = 2</strong>.</p>
+<p><strong>Example 14 (gradient descent).</strong> f(x) = (x − 3)², x₀ =
+0, η = 0.25. Find x₂. <em>Solution.</em> f′ = 2(x − 3). x₁ = 0 −
+0.25·(−6) = 1.5. x₂ = 1.5 − 0.25·(−3) = <strong>2.25</strong>. Each step
+halves the distance to 3.</p>
+<p><strong>Example 15 (higher-order test).</strong> Classify x = 0 for
+f(x) = x⁴ and for g(x) = x³. <em>Solution.</em> For f, the first
+non-zero derivative at 0 is f⁽⁴⁾ = 24 &gt; 0, which has even order, so x
+= 0 is a <strong>local min</strong>. For g, the first non-zero
+derivative is g‴ = 6, which has odd order, so x = 0 is a <strong>point
+of inflection</strong>.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-2">3.7 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (NAT).</strong> lim_{x→0} (1 − cos 2x)/x².</p>
+<p><strong>Q2 (NAT).</strong> lim_{x→∞} (√(x² + 4x) − x).</p>
+<p><strong>Q3 (MCQ).</strong> f(x) = x|x|. At x = 0, f is (A) not
+continuous (B) continuous but not differentiable (C) differentiable and
+f′(0) = 0 (D) differentiable and f′(0) = 1</p>
+<p><strong>Q4 (NAT).</strong> The maximum value of f(x) = 2x³ − 9x² +
+12x + 5 on [0, 3].</p>
+<p><strong>Q5 (NAT).</strong> The coefficient of x³ in the Maclaurin
+series of e^{2x}.</p>
+<p><strong>Q6 (MSQ).</strong> Which functions are convex on ℝ? (A) eˣ
+(B) x³ (C) |x| (D) x⁴ − x²</p>
+<p><strong>Q7 (NAT).</strong> The minimum of f(x) = Σ_{i=1}^{5} (x −
+i)².</p>
+<p><strong>Q8 (NAT).</strong> The value of x at which x^{1/x} (x &gt; 0)
+attains its maximum. Give it to 3 decimal places.</p>
+<p><strong>Q9 (MCQ).</strong> Gradient descent on f(x) = 5x² converges
+for any starting point if the learning rate η satisfies (A) η &lt; 0.4
+(B) η &lt; 0.2 (C) η &lt; 1 (D) η &lt; 2</p>
+<p><strong>Q10 (NAT).</strong> lim_{x→0} (tan x − sin x)/x³.</p>
+<hr />
+<h3 id="answer-key-with-solutions-2">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>2.</strong> 1 − cos 2x ≈ (2x)²/2 = 2x².</li>
+<li><strong>2.</strong> Multiply and divide by the conjugate: 4x/(√(x² +
+4x) + x) → 4/2 = 2.</li>
+<li><strong>(C).</strong> f = x² for x ≥ 0 and −x² for x &lt; 0. The
+derivative from both sides is 0.</li>
+<li><strong>14.</strong> f′ = 6(x − 1)(x − 2). f(0) = 5, f(1) = 10, f(2)
+= 9, f(3) = 54 − 81 + 36 + 5 = 14.</li>
+<li><strong>4/3 ≈ 1.333.</strong> 2³/3! = 8/6.</li>
+<li><strong>(A), (C).</strong> For x³, f″ = 6x &lt; 0 when x &lt; 0. For
+x⁴ − x², f″ = 12x² − 2 &lt; 0 near 0.</li>
+<li><strong>10.</strong> The minimum is at the mean, x = 3: 4 + 1 + 0 +
+1 + 4 = 10.</li>
+<li><strong>e ≈ 2.718.</strong> Let y = (ln x)/x. Then y′ = (1 − ln
+x)/x² = 0 gives x = e.</li>
+<li><strong>(B).</strong> f″ = 10, so we need η &lt; 2/10.</li>
+<li><strong>0.5.</strong> tan x − sin x = x³/3 + x³/6 + … = x³/2 +
+….</li>
+</ol>
+<h1 id="section-4-programming-python-data-structures-algorithms">Section
+4 — Programming (Python), Data Structures &amp; Algorithms</h1>
+<hr />
+<h2 id="python-essentials-that-gate-tests">4.1 Python essentials that
+GATE tests</h2>
+<h3 id="data-types-and-mutability">Data types and mutability</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mutable</th>
+<th>Immutable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>list, dict, set, bytearray</td>
+<td>int, float, bool, str, tuple, frozenset, bytes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Assignment does not copy. It creates an alias.</strong>
+After <code>b = a</code>, if <code>a</code> is a list then both names
+point to the same object.</li>
+<li><code>a += [4]</code> mutates the list <strong>in place</strong>, so
+every alias sees the change. <code>a = a + [4]</code> creates a
+<strong>new</strong> list.</li>
+<li><code>copy.copy</code> makes a shallow copy (the nested objects are
+shared). <code>copy.deepcopy</code> copies everything recursively.</li>
+<li><code>is</code> checks identity (same object). <code>==</code>
+checks equality of values.</li>
+<li><strong>A mutable default argument is created only once</strong>,
+when the function is defined (see Example 1).</li>
+</ul>
+<h3 id="operators-and-built-ins">Operators and built-ins</h3>
+<ul>
+<li><code>7 // 2 = 3</code>, <code>-7 // 2 = -4</code> (floor division),
+<code>7 % 3 = 1</code>, <code>-7 % 3 = 2</code> (the result takes the
+sign of the divisor), <code>2 ** 3 ** 2 = 2 ** 9 = 512</code>
+(<code>**</code> is right-associative), <code>7 / 2 = 3.5</code></li>
+<li><code>and</code> / <code>or</code> return <strong>one of their
+operands</strong>, not a bool. <code>0 or 5</code> → <code>5</code>,
+<code>3 and 0</code> → <code>0</code>, <code>[] or &#39;x&#39;</code> →
+<code>&#39;x&#39;</code>.</li>
+<li>Falsy values:
+<code>0, 0.0, &#39;&#39;, [], {}, (), set(), None, False</code></li>
+<li>Slicing: <code>s[start:stop:step]</code>. The stop index is
+excluded. With a negative step the slice goes backwards.
+<code>s[::-1]</code> reverses the sequence.</li>
+<li><code>range(1, 10, 3)</code> → 1, 4, 7</li>
+<li><code>list.sort()</code> sorts in place and returns
+<code>None</code>. <code>sorted(x)</code> returns a new list. Both are
+<strong>stable</strong> (Timsort).</li>
+<li><code>dict</code> keeps insertion order (Python 3.7+). Keys must be
+hashable.</li>
+<li><code>set</code> has no order and removes duplicates.</li>
+<li>Comprehensions: <code>[x*x for x in range(5) if x % 2]</code> →
+<code>[1, 9]</code></li>
+<li>Generators (<code>yield</code>) produce values lazily. A generator
+can be iterated <strong>only once</strong>.</li>
+<li><code>zip</code> stops at the shortest input. <code>enumerate</code>
+gives (index, value) pairs.</li>
+<li><strong>Scope (LEGB):</strong> Local → Enclosing → Global →
+Built-in. Assigning to a name inside a function makes it local unless
+you declare it <code>global</code> or <code>nonlocal</code>. Reading the
+name before that assignment raises <code>UnboundLocalError</code>.</li>
+<li><strong>Closures in loops capture variables late.</strong>
+<code>[lambda: i for i in range(3)]</code> → calling each lambda gives
+<code>2, 2, 2</code>.</li>
+<li>String methods return <strong>new</strong> strings, because strings
+are immutable. <code>&quot;abc&quot;.upper()</code> does not change the
+original.</li>
+<li><code>print(*[1,2,3], sep=&#39;-&#39;)</code> → <code>1-2-3</code></li>
+</ul>
+<h3 id="recursion">Recursion</h3>
+<ul>
+<li>Every recursive call adds a stack frame. The default recursion limit
+is about 1000.</li>
+<li>Count the calls with a recurrence. For naive Fibonacci, C(n) = 1 +
+C(n−1) + C(n−2).</li>
+</ul>
+<hr />
+<h2 id="complexity-basics">4.2 Complexity basics</h2>
+<p>Order of growth: O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log
+n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!) &lt; O(nⁿ)</p>
+<p><strong>Master theorem.</strong> For T(n) = aT(n/b) + Θ(n^k): - If k
+&lt; log_b a → Θ(n^{log_b a}) - If k = log_b a → Θ(n^k log n) - If k
+&gt; log_b a → Θ(n^k)</p>
+<table>
+<thead>
+<tr class="header">
+<th>Recurrence</th>
+<th>Solution</th>
+<th>Example algorithm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T(n) = T(n/2) + 1</td>
+<td>Θ(log n)</td>
+<td>binary search</td>
+</tr>
+<tr class="even">
+<td>T(n) = 2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+<td>merge sort</td>
+</tr>
+<tr class="odd">
+<td>T(n) = T(n−1) + n</td>
+<td>Θ(n²)</td>
+<td>quicksort, worst case</td>
+</tr>
+<tr class="even">
+<td>T(n) = T(n−1) + 1</td>
+<td>Θ(n)</td>
+<td>linear recursion</td>
+</tr>
+<tr class="odd">
+<td>T(n) = 2T(n−1) + 1</td>
+<td>Θ(2ⁿ)</td>
+<td>Tower of Hanoi (2ⁿ − 1 moves)</td>
+</tr>
+<tr class="even">
+<td>T(n) = 2T(n/2) + 1</td>
+<td>Θ(n)</td>
+<td>tree traversal</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="stacks">4.3 Stacks</h2>
+<p>LIFO. push, pop and peek are all O(1). In Python you can use
+<code>list.append</code> and <code>list.pop()</code>.</p>
+<p><strong>Applications:</strong> - Function calls and recursion -
+Checking balanced parentheses - Undo - <strong>Infix → postfix
+conversion</strong> - <strong>Evaluating postfix expressions</strong> -
+DFS</p>
+<p><strong>Infix → postfix algorithm.</strong> Scan left to right. - An
+operand goes straight to the output. - <code>(</code> is pushed. - When
+you see <code>)</code>, pop operators to the output until you reach
+<code>(</code>. - When you see an operator, first pop every operator on
+the stack with <strong>higher precedence, or equal precedence if the
+operator is left-associative</strong>, then push the new one. -
+Precedence: <code>^</code> (right-associative) &gt; <code>* /</code>
+&gt; <code>+ -</code>.</p>
+<p><strong>Evaluating postfix.</strong> Push operands. When you see an
+operator, pop b, then pop a, and push (a op b). The order matters for −
+and /.</p>
+<p><strong>Stack permutations.</strong> If 1..n are pushed in order and
+popped at arbitrary times, the number of possible output orders is the
+Catalan number Cₙ = C(2n,n)/(n+1): 1, 1, 2, 5, 14, 42, … A sequence is
+<strong>impossible</strong> if it contains the pattern “3 … 1 … 2”. For
+n = 3, the order 3, 1, 2 cannot be produced.</p>
+<hr />
+<h2 id="queues">4.4 Queues</h2>
+<p>FIFO. enqueue and dequeue are O(1). In Python use
+<code>collections.deque</code>, because <code>list.pop(0)</code> is
+O(n).</p>
+<ul>
+<li><strong>Circular queue</strong> (array of size n): rear = (rear + 1)
+% n.
+<ul>
+<li>One convention: empty when front == rear, and full when (rear + 1) %
+n == front. With this convention the queue holds at most n − 1
+items.</li>
+</ul></li>
+<li><strong>Deque:</strong> insert and delete at both ends.</li>
+<li><strong>Priority queue:</strong> usually implemented with a
+<strong>binary heap</strong>. Insert and extract-min are O(log n), and
+building a heap from n items is O(n).</li>
+<li><strong>Queue from two stacks:</strong> amortised O(1) per
+operation.</li>
+<li><strong>Stack from two queues:</strong> one operation becomes
+O(n).</li>
+</ul>
+<hr />
+<h2 id="linked-lists">4.5 Linked lists</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Singly linked list</th>
+<th>Array</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Access k-th element</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr class="even">
+<td>Insert/delete at head</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr class="odd">
+<td>Insert at tail</td>
+<td>O(n), or O(1) if you keep a tail pointer</td>
+<td>O(1) amortised</td>
+</tr>
+<tr class="even">
+<td>Delete a given node (with a pointer to it)</td>
+<td>O(n) singly, because you need the previous node; O(1) doubly</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Search</td>
+<td>O(n)</td>
+<td>O(n), or O(log n) if sorted</td>
+</tr>
+</tbody>
+</table>
+<p>Standard techniques: - <strong>Reversing a list:</strong> iterate
+with three pointers (prev, curr, next). - <strong>Finding the middle, or
+detecting a cycle (Floyd’s algorithm):</strong> use a slow pointer that
+moves 1 step and a fast pointer that moves 2 steps. - <strong>Merging
+two sorted lists:</strong> O(m + n). - Binary search on a linked list is
+<strong>not</strong> efficient.</p>
+<hr />
+<h2 id="trees">4.6 Trees</h2>
+<p><strong>Binary tree facts.</strong> Here height h counts edges, so a
+single node has height 0. - The maximum number of nodes is 2^{h+1} − 1.
+The minimum height for n nodes is ⌈log₂(n+1)⌉ − 1. - <strong>n₀ = n₂ +
+1</strong>: the number of leaves is one more than the number of nodes
+with two children. - A tree with n nodes has n − 1 edges. - A full
+binary tree with i internal nodes has i + 1 leaves. - The number of
+structurally different binary trees with n nodes is the Catalan number
+Cₙ.</p>
+<p><strong>Traversals:</strong> - Preorder: Root, Left, Right - Inorder:
+Left, Root, Right - Postorder: Left, Right, Root - Level order: BFS with
+a queue</p>
+<p>A binary tree is uniquely determined by its <strong>inorder together
+with its preorder or postorder</strong>. Preorder plus postorder is
+<strong>not</strong> enough unless the tree is full.</p>
+<p><strong>Binary search tree (BST):</strong> - The inorder traversal is
+sorted. - Search, insert and delete are O(h): O(log n) when balanced and
+O(n) when skewed, for example when the keys are inserted in sorted
+order. - To delete a node with two children, replace it with its
+<strong>inorder successor</strong> (the minimum of the right subtree) or
+its predecessor. - The number of BSTs on n distinct keys is Cₙ. - AVL
+trees keep balance factors in {−1, 0, 1} by doing rotations. Their
+height is O(log n).</p>
+<p><strong>Binary heap:</strong> - A complete binary tree stored in an
+array. For 0-indexed storage, the children of i are at 2i+1 and 2i+2,
+and the parent is at ⌊(i−1)/2⌋. - In a min-heap, every parent is ≤ its
+children. - Heapsort is O(n log n), in place and not stable.</p>
+<hr />
+<h2 id="hash-tables">4.7 Hash tables</h2>
+<p>The hash function h(k) maps a key to a slot. The <strong>load
+factor</strong> is α = n/m. - <strong>Chaining:</strong> each slot holds
+a linked list. An unsuccessful search costs Θ(1 + α) on average. -
+<strong>Open addressing</strong> (requires α &lt; 1): - Linear probing:
+h(k, i) = (h(k) + i) mod m. Suffers from primary clustering. - Quadratic
+probing: h(k) + c₁i + c₂i². Suffers from secondary clustering. - Double
+hashing: h₁(k) + i·h₂(k). The best of the three. - Expected probes for
+an unsuccessful search, assuming uniform hashing: about 1/(1 − α). - In
+Python, <code>dict</code> and <code>set</code> are hash tables. Lookup,
+insert and delete are O(1) on average and O(n) in the worst case.</p>
+<hr />
+<h2 id="searching">4.8 Searching</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Requirement</th>
+<th>Best</th>
+<th>Average/Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear search</td>
+<td>none</td>
+<td>O(1)</td>
+<td>O(n). On average (n+1)/2 comparisons for a successful search</td>
+</tr>
+<tr class="even">
+<td>Binary search</td>
+<td>sorted array</td>
+<td>O(1)</td>
+<td>O(log n). At most ⌊log₂ n⌋ + 1 comparisons</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> binary_search(a, x):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> <span class="dv">0</span>, <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> lo <span class="op">&lt;=</span> hi:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> a[mid] <span class="op">==</span> x: <span class="cf">return</span> mid</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> a[mid] <span class="op">&lt;</span> x: lo <span class="op">=</span> mid <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>: hi <span class="op">=</span> mid <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span></span></code></pre></div>
+<hr />
+<h2 id="sorting">4.9 Sorting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Space</th>
+<th>Stable</th>
+<th>In place</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Selection</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Bubble (with early-exit flag)</td>
+<td><strong>n</strong></td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Insertion</td>
+<td><strong>n</strong></td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Merge sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>O(n)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Quick sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td><strong>n²</strong></td>
+<td>O(log n) stack</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Heap sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>O(1)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key counts (frequently tested):</strong> - <strong>Selection
+sort:</strong> always n(n−1)/2 comparisons and <strong>at most n − 1
+swaps</strong>. It does the <strong>fewest swaps</strong> of these
+algorithms, which is why it is useful when writes are expensive. -
+<strong>Bubble sort:</strong> after pass i, the i largest elements are
+in their final positions. The number of swaps equals the <strong>number
+of inversions</strong>. - <strong>Insertion sort:</strong> the number of
+shifts equals the <strong>number of inversions</strong>, and the running
+time is O(n + inversions). It is the best choice for nearly sorted data.
+The worst case (reverse-sorted input) has n(n−1)/2 inversions. -
+<strong>Merge sort:</strong> merging lists of sizes m and n takes at
+most m + n − 1 comparisons and at least min(m, n). Total comparisons are
+Θ(n log n). - <strong>Quicksort:</strong> the worst case happens when
+the pivot is always the smallest or largest element, for example on
+sorted input with the first or last element as pivot. The recurrence is
+then T(n) = T(n−1) + n. A random pivot gives expected O(n log n). -
+<strong>Any comparison sort</strong> needs Ω(n log n) comparisons in the
+worst case.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort(a):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(a)):</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        key, j <span class="op">=</span> a[i], i <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> j <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> a[j] <span class="op">&gt;</span> key:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            a[j<span class="op">+</span><span class="dv">1</span>] <span class="op">=</span> a[j]<span class="op">;</span> j <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        a[j<span class="op">+</span><span class="dv">1</span>] <span class="op">=</span> key</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> partition(a, lo, hi):          <span class="co"># Lomuto scheme, pivot = last element</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    p, i <span class="op">=</span> a[hi], lo <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(lo, hi):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> a[j] <span class="op">&lt;=</span> p:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>            i <span class="op">+=</span> <span class="dv">1</span><span class="op">;</span> a[i], a[j] <span class="op">=</span> a[j], a[i]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    a[i<span class="op">+</span><span class="dv">1</span>], a[hi] <span class="op">=</span> a[hi], a[i<span class="op">+</span><span class="dv">1</span>]</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> i <span class="op">+</span> <span class="dv">1</span></span></code></pre></div>
+<hr />
+<h2 id="graph-theory-basics">4.10 Graph theory basics</h2>
+<ul>
+<li><strong>Handshake lemma:</strong> Σ deg(v) = 2|E|. So the number of
+odd-degree vertices is always even.</li>
+<li>A simple undirected graph has at most n(n−1)/2 edges. Kₙ has exactly
+n(n−1)/2 edges.</li>
+<li><strong>Tree:</strong> connected and acyclic, with n − 1 edges. Any
+two vertices have exactly one path between them.</li>
+<li>A forest with k components has n − k edges.</li>
+<li><strong>Bipartite</strong> if and only if there is <strong>no odd
+cycle</strong>, which is the same as being 2-colourable. K_{m,n} has mn
+edges.</li>
+<li><strong>Euler circuit</strong> exists if and only if the graph is
+connected and every vertex has even degree. An <strong>Euler
+path</strong> exists if and only if exactly 0 or 2 vertices have odd
+degree.</li>
+<li>The number of labelled spanning trees of Kₙ is n^{n−2} (Cayley’s
+formula).</li>
+<li><strong>Representations:</strong>
+<ul>
+<li>Adjacency matrix: O(V²) space, O(1) to check whether an edge
+exists.</li>
+<li>Adjacency list: O(V + E) space. Better for sparse graphs.</li>
+</ul></li>
+<li>A <strong>DAG</strong> (directed acyclic graph) always has a
+topological order.</li>
+</ul>
+<hr />
+<h2 id="graph-traversals">4.11 Graph traversals</h2>
+<p><strong>BFS</strong> (uses a queue): O(V + E) with adjacency lists,
+O(V²) with a matrix. - It visits vertices level by level. - It finds
+<strong>shortest paths (fewest edges) in an unweighted graph</strong>. -
+In an undirected graph, the BFS tree has no forward edges. Non-tree
+edges join vertices on the same level or on adjacent levels.</p>
+<p><strong>DFS</strong> (uses a stack or recursion): O(V + E). - Each
+vertex gets a discovery time and a finish time. - <strong>Edge
+types:</strong> tree, back, forward and cross edges. A <strong>back edge
+exists if and only if the graph has a cycle.</strong> An undirected DFS
+has only tree edges and back edges. - Applications: - Topological sort:
+sort the vertices by decreasing finish time. - Connected components and
+strongly connected components (Kosaraju’s algorithm) - Detecting cycles
+- Finding articulation points</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bfs(g, s):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    seen, order, q <span class="op">=</span> {s}, [], deque([s])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> q:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> q.popleft()<span class="op">;</span> order.append(u)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> v <span class="kw">in</span> g[u]:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> v <span class="kw">not</span> <span class="kw">in</span> seen:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                seen.add(v)<span class="op">;</span> q.append(v)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> order</span></code></pre></div>
+<hr />
+<h2 id="shortest-paths">4.12 Shortest paths</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Handles</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BFS</td>
+<td>unweighted graphs</td>
+<td>O(V + E)</td>
+</tr>
+<tr class="even">
+<td>Dijkstra</td>
+<td><strong>non-negative</strong> edge weights</td>
+<td>O((V + E) log V) with a binary heap, O(V²) with an array</td>
+</tr>
+<tr class="odd">
+<td>Bellman–Ford</td>
+<td>negative edges, and detects negative cycles</td>
+<td>O(VE). It runs V − 1 relaxation rounds</td>
+</tr>
+<tr class="even">
+<td>Floyd–Warshall</td>
+<td>all pairs, negative edges allowed (no negative cycles)</td>
+<td>O(V³)</td>
+</tr>
+<tr class="odd">
+<td>DAG shortest path</td>
+<td>any weights, on a DAG</td>
+<td>O(V + E): relax in topological order</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relaxation:</strong> if d[u] + w(u, v) &lt; d[v], then set
+d[v] = d[u] + w(u, v) and parent[v] = u.</p>
+<p><strong>Dijkstra</strong> is greedy. It repeatedly finalises the
+unvisited vertex with the smallest distance. It <strong>can give wrong
+answers when there are negative edges.</strong></p>
+<hr />
+<h2 id="worked-examples-3">4.13 Worked examples</h2>
+<p><strong>Example 1 (mutable default argument).</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x, l<span class="op">=</span>[]):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    l.append(x)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> l</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(f(<span class="dv">1</span>))<span class="op">;</span> <span class="bu">print</span>(f(<span class="dv">2</span>))<span class="op">;</span> <span class="bu">print</span>(f(<span class="dv">3</span>, []))</span></code></pre></div>
+<p>Output: <code>[1]</code>, <code>[1, 2]</code>, <code>[3]</code>. The
+default list is created once and shared between calls that don’t pass
+<code>l</code>.</p>
+<hr />
+<p><strong>Example 2 (aliasing).</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]<span class="op">;</span> b <span class="op">=</span> a<span class="op">;</span> b <span class="op">+=</span> [<span class="dv">4</span>]<span class="op">;</span> c <span class="op">=</span> a<span class="op">;</span> c <span class="op">=</span> c <span class="op">+</span> [<span class="dv">5</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a, b, c)</span></code></pre></div>
+<p>Output: <code>[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3, 4, 5]</code>. The
+<code>+=</code> changes the shared list in place. The
+<code>c + [5]</code> creates a new list, so <code>a</code> is not
+affected.</p>
+<hr />
+<p><strong>Example 3 (slicing).</strong> <code>s = &quot;GATEDA2027&quot;</code>.
+What is <code>s[::-2]</code>? The indices are 0:G 1:A 2:T 3:E 4:D 5:A
+6:2 7:0 8:2 9:7. Starting from index 9 and stepping by −2 gives indices
+9, 7, 5, 3, 1, which are <strong><code>&quot;70AEA&quot;</code></strong>. Also,
+<code>s[2:6]</code> = <code>&quot;TEDA&quot;</code> and <code>s[-3:]</code> =
+<code>&quot;027&quot;</code>.</p>
+<hr />
+<p><strong>Example 4 (recursion and counting calls).</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> g(n):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span> <span class="cf">else</span> g(n<span class="op">-</span><span class="dv">1</span>) <span class="op">+</span> g(n<span class="op">-</span><span class="dv">2</span>)</span></code></pre></div>
+<p>g(5) = 8, because g(0..5) = 1, 1, 2, 3, 5, 8. The number of calls
+satisfies C(n) = 1 + C(n−1) + C(n−2) with C(0) = C(1) = 1. That gives
+C(2) = 3, C(3) = 5, C(4) = 9, <strong>C(5) = 15</strong>.</p>
+<hr />
+<p><strong>Example 5 (late-binding closures and scope).</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> [<span class="kw">lambda</span>: i<span class="op">*</span>i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([f() <span class="cf">for</span> f <span class="kw">in</span> fs])          <span class="co"># [9, 9, 9, 9]</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> h():</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x)<span class="op">;</span> x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>h()                                <span class="co"># UnboundLocalError</span></span></code></pre></div>
+<hr />
+<p><strong>Example 6 (evaluating postfix).</strong> Evaluate
+<code>6 2 3 + - 3 8 2 / + *</code>. The stack evolves as follows: - 6,
+2, 3 → <code>+</code> gives 5 → <code>-</code> gives 6 − 5 = 1 - push 3,
+8, 2 → <code>/</code> gives 4 → <code>+</code> gives 3 + 4 = 7 -
+<code>*</code> gives 1 × 7 = <strong>7</strong></p>
+<hr />
+<p><strong>Example 7 (infix → postfix).</strong>
+<code>A + B * C - D / E</code> →
+<strong><code>A B C * + D E / -</code></strong>.
+<code>(A + B) * (C - D) ^ E ^ F</code> →
+<strong><code>A B + C D - E F ^ ^ *</code></strong>. Here <code>^</code>
+is right-associative, so the ^ operators are not popped when another ^
+arrives.</p>
+<hr />
+<p><strong>Example 8 (BST traversals).</strong> Insert 50, 30, 70, 20,
+40, 60, 80. - Preorder: <strong>50 30 20 40 70 60 80</strong> - Inorder:
+20 30 40 50 60 70 80 - Postorder: <strong>20 40 30 60 80 70
+50</strong></p>
+<p>If you delete 50 using the inorder successor, 60 becomes the
+root.</p>
+<hr />
+<p><strong>Example 9 (rebuilding a tree).</strong> Preorder: A B D E C
+F. Inorder: D B E A F C. Find the postorder. <em>Solution.</em> The root
+is A. The left subtree has inorder {D B E} and the right subtree has
+inorder {F C}. - On the left, B is the root, with D on its left and E on
+its right. - On the right, C is the root (it comes next in the
+preorder), and F is its left child.</p>
+<p><strong>Postorder: D E B F C A.</strong></p>
+<hr />
+<p><strong>Example 10 (linear probing).</strong> Insert 12, 18, 13, 2,
+3, 23, 5, 15 into a table of size 10 with h(k) = k mod 10. - 12 → 2 - 18
+→ 8 - 13 → 3 - 2 → 2 is taken, then 3 is taken, so <strong>4</strong> -
+3 → 3 and 4 are taken, so <strong>5</strong> - 23 → 3, 4, 5 are taken,
+so <strong>6</strong> - 5 → 5 and 6 are taken, so <strong>7</strong> -
+15 → 5, 6, 7, 8 are taken, so <strong>9</strong></p>
+<p>Final table: [<em>, </em>, 12, 13, 2, 3, 23, 5, 18, 15]</p>
+<hr />
+<p><strong>Example 11 (inversions).</strong> How many swaps (shifts)
+does insertion sort make on [5, 2, 4, 6, 1, 3]? <em>Solution.</em> Count
+the inversions: - 5 is greater than 2, 4, 1, 3 → 4 - 2 is greater than 1
+→ 1 - 4 is greater than 1, 3 → 2 - 6 is greater than 1, 3 → 2</p>
+<p>Total = <strong>9 shifts</strong>. Bubble sort makes the same number
+of swaps.</p>
+<hr />
+<p><strong>Example 12 (bubble sort passes).</strong> Show [4, 3, 2, 1]
+after each pass. - Pass 1: [3, 2, 1, 4] - Pass 2: [2, 1, 3, 4] - Pass 3:
+[1, 2, 3, 4]</p>
+<p>There are 6 swaps in total, which is C(4, 2), the number of
+inversions.</p>
+<hr />
+<p><strong>Example 13 (binary search).</strong> What is the maximum
+number of comparisons for n = 1000? <em>Solution.</em> ⌊log₂ 1000⌋ + 1 =
+9 + 1 = <strong>10</strong>.</p>
+<hr />
+<p><strong>Example 14 (Dijkstra).</strong> The edges are A–B 4, A–C 1,
+C–B 2, B–D 1, C–D 5. Find the shortest distances from A.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Finalised vertex</th>
+<th>d(A)</th>
+<th>d(B)</th>
+<th>d(C)</th>
+<th>d(D)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>init</td>
+<td>–</td>
+<td>0</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>A</td>
+<td>0</td>
+<td>4</td>
+<td>1</td>
+<td>∞</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>C</td>
+<td>0</td>
+<td>min(4, 1+2) = 3</td>
+<td>1</td>
+<td>1+5 = 6</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>B</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>min(6, 3+1) = 4</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>D</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The vertices are finalised in the order <strong>A, C, B, D</strong>,
+and the shortest path to D is A → C → B → D with cost 4.</p>
+<hr />
+<p><strong>Example 15 (BFS and DFS orders).</strong> The adjacency lists
+are 1: [2, 3], 2: [4], 3: [4, 5], 4: [6], 5: [6], 6: []. - BFS from 1:
+<strong>1 2 3 4 5 6</strong> - DFS from 1 (recursive, visiting
+neighbours in list order): <strong>1 2 4 6 3 5</strong></p>
+<hr />
+<p><strong>Example 16 (quicksort partition).</strong> Apply the Lomuto
+partition to [7, 2, 1, 6, 8, 5, 3, 4], using the pivot 4.
+<em>Solution.</em> The elements ≤ 4 are 2, 1 and 3, and they are moved
+to the front in the order they appear. The array becomes [2, 1, 3,
+<strong>4</strong>, 8, 5, 7, 6], and the pivot ends at index 3.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-3">4.14 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (MCQ).</strong> What does this print?</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x[:]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>y.append(<span class="dv">4</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(x), <span class="bu">len</span>(y))</span></code></pre></div>
+<ol type="A">
+<li>3 4 (B) 4 4 (C) 3 3 (D) error</li>
+</ol>
+<p><strong>Q2 (NAT).</strong> What does this print?</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(n):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">==</span> <span class="dv">0</span>: <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">%</span> <span class="dv">10</span> <span class="op">+</span> f(n <span class="op">//</span> <span class="dv">10</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(f(<span class="dv">98765</span>))</span></code></pre></div>
+<p><strong>Q3 (NAT).</strong> Evaluate the postfix expression
+<code>5 3 2 * + 4 2 / -</code>.</p>
+<p><strong>Q4 (MSQ).</strong> Which of these sorting algorithms are
+stable in their standard implementation? (A) Insertion (B) Selection (C)
+Merge (D) Quick</p>
+<p><strong>Q5 (NAT).</strong> The number of distinct output orders when
+1, 2, 3, 4 are pushed in order onto a stack, with pops interleaved.</p>
+<p><strong>Q6 (NAT).</strong> The minimum height of a binary tree with
+100 nodes (a single node has height 0).</p>
+<p><strong>Q7 (MCQ).</strong> The worst-case running time to find an
+element in a BST with n nodes is (A) O(log n) (B) O(n) (C) O(n log n)
+(D) O(1)</p>
+<p><strong>Q8 (NAT).</strong> A binary tree has 20 leaves, and every
+internal node has exactly 2 children. Find the total number of
+nodes.</p>
+<p><strong>Q9 (MCQ).</strong> What does this print?</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> {}</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> w <span class="kw">in</span> <span class="st">&quot;abracadabra&quot;</span>:</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    d[w] <span class="op">=</span> d.get(w, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(d, key<span class="op">=</span>d.get), <span class="bu">len</span>(d))</span></code></pre></div>
+<ol type="A">
+<li>a 5 (B) b 5 (C) a 11 (D) r 4</li>
+</ol>
+<p><strong>Q10 (NAT).</strong> Merge sort is applied to an array of 8
+elements. Find the maximum total number of comparisons.</p>
+<p><strong>Q11 (MCQ).</strong> Which algorithm finds the shortest paths
+from a source in a graph with negative edge weights but no negative
+cycles? (A) Dijkstra (B) BFS (C) Bellman–Ford (D) Prim</p>
+<p><strong>Q12 (NAT).</strong> A simple undirected graph has 8 vertices,
+each of degree 3. Find the number of edges.</p>
+<p><strong>Q13 (MCQ).</strong> What does this print?</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([i<span class="op">*</span>j <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i)])</span></code></pre></div>
+<ol type="A">
+<li>[0, 0, 2] (B) [0, 1, 2] (C) [0, 2] (D) []</li>
+</ol>
+<p><strong>Q14 (NAT).</strong> How many swaps does selection sort
+perform on [3, 1, 2]? Count only swaps where i ≠ min_index.</p>
+<p><strong>Q15 (MSQ).</strong> Which statements about DFS on a directed
+graph are true? (A) A back edge implies a cycle (B) The finish times
+give a topological order of a DAG (in reverse) (C) DFS finds shortest
+paths in unweighted graphs (D) DFS runs in O(V + E) with adjacency
+lists</p>
+<p><strong>Q16 (NAT).</strong> A hash table has 7 slots, h(k) = k mod 7
+and linear probing. Insert 10, 17, 24, 3. In which slot does 3 end
+up?</p>
+<hr />
+<h3 id="answer-key-with-solutions-3">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>(A).</strong> <code>x[:]</code> makes a copy.</li>
+<li><strong>35.</strong> The sum of the digits: 9 + 8 + 7 + 6 + 5.</li>
+<li><strong>9.</strong> 3·2 = 6, then 5 + 6 = 11, then 4/2 = 2, then 11
+− 2 = 9. (In Python, <code>/</code> gives 9.0.)</li>
+<li><strong>(A), (C).</strong></li>
+<li><strong>14.</strong> The Catalan number C₄.</li>
+<li><strong>6.</strong> ⌈log₂ 101⌉ − 1 = 7 − 1 = 6, since a height of 6
+allows up to 127 nodes.</li>
+<li><strong>(B).</strong> A skewed tree.</li>
+<li><strong>39.</strong> There are 19 internal nodes (n₀ = n₂ + 1), so
+20 + 19 = 39.</li>
+<li><strong>(A).</strong> The counts are a:5, b:2, r:2, c:1, d:1, so
+there are 5 distinct keys and ‘a’ is the most frequent.</li>
+<li><strong>17.</strong> The merges cost 4·(1+1−1) + 2·(2+2−1) + (4+4−1)
+= 4 + 6 + 7.</li>
+<li><strong>(C).</strong></li>
+<li><strong>12.</strong> 8·3/2.</li>
+<li><strong>(A).</strong> The pairs (i, j) are (1, 0), (2, 0), (2, 1),
+which give the products 0, 0, 2.</li>
+<li><strong>2.</strong> At i = 0, the minimum is 1 (index 1), so swap to
+get [1, 3, 2]. At i = 1, the minimum is 2 (index 2), so swap to get [1,
+2, 3]. Trace it step by step rather than guessing.</li>
+<li><strong>(A), (B), (D).</strong></li>
+<li><strong>Slot 6.</strong> 10 → 3, 17 → 3 is taken so 4, 24 → 3 and 4
+are taken so 5, 3 → 3, 4 and 5 are taken so 6.</li>
+</ol>
+<h1 id="section-5-database-management-data-warehousing">Section 5 —
+Database Management &amp; Data Warehousing</h1>
+<hr />
+<h2 id="er-model">5.1 ER model</h2>
+<ul>
+<li><strong>Entity:</strong> a real-world object. <strong>Entity
+set:</strong> a collection of entities of the same type.</li>
+<li><strong>Attributes:</strong>
+<ul>
+<li>Simple or composite (for example, name = first + last)</li>
+<li>Single-valued or <strong>multivalued</strong> (for example, phone
+numbers; drawn as a double ellipse)</li>
+<li>Stored or <strong>derived</strong> (for example, age derived from
+date of birth; drawn as a dashed ellipse)</li>
+<li>Key attribute (underlined)</li>
+</ul></li>
+<li><strong>Relationship:</strong> an association between entities. Its
+<strong>degree</strong> is the number of entity sets it involves (unary,
+binary, ternary).</li>
+<li><strong>Cardinality ratio:</strong> 1:1, 1:N, M:N.</li>
+<li><strong>Participation:</strong> <strong>total</strong> (double line,
+every entity must take part) or partial.</li>
+<li><strong>Weak entity</strong> (double rectangle): it has no key of
+its own and is identified through its <strong>owner</strong> via an
+identifying relationship (double diamond). It always has total
+participation. Its key is the owner’s key plus its partial key
+(discriminator).</li>
+<li><strong>Specialisation and generalisation</strong> (ISA
+hierarchies).</li>
+</ul>
+<p><strong>ER → relational mapping (how many tables do you
+need?):</strong> | Construct | Tables | |—|—| | Strong entity | 1 table
+| | Weak entity | 1 table, whose primary key is the owner’s PK + the
+partial key | | 1:1 relationship | Merge into either side by adding an
+FK to the side with <strong>total</strong> participation. If both sides
+are total, everything can go into <strong>one table</strong> | | 1:N
+relationship | Add the FK on the <strong>N side</strong>. No separate
+table is needed | | M:N relationship | A <strong>separate
+table</strong>, whose PK = PK₁ + PK₂ | | Multivalued attribute | A
+separate table (entity PK, attribute value) | | n-ary relationship | A
+separate table |</p>
+<p>Example: E1 —(M:N)— E2 needs a <strong>minimum of 3 tables</strong>.
+E1 —(1:N)— E2 needs <strong>2 tables</strong>.</p>
+<hr />
+<h2 id="relational-model-and-keys">5.2 Relational model and keys</h2>
+<ul>
+<li>A <strong>relation</strong> is a set of tuples. It has no duplicate
+tuples, and the order of tuples does not matter. The
+<strong>degree</strong> is the number of attributes and the
+<strong>cardinality</strong> is the number of tuples.</li>
+<li><strong>Super key:</strong> any set of attributes that uniquely
+identifies a tuple.</li>
+<li><strong>Candidate key:</strong> a <em>minimal</em> super key.</li>
+<li><strong>Primary key:</strong> the candidate key chosen to identify
+tuples. It cannot be NULL.</li>
+<li><strong>Foreign key:</strong> a set of attributes that refers to the
+PK (or a unique key) of another relation.</li>
+<li><strong>Prime attribute:</strong> an attribute that belongs to some
+candidate key.</li>
+<li>If R has n attributes and A is a candidate key on its own, the
+number of super keys containing A is 2^{n−1}.</li>
+</ul>
+<p><strong>Integrity constraints:</strong> - <strong>Domain
+constraint:</strong> every value must come from the attribute’s domain.
+- <strong>Entity integrity:</strong> the PK cannot be NULL. -
+<strong>Referential integrity:</strong> an FK value must match an
+existing PK value, or be NULL. - When a referenced tuple is deleted or
+updated, the options are <code>ON DELETE CASCADE</code>,
+<code>SET NULL</code>, <code>SET DEFAULT</code>, and
+<code>RESTRICT</code>/<code>NO ACTION</code>. - <strong>Key (uniqueness)
+constraint</strong>, <code>NOT NULL</code>, <code>CHECK</code>, and
+general assertions.</p>
+<hr />
+<h2 id="relational-algebra">5.3 Relational algebra</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Symbol</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Select</td>
+<td>σ_cond(R)</td>
+<td>picks rows. It is commutative: σ_a(σ_b R) = σ_b(σ_a R)</td>
+</tr>
+<tr class="even">
+<td>Project</td>
+<td>π_attrs(R)</td>
+<td>picks columns and <strong>removes duplicates</strong></td>
+</tr>
+<tr class="odd">
+<td>Union / Intersection / Difference</td>
+<td>∪ ∩ −</td>
+<td>the relations must be union-compatible</td>
+</tr>
+<tr class="even">
+<td>Cartesian product</td>
+<td>R × S</td>
+<td>gives |R|·|S| tuples</td>
+</tr>
+<tr class="odd">
+<td>Rename</td>
+<td>ρ</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Natural join</td>
+<td>R ⋈ S</td>
+<td>equality on the common attributes, which are kept once</td>
+</tr>
+<tr class="odd">
+<td>Theta join</td>
+<td>R ⋈_θ S</td>
+<td>σ_θ(R × S)</td>
+</tr>
+<tr class="even">
+<td>Left/right/full outer join</td>
+<td>⟕ ⟖ ⟗</td>
+<td>non-matching tuples are kept and padded with NULLs</td>
+</tr>
+<tr class="odd">
+<td>Division</td>
+<td>R ÷ S</td>
+<td>the “<strong>for all</strong>” queries</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The basic (complete) set of operators is {σ, π, ∪, −, ×, ρ}.
+Intersection can be derived: R ∩ S = R − (R − S).</li>
+<li><strong>Division:</strong> R(A, B) ÷ S(B) gives the A-values that
+are paired with <strong>every</strong> B in S. R ÷ S = π_A(R) − π_A(
+(π_A(R) × S) − R )</li>
+<li><strong>Join sizes:</strong>
+<ul>
+<li>If R and S have no common attributes, R ⋈ S = R × S.</li>
+<li>If the common attribute is a key of S and a foreign key in R (not
+null), then |R ⋈ S| = |R|.</li>
+<li>In general, 0 ≤ |R ⋈ S| ≤ |R|·|S|.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="tuple-relational-calculus-trc">5.4 Tuple relational calculus
+(TRC)</h2>
+<p>A query has the form {t | P(t)}. For example, “names of employees
+earning more than 50000”: { t.name | t ∈ Emp ∧ t.salary &gt; 50000 }</p>
+<p>“Students enrolled in <strong>all</strong> courses”: { s | s ∈
+Student ∧ ∀c ( c ∈ Course → ∃e ( e ∈ Enrolled ∧ e.sid = s.sid ∧ e.cid =
+c.cid ) ) }</p>
+<ul>
+<li><strong>Safe expressions</strong> are those whose results are
+guaranteed to be finite. {t | ¬(t ∈ R)} is <strong>unsafe</strong>.</li>
+<li>Safe TRC, safe domain relational calculus and basic relational
+algebra all have <strong>the same expressive power</strong> (relational
+completeness).</li>
+<li>Equivalences: ∀x P(x) ≡ ¬∃x ¬P(x), and (P → Q) ≡ (¬P ∨ Q).</li>
+</ul>
+<hr />
+<h2 id="sql">5.5 SQL</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] cols, agg(<span class="op">..</span>.)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span>   t1 <span class="kw">JOIN</span> t2 <span class="kw">ON</span> <span class="op">..</span>.</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span>  row_condition          <span class="co">-- applied before grouping, aggregates not allowed here</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> cols</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> group_condition        <span class="co">-- applied after grouping, can use aggregates</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> cols [<span class="kw">ASC</span>|<span class="kw">DESC</span>]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span>  n;</span></code></pre></div>
+<p><strong>Logical order of evaluation:</strong> FROM → WHERE → GROUP BY
+→ HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.</p>
+<p><strong>NULL semantics (very frequently tested):</strong> - Any
+comparison with NULL gives <strong>UNKNOWN</strong>.
+<code>NULL = NULL</code> is UNKNOWN. Use <code>IS NULL</code> instead. -
+WHERE keeps only rows where the condition is <strong>TRUE</strong>. -
+Three-valued logic: TRUE AND UNKNOWN = UNKNOWN, FALSE AND UNKNOWN =
+FALSE, TRUE OR UNKNOWN = TRUE. - Aggregates <strong>ignore
+NULLs</strong>, except <code>COUNT(*)</code>. AVG = SUM/COUNT(col) over
+the non-null values. -
+<code>x NOT IN (subquery that contains a NULL)</code> → <strong>no
+rows</strong> are returned. - GROUP BY puts all NULLs into one
+group.</p>
+<p><strong>Subqueries:</strong> - <code>IN</code> and
+<code>NOT IN</code>; <code>EXISTS</code> and <code>NOT EXISTS</code> (a
+correlated subquery is evaluated once per outer row) -
+<code>&gt; ALL(...)</code> means greater than the max.
+<code>&gt; ANY(...)</code> means greater than the min. -
+<code>&gt; ALL(empty set)</code> is TRUE.
+<code>&gt; ANY(empty set)</code> is FALSE. - Set operations:
+<code>UNION</code> removes duplicates, <code>UNION ALL</code> keeps
+them; also <code>INTERSECT</code> and <code>EXCEPT</code>. - Views,
+<code>CREATE TABLE</code>, <code>PRIMARY KEY</code>,
+<code>FOREIGN KEY ... REFERENCES</code>, <code>CHECK</code>,
+<code>UNIQUE</code>.</p>
+<p><strong>SQL data types:</strong> INT, SMALLINT, BIGINT,
+DECIMAL(p,s)/NUMERIC, FLOAT/REAL, CHAR(n) (fixed length), VARCHAR(n)
+(variable length), TEXT, DATE, TIME, TIMESTAMP, BOOLEAN, BLOB/CLOB.</p>
+<p><strong>“Second highest salary”:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">MAX</span>(salary) <span class="kw">FROM</span> Emp <span class="kw">WHERE</span> salary <span class="op">&lt;</span> (<span class="kw">SELECT</span> <span class="fu">MAX</span>(salary) <span class="kw">FROM</span> Emp);</span></code></pre></div>
+<hr />
+<h2 id="functional-dependencies-and-normalisation">5.6 Functional
+dependencies and normalisation</h2>
+<p><strong>FD:</strong> X → Y means that any two tuples that agree on X
+also agree on Y.</p>
+<p><strong>Armstrong’s axioms:</strong> reflexivity (Y ⊆ X ⇒ X → Y),
+augmentation (X → Y ⇒ XZ → YZ), transitivity. The derived rules are
+union, decomposition and pseudo-transitivity.</p>
+<p><strong>Attribute closure X⁺:</strong> start with X and keep adding
+the right-hand side of any FD whose left-hand side is already contained
+in the set. X is a super key if and only if X⁺ contains every
+attribute.</p>
+<p><strong>Finding the candidate keys:</strong> 1. Attributes that
+<strong>never appear on any right-hand side</strong> must be in
+<strong>every</strong> key. 2. Attributes that appear only on right-hand
+sides are in <strong>no</strong> key. 3. Try the core set of attributes
+from step 1 first, then extend it.</p>
+<p><strong>Minimal (canonical) cover:</strong> 1. Split every right-hand
+side into single attributes. 2. Remove extraneous attributes from the
+left-hand sides. 3. Remove redundant FDs.</p>
+<p><strong>Normal forms:</strong> | NF | Condition | |—|—| | 1NF | every
+attribute value is atomic | | 2NF | 1NF, and <strong>no partial
+dependency</strong>: no non-prime attribute depends on a proper subset
+of a candidate key | | 3NF | for every non-trivial X → A: <strong>X is a
+super key OR A is prime</strong> | | BCNF | for every non-trivial X → A:
+<strong>X is a super key</strong> |</p>
+<ul>
+<li>BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF.</li>
+<li>A relation with <strong>only two attributes is always in
+BCNF</strong>.</li>
+<li>If every candidate key is a single attribute, the relation is
+automatically in 2NF.</li>
+<li>If every attribute is prime, the relation is automatically in
+3NF.</li>
+</ul>
+<p><strong>Decomposition properties:</strong> - <strong>Lossless
+join:</strong> R into R₁ and R₂ is lossless if and only if (R₁ ∩ R₂) →
+R₁ or (R₁ ∩ R₂) → R₂ holds, meaning the common attributes form a key of
+one side. - <strong>Dependency preserving:</strong> (F₁ ∪ F₂)⁺ = F⁺. -
+<strong>3NF synthesis</strong> always achieves <strong>both</strong>
+lossless join and dependency preservation. <strong>BCNF</strong> always
+achieves a lossless join but may <strong>lose dependencies</strong>.</p>
+<hr />
+<h2 id="file-organisation-and-indexing">5.7 File organisation and
+indexing</h2>
+<ul>
+<li><strong>Blocking factor:</strong> bfr = ⌊block size / record size⌋
+(for unspanned records). The number of blocks is ⌈r / bfr⌉.</li>
+<li><strong>File organisations:</strong>
+<ul>
+<li>Heap (unordered): insertion is O(1); search is a linear scan, b/2
+blocks on average.</li>
+<li>Sorted/sequential: binary search takes ⌈log₂ b⌉ block accesses.</li>
+<li>Hashed: about 1 block access for an equality search. Not good for
+range queries.</li>
+</ul></li>
+<li><strong>Kinds of index:</strong>
+<ul>
+<li><strong>Primary index:</strong> on the ordering <strong>key</strong>
+field. It is <strong>sparse</strong>, with one entry per
+<strong>block</strong>.</li>
+<li><strong>Clustering index:</strong> on an ordering
+<strong>non-key</strong> field. One entry per distinct value.</li>
+<li><strong>Secondary index:</strong> on a non-ordering field. It is
+<strong>dense</strong>, with one entry per record (or per value, with
+indirection).</li>
+<li><strong>Dense</strong> indexes have an entry for every search-key
+value or record. <strong>Sparse</strong> indexes have entries for only
+some of them.</li>
+<li>A file can have at most <strong>one</strong> primary or clustering
+index, but many secondary indexes.</li>
+</ul></li>
+<li><strong>Multilevel index:</strong> the fan-out is fo = index bfr.
+The number of levels is ⌈log_fo(number of first-level entries)⌉. A
+search costs (levels + 1) block accesses.</li>
+<li><strong>B-tree / B⁺-tree:</strong>
+<ul>
+<li>B⁺-trees store the data pointers only in the leaves. The leaves are
+linked, which makes range queries efficient. All leaves are at the same
+depth.</li>
+<li><strong>Order of an internal node of a B⁺-tree:</strong> p·P_block +
+(p − 1)·K ≤ B, where K is the key size and P_block the block-pointer
+size.</li>
+<li><strong>Order of a leaf:</strong> q·(K + P_record) + P_block ≤
+B.</li>
+<li>Each node except the root is at least half full.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="data-preprocessing-and-transformation">5.8 Data preprocessing
+and transformation</h2>
+<p><strong>Data (attribute) types:</strong> - <strong>Nominal:</strong>
+categories with no order (colour) - <strong>Binary:</strong> symmetric
+or asymmetric - <strong>Ordinal:</strong> ordered categories
+(low/medium/high) - <strong>Numeric interval:</strong> no true zero (°C)
+- <strong>Numeric ratio:</strong> has a true zero (kg, income) -
+Discrete vs continuous</p>
+<p><strong>Normalisation (scaling):</strong> | Method | Formula | |—|—|
+| Min–max to [new_min, new_max] | v′ = (v − min)/(max − min) · (new_max
+− new_min) + new_min | | z-score | v′ = (v − μ)/σ | | Decimal scaling |
+v′ = v / 10^j, where j is the smallest integer with max|v′| &lt; 1 |</p>
+<p><strong>Discretisation and binning:</strong> -
+<strong>Equal-width</strong> bins have width (max − min)/k. Outliers
+distort them. - <strong>Equal-frequency (equal-depth)</strong> bins each
+hold the same number of points. - Smoothing replaces each value by the
+bin mean, the bin median, or the <strong>nearest bin boundary</strong>.
+- Other discretisation methods: histogram analysis, clustering-based,
+entropy-based (supervised), and concept-hierarchy generation.</p>
+<p><strong>Sampling:</strong> - <strong>SRSWOR / SRSWR:</strong> simple
+random sampling without / with replacement -
+<strong>Stratified:</strong> sample from each stratum. Good for skewed
+classes. - <strong>Cluster:</strong> pick whole groups at random. -
+<strong>Systematic:</strong> take every k-th item.</p>
+<p><strong>Data reduction and compression:</strong> - Dimensionality
+reduction: PCA, wavelet transforms, attribute subset selection -
+Numerosity reduction: regression models, histograms, clustering,
+sampling - <strong>Lossless compression</strong> (for example run-length
+or Huffman coding) can be reversed exactly. <strong>Lossy</strong>
+compression (for example PCA or wavelet truncation) loses some
+information.</p>
+<hr />
+<h2 id="data-warehousing">5.9 Data warehousing</h2>
+<p><strong>OLTP vs OLAP:</strong> | | OLTP | OLAP | |—|—|—| | Purpose |
+day-to-day transactions | analysis and decision support | | Data |
+current, detailed | historical, summarised | | Design | normalised ER |
+star or snowflake schema | | Queries | short reads/writes | complex
+aggregations, mostly reads |</p>
+<p><strong>Data warehouse</strong> (Inmon’s definition):
+<strong>subject-oriented, integrated, time-variant,
+non-volatile.</strong> Data is loaded through ETL (Extract → Transform →
+Load). A <strong>data mart</strong> is a subset for one department.</p>
+<p><strong>Multidimensional models and schemas:</strong> - <strong>Fact
+table:</strong> holds the numeric <strong>measures</strong> (for example
+sales_amount) and foreign keys to the dimensions. It is large. -
+<strong>Dimension tables:</strong> hold descriptive attributes (time,
+item, location, …). - <strong>Star schema:</strong> one fact table with
+<strong>denormalised</strong> dimension tables. It needs few joins and
+is fast. - <strong>Snowflake schema:</strong> the dimension tables are
+<strong>normalised</strong> into further tables. It has less redundancy
+but needs more joins. - <strong>Fact constellation (galaxy):</strong>
+several fact tables share dimension tables.</p>
+<p><strong>Data cube and OLAP operations:</strong> - <strong>Roll-up
+(drill-up):</strong> aggregate by climbing a concept hierarchy (city →
+country) or by dropping a dimension. - <strong>Drill-down:</strong> the
+reverse (quarter → month), or adding a dimension. -
+<strong>Slice:</strong> select on <strong>one</strong> dimension (time =
+Q1). The result is a sub-cube. - <strong>Dice:</strong> select on
+<strong>two or more</strong> dimensions. - <strong>Pivot
+(rotate):</strong> reorient the axes of the cube.</p>
+<p><strong>Number of cuboids:</strong> - With n dimensions and no
+hierarchies: <strong>2ⁿ</strong> (including the apex cuboid “all” and
+the base cuboid). - If dimension i has a hierarchy of Lᵢ levels (not
+counting “all”): <strong>Π (Lᵢ + 1)</strong>.</p>
+<p><strong>Concept hierarchies:</strong> - Schema hierarchy: street &lt;
+city &lt; state &lt; country - Set-grouping hierarchy: price ranges - A
+total order (a chain) or a partial order (a lattice), for example day
+&lt; {month, week} &lt; year</p>
+<p><strong>Kinds of measure (by how they can be computed):</strong> |
+Type | Definition | Examples | |—|—|—| | <strong>Distributive</strong> |
+can be computed from partition results with the same function | count,
+sum, min, max | | <strong>Algebraic</strong> | can be computed from a
+bounded number of distributive measures | avg = sum/count, std dev,
+min_N, centre of mass | | <strong>Holistic</strong> | no constant-size
+summary works | median, mode, rank, quantiles |</p>
+<hr />
+<h2 id="worked-examples-4">5.10 Worked examples</h2>
+<p><strong>Example 1 (candidate keys and normal form).</strong> R(A, B,
+C, D) with F = {AB → C, C → D, D → A}. <em>Solution.</em> - B never
+appears on a right-hand side, so it is in every key. - B⁺ = {B}, which
+is not enough. - AB⁺ = {A, B, C, D} ✓. BC⁺ = {B, C, D, A} ✓. BD⁺ = {B,
+D, A, C} ✓.</p>
+<p>The <strong>candidate keys are AB, BC and BD</strong>. Every
+attribute is prime, so R is in <strong>3NF</strong>. But C → D and D → A
+have left-hand sides that are not super keys, so R is <strong>not in
+BCNF</strong>.</p>
+<hr />
+<p><strong>Example 2 (highest normal form).</strong> R(A, B, C, D) with
+F = {AB → C, B → D}. <em>Solution.</em> The key is AB. B → D is a
+partial dependency of the non-prime attribute D on part of the key, so R
+is <strong>only in 1NF</strong>. Decomposing into R₁(A, B, C) and R₂(B,
+D) gives two BCNF relations, and the decomposition is lossless because B
+is the key of R₂.</p>
+<hr />
+<p><strong>Example 3 (lossless test).</strong> R(A, B, C, D) with F = {A
+→ B, C → D}, decomposed into R₁(A, B) and R₂(C, D). <em>Solution.</em>
+R₁ ∩ R₂ = ∅, so the decomposition is <strong>lossy</strong>. The
+decomposition {R₁(A, B), R₂(A, C, D)} is lossless, because A → B makes A
+a key of R₁.</p>
+<hr />
+<p><strong>Example 4 (SQL with NULLs).</strong> T(x) contains the values
+1, 2, NULL, 2. - <code>COUNT(*)</code> = <strong>4</strong>,
+<code>COUNT(x)</code> = <strong>3</strong>,
+<code>COUNT(DISTINCT x)</code> = <strong>2</strong> -
+<code>SUM(x)</code> = 5, <code>AVG(x)</code> = 5/3 ≈
+<strong>1.667</strong> (not 5/4) -
+<code>SELECT * FROM T WHERE x &lt;&gt; 2</code> → only
+<strong>1</strong>. The NULL row is excluded. -
+<code>SELECT 5 WHERE 3 NOT IN (SELECT x FROM T)</code> →
+<strong>empty</strong>, because <code>3 &lt;&gt; NULL</code> is
+UNKNOWN.</p>
+<hr />
+<p><strong>Example 5 (GROUP BY / HAVING).</strong> Emp(name, dept, sal):
+(a, D1, 100), (b, D1, 200), (c, D2, 300), (d, D2, 100), (e, D3, 50).</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dept, <span class="fu">AVG</span>(sal) <span class="kw">FROM</span> Emp <span class="kw">WHERE</span> sal <span class="op">&gt;</span> <span class="dv">60</span> <span class="kw">GROUP</span> <span class="kw">BY</span> dept <span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div>
+<p><em>Solution.</em> The WHERE clause removes e. The groups are D1 =
+{100, 200} with average 150, and D2 = {300, 100} with average 200.
+<strong>The output is (D1, 150), (D2, 200).</strong></p>
+<hr />
+<p><strong>Example 6 (division).</strong> Find the students enrolled in
+all courses. <strong>π_{sid,cid}(Enrolled) ÷ π_{cid}(Course).</strong>
+In SQL this is written as a double <code>NOT EXISTS</code>: “there is no
+course that the student is not enrolled in”.</p>
+<hr />
+<p><strong>Example 7 (B⁺-tree order).</strong> The block size is 1024 B,
+keys are 10 B, block pointers are 8 B and record pointers are 8 B.
+<em>Solution.</em> - Internal nodes: 8p + 10(p − 1) ≤ 1024, so 18p ≤
+1034 and <strong>p = 57</strong>. - Leaves: 18q + 8 ≤ 1024, so 18q ≤
+1016 and <strong>q = 56</strong>.</p>
+<hr />
+<p><strong>Example 8 (index block accesses).</strong> There are 30,000
+records of 100 B each. The block size is 1024 B. The primary-index
+entries are 15 B (9 B key + 6 B pointer). <em>Solution.</em> - Data: bfr
+= 10, so there are 3000 blocks. Binary search on the data file takes
+⌈log₂ 3000⌉ = <strong>12</strong> block accesses. - Index: bfr =
+⌊1024/15⌋ = 68, and there are 3000 entries (sparse, one per block), so
+the index has ⌈3000/68⌉ = 45 blocks. - A binary search on the index
+takes ⌈log₂ 45⌉ = 6 accesses, plus 1 for the data block, which is
+<strong>7</strong> in total. - With a multilevel index: level 1 has 45
+blocks, and level 2 has ⌈45/68⌉ = 1 block. That makes 2 levels, so 2 + 1
+= <strong>3</strong> accesses.</p>
+<hr />
+<p><strong>Example 9 (normalisation).</strong> Income ranges over
+[12000, 98000] with mean 54000 and standard deviation 16000. Normalise v
+= 73600. <em>Solution.</em> - Min–max to [0, 1]: 61600/86000 =
+<strong>0.716</strong> - z-score: 19600/16000 = <strong>1.225</strong> -
+Decimal scaling: the maximum is 98000, so j = 5 and v′ =
+<strong>0.736</strong></p>
+<hr />
+<p><strong>Example 10 (binning).</strong> The data is 4, 8, 15, 21, 21,
+24, 25, 28, 34. Use 3 equal-frequency bins. <em>Solution.</em> The bins
+are [4, 8, 15], [21, 21, 24] and [25, 28, 34]. - Smoothing by bin means
+gives 9, 9, 9 | 22, 22, 22 | 29, 29, 29. - Smoothing by bin boundaries
+gives 4, 4, 15 | 21, 21, 24 | 25, 25, 34. (8 is closer to 4 than to 15,
+and 28 is closer to 25 than to 34.)</p>
+<p>Equal-width with k = 3 gives width (34 − 4)/3 = 10, so the bins are
+[4, 14), [14, 24), [24, 34].</p>
+<hr />
+<p><strong>Example 11 (cuboids).</strong> A cube has the dimensions time
+(day &lt; month &lt; quarter &lt; year, 4 levels), item (item &lt; brand
+&lt; type, 3 levels) and location (city &lt; country, 2 levels).
+<em>Solution.</em> (4 + 1)(3 + 1)(2 + 1) = <strong>60 cuboids</strong>.
+Without hierarchies there would be 2³ = 8.</p>
+<hr />
+<p><strong>Example 12 (OLAP operations).</strong> - “Sales by country
+instead of by city” → <strong>roll-up</strong> - “Show only Q1 2026” →
+<strong>slice</strong> - “Q1–Q2, for the cities Chennai and Delhi, for
+the items TV and phone” → <strong>dice</strong></p>
+<hr />
+<p><strong>Example 13 (minimum number of tables).</strong> Student(sid)
+—M:N— Course(cid). Also, Teacher(tid) —1:N— Student: each teacher
+advises many students, and each student has one advisor.
+<em>Solution.</em> Student, Course and Teacher each get a table, and
+Enrolled (M:N) gets its own table. The advisor relationship becomes an
+FK in Student. That gives <strong>4 tables</strong>.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-4">5.11 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (NAT).</strong> R(A, B, C, D, E) with F = {A → B, B → C, C
+→ D, D → E}. Find the number of candidate keys.</p>
+<p><strong>Q2 (MCQ).</strong> R(A, B, C) with F = {A → B, B → C}. The
+highest normal form of R is (A) 1NF (B) 2NF (C) 3NF (D) BCNF</p>
+<p><strong>Q3 (NAT).</strong> R has 100 tuples and S has 40 tuples. R(a,
+b) and S(b, c), where b is the PK of S and a non-null FK in R. Find |R ⋈
+S|.</p>
+<p><strong>Q4 (MSQ).</strong> Which of these are holistic measures? (A)
+sum (B) median (C) average (D) mode</p>
+<p><strong>Q5 (NAT).</strong> Emp(sal) contains 10, 20, NULL, 30, NULL.
+Find the result of
+<code>SELECT COUNT(*) - COUNT(sal) FROM Emp</code>.</p>
+<p><strong>Q6 (MCQ).</strong> A star schema differs from a snowflake
+schema in that a star schema’s dimension tables are (A) normalised (B)
+denormalised (C) absent (D) fact tables</p>
+<p><strong>Q7 (NAT).</strong> A data cube has 5 dimensions and no
+hierarchies. Find the number of cuboids.</p>
+<p><strong>Q8 (MCQ).</strong> Which decomposition is always possible to
+make both lossless and dependency preserving? (A) BCNF (B) 3NF (C) 4NF
+(D) none of these</p>
+<p><strong>Q9 (NAT).</strong> The B⁺-tree internal-node order, with a
+512 B block, 8 B keys and 4 B block pointers.</p>
+<p><strong>Q10 (MCQ).</strong> “Find suppliers who supply every part” is
+best expressed using (A) union (B) division (C) outer join (D)
+projection only</p>
+<p><strong>Q11 (NAT).</strong> Min–max normalise 600 from the range
+[200, 1000] to the range [−1, 1].</p>
+<p><strong>Q12 (MCQ).</strong> What does this return when R(x) = {1, 2,
+3} and S(y) = {} (empty)?</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> x <span class="kw">FROM</span> R <span class="kw">WHERE</span> x <span class="op">&gt;</span> <span class="kw">ALL</span> (<span class="kw">SELECT</span> y <span class="kw">FROM</span> S);</span></code></pre></div>
+<ol type="A">
+<li>empty (B) {3} (C) {1, 2, 3} (D) error</li>
+</ol>
+<hr />
+<h3 id="answer-key-with-solutions-4">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>1.</strong> The key is A, because A⁺ = ABCDE, and A is
+needed because it never appears on a right-hand side.</li>
+<li><strong>(B).</strong> The key is A, so there is no partial
+dependency. But B → C is transitive and C is non-prime, so R is not in
+3NF.</li>
+<li><strong>100.</strong> Every tuple of R matches exactly one tuple of
+S.</li>
+<li><strong>(B), (D).</strong></li>
+<li><strong>2.</strong></li>
+<li><strong>(B).</strong></li>
+<li><strong>32.</strong></li>
+<li><strong>(B).</strong></li>
+<li><strong>43.</strong> 4p + 8(p − 1) ≤ 512, so 12p ≤ 520 and p =
+43.</li>
+<li><strong>(B).</strong></li>
+<li><strong>0.</strong> (600 − 200)/800 · 2 − 1 = 0.</li>
+<li><strong>(C).</strong> <code>&gt; ALL</code> over an empty set is
+TRUE.</li>
+</ol>
+<h1 id="section-6-machine-learning">Section 6 — Machine Learning</h1>
+<hr />
+<h2 id="the-setup">6.1 The setup</h2>
+<ul>
+<li><strong>Supervised learning:</strong> learn f: x → y from labelled
+pairs. <strong>Regression</strong> has continuous y.
+<strong>Classification</strong> has discrete y.</li>
+<li><strong>Unsupervised learning:</strong> find structure in unlabelled
+data (clustering, dimensionality reduction).</li>
+<li><strong>Parametric models</strong> (linear/logistic regression,
+naive Bayes, LDA) have a fixed number of parameters.
+<strong>Non-parametric models</strong> (kNN, decision trees) grow with
+the data.</li>
+<li><strong>Generative models</strong> (naive Bayes, LDA) model p(x, y).
+<strong>Discriminative models</strong> (logistic regression, SVM) model
+p(y | x) or the decision boundary directly.</li>
+</ul>
+<p><strong>Evaluation metrics:</strong> - Regression: MSE, RMSE, MAE, R²
+= 1 − SSE/SST. - Classification: build the confusion matrix (TP, FP, FN,
+TN). - Accuracy = (TP + TN)/N - <strong>Precision</strong> = TP/(TP +
+FP) - <strong>Recall (sensitivity, TPR)</strong> = TP/(TP + FN) -
+Specificity = TN/(TN + FP) - FPR = 1 − specificity - <strong>F1</strong>
+= 2PR/(P + R) - The ROC curve plots TPR against FPR. AUC = 0.5 means
+random guessing.</p>
+<hr />
+<h2 id="simple-linear-regression">6.2 Simple linear regression</h2>
+<p>Model: y = β₀ + β₁x + ε. <strong>Least squares</strong> minimises
+Σ(yᵢ − β₀ − β₁xᵢ)².</p>
+<p><strong>β₁ = Sxy / Sxx = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)², β₀ = ȳ − β₁
+x̄</strong></p>
+<ul>
+<li>The fitted line passes through (x̄, ȳ). The residuals sum to 0 and
+are uncorrelated with x.</li>
+<li>β₁ = r · (s_y / s_x), where r is the correlation coefficient. In
+simple linear regression, <strong>R² = r²</strong>.</li>
+<li>SST = SSR + SSE, where SST = Σ(y − ȳ)², SSR = Σ(ŷ − ȳ)² = β₁² Sxx,
+and SSE = Σ(y − ŷ)².</li>
+<li>Assumptions: linearity, independent errors, constant error variance
+(homoscedasticity), and normally distributed errors (needed for
+inference).</li>
+<li>The unbiased estimate of the error variance is σ̂² = SSE/(n −
+2).</li>
+</ul>
+<h2 id="multiple-linear-regression">6.3 Multiple linear regression</h2>
+<p>y = Xβ + ε, where X is n × (p + 1) and includes a column of ones.
+<strong>Normal equations: XᵀXβ̂ = Xᵀy, so β̂ = (XᵀX)⁻¹Xᵀy</strong> - ŷ = X
+β̂ = Hy, where <strong>H = X(XᵀX)⁻¹Xᵀ</strong> is the “hat” matrix. It is
+a projection matrix (Section 2): symmetric, idempotent, with trace = p +
+1. - <strong>Multicollinearity</strong> makes XᵀX nearly singular, which
+gives β̂ a high variance. - Adjusted R² = 1 − (1 − R²)(n − 1)/(n − p −
+1). It penalises adding useless features. - Adding a feature never
+decreases the training R².</p>
+<h2 id="ridge-regression-l2-regularisation">6.4 Ridge regression (L2
+regularisation)</h2>
+<p>Minimise ‖y − Xβ‖² + λ‖β‖². The intercept is usually not penalised.
+**β̂_ridge = (XᵀX + λI)⁻¹Xᵀy<strong> - This is always invertible when λ
+&gt; 0, so it fixes multicollinearity. - It shrinks the coefficients
+towards 0 but </strong>never makes them exactly 0<strong>. (Lasso, which
+uses L1, does give sparse solutions.) - As λ → 0 you get OLS. As λ → ∞,
+β → 0. - Increasing λ </strong>increases bias and decreases variance**.
+- In one dimension with no intercept: β̂ = Σxy / (Σx² + λ). - In terms of
+the SVD, each component is scaled by σᵢ²/(σᵢ² + λ). - Equivalent to MAP
+estimation with a Gaussian prior on β. - Standardise the features before
+applying ridge.</p>
+<hr />
+<h2 id="logistic-regression">6.5 Logistic regression</h2>
+<p>P(y = 1 | x) = σ(wᵀx + b) = 1/(1 + e^{−(wᵀx + b)}) -
+<strong>Log-odds</strong> (logit): ln(p/(1 − p)) = wᵀx + b, which is
+linear in x. - Increasing xⱼ by 1 multiplies the odds by e^{wⱼ}. - The
+<strong>decision boundary</strong> wᵀx + b = 0 is
+<strong>linear</strong> (a hyperplane). - The loss is the <strong>binary
+cross-entropy</strong> (negative log-likelihood): L = −Σ[y ln p + (1 −
+y) ln(1 − p)]. It is convex, but there is no closed-form solution, so
+you use gradient descent or Newton’s method. -
+<strong>Gradient:</strong> ∂L/∂w = Σ(pᵢ − yᵢ)xᵢ. This has the same form
+as the gradient for linear regression. - If the data is perfectly
+separable, the weights grow without bound (‖w‖ → ∞) unless you
+regularise. - Multi-class version: softmax regression.</p>
+<hr />
+<h2 id="k-nearest-neighbours-knn">6.6 k-Nearest Neighbours (kNN)</h2>
+<ul>
+<li>It is a lazy learner: there is no training step, and every
+prediction costs O(nd).</li>
+<li>Classification uses a majority vote of the k nearest points.
+Regression uses their average.</li>
+<li>Distances:
+<ul>
+<li>Euclidean: √Σ(xᵢ − yᵢ)²</li>
+<li>Manhattan: Σ|xᵢ − yᵢ|</li>
+<li>Minkowski: (Σ|xᵢ − yᵢ|<sup>p)</sup>{1/p}</li>
+<li>Chebyshev: max|xᵢ − yᵢ|</li>
+</ul></li>
+<li><strong>Small k → low bias, high variance (overfitting).</strong>
+With k = 1 the training error is 0. <strong>Large k → high
+bias.</strong> When k = n, every prediction is the majority class.</li>
+<li><strong>Feature scaling</strong> is essential. kNN suffers from the
+curse of dimensionality.</li>
+<li>As n → ∞, the error of 1-NN is at most twice the Bayes error.</li>
+</ul>
+<hr />
+<h2 id="naive-bayes-classifier">6.7 Naive Bayes classifier</h2>
+<p>ŷ = argmax_c P(c) Π_j P(xⱼ | c) - <strong>Assumption:</strong> the
+features are <strong>conditionally independent given the class</strong>.
+- Gaussian NB uses P(xⱼ | c) = N(μ_{jc}, σ²_{jc}). Multinomial and
+Bernoulli NB are used for text. - <strong>Laplace (add-one)
+smoothing:</strong> P(xⱼ = v | c) = (count(v, c) + 1)/(count(c) + |V|),
+where |V| is the number of possible values. This avoids zero
+probabilities. - Naive Bayes is fast and works well for text. The
+probabilities it outputs are poorly calibrated, but the class decisions
+are often still good. - For computation, use log probabilities.</p>
+<hr />
+<h2 id="linear-discriminant-analysis-lda">6.8 Linear Discriminant
+Analysis (LDA)</h2>
+<ul>
+<li><strong>Generative view:</strong> each class has p(x | c) = N(μ_c,
+<strong>Σ</strong>), with the <strong>same covariance for all
+classes</strong>. The resulting decision boundary is
+<strong>linear</strong>.
+<ul>
+<li>The discriminant is δ_c(x) = xᵀΣ⁻¹μ_c − ½ μ_cᵀΣ⁻¹μ_c + ln π_c.</li>
+<li><strong>QDA</strong> gives each class its own Σ_c, which makes the
+boundary <strong>quadratic</strong>.</li>
+</ul></li>
+<li><strong>One-dimensional, two classes, shared variance σ²:</strong>
+predict class 2 when x &gt; (μ₁ + μ₂)/2 + σ² ln(π₁/π₂)/(μ₂ − μ₁)
+(assuming μ₂ &gt; μ₁)</li>
+<li><strong>Fisher’s LDA</strong> (for dimensionality reduction): find
+the w that maximises the between-class scatter divided by the
+within-class scatter.
+<ul>
+<li>J(w) = (wᵀS_B w)/(wᵀS_W w), and the maximiser is w ∝
+<strong>S_W⁻¹(μ₁ − μ₂)</strong>.</li>
+<li>With C classes, LDA can project to <strong>at most C − 1</strong>
+dimensions.</li>
+</ul></li>
+<li>LDA is supervised and maximises class separation. PCA is
+unsupervised and maximises variance.</li>
+</ul>
+<hr />
+<h2 id="support-vector-machine-svm">6.9 Support Vector Machine
+(SVM)</h2>
+<ul>
+<li><strong>Hard margin:</strong> minimise ½‖w‖² subject to yᵢ(wᵀxᵢ + b)
+≥ 1.
+<ul>
+<li>The <strong>margin width is 2/‖w‖</strong>, and the distance from a
+point to the hyperplane is |wᵀx + b|/‖w‖.</li>
+<li><strong>Support vectors</strong> are the points with yᵢ(wᵀxᵢ + b) =
+1. Only these points determine the boundary.</li>
+<li>Removing a point that is not a support vector does not change the
+solution.</li>
+</ul></li>
+<li><strong>Soft margin:</strong> minimise ½‖w‖² + C Σξᵢ, where ξᵢ ≥ 0
+are slack variables.
+<ul>
+<li>Large C means less tolerance for errors: a narrow margin and a risk
+of overfitting. Small C gives a wider margin and more bias.</li>
+</ul></li>
+<li><strong>Hinge loss:</strong> max(0, 1 − y f(x)).</li>
+<li><strong>Dual form:</strong> w = Σ αᵢyᵢxᵢ, with αᵢ &gt; 0 only for
+support vectors, and Σαᵢyᵢ = 0. The data enters only through dot
+products xᵢᵀxⱼ.</li>
+<li><strong>The kernel trick</strong> replaces xᵢᵀxⱼ by K(xᵢ, xⱼ):
+<ul>
+<li>Polynomial kernel: (xᵀz + c)^d</li>
+<li>RBF kernel: exp(−γ‖x − z‖²), which corresponds to an
+infinite-dimensional feature space</li>
+<li>A valid kernel has a positive semi-definite Gram matrix (Mercer’s
+condition).</li>
+</ul></li>
+<li>The XOR pattern is not linearly separable, but it becomes separable
+with the polynomial feature x₁x₂.</li>
+</ul>
+<hr />
+<h2 id="decision-trees">6.10 Decision trees</h2>
+<ul>
+<li>Each node splits on the feature that gives the largest
+<strong>impurity reduction</strong>.</li>
+<li><strong>Entropy:</strong> H(S) = −Σ pᵢ log₂ pᵢ. For two classes it
+ranges from 0 to 1, and equals 1 when p = 0.5.</li>
+<li><strong>Information gain:</strong> IG = H(S) − Σ_v (|S_v|/|S|)
+H(S_v). This is used by ID3. <strong>The gain ratio</strong> (used by
+C4.5) divides IG by the split information, to penalise features with
+many values.</li>
+<li><strong>Gini index:</strong> G = 1 − Σpᵢ². For two classes it ranges
+from 0 to 0.5. Used by CART.</li>
+<li><strong>Misclassification error:</strong> 1 − max pᵢ.</li>
+<li>Deep trees have low bias and high variance. Control this with
+pruning, max_depth and min_samples_leaf.</li>
+<li>Decision boundaries are <strong>axis-parallel</strong>. Trees don’t
+need feature scaling and they handle mixed feature types.</li>
+<li><strong>Ensembles:</strong>
+<ul>
+<li>Bagging and random forests reduce variance.</li>
+<li>Boosting reduces bias.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="biasvariance-trade-off">6.11 Bias–variance trade-off</h2>
+<p>E[(y − f̂(x))²] = <strong>Bias²[f̂(x)] + Var[f̂(x)] + σ²</strong>
+(irreducible noise)</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>High bias (underfitting)</th>
+<th>High variance (overfitting)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Training error</td>
+<td>high</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td>Test error</td>
+<td>high</td>
+<td>high, with a large gap to training error</td>
+</tr>
+<tr class="odd">
+<td>Fixes</td>
+<td>more complex model, more features, less regularisation</td>
+<td>more data, regularisation, simpler model, bagging</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Model or setting</th>
+<th>Bias</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kNN with small k</td>
+<td>low</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>Ridge with large λ</td>
+<td>high</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td>Deep decision tree</td>
+<td>low</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>Linear model fitted to non-linear data</td>
+<td>high</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td>High-degree polynomial</td>
+<td>low</td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="cross-validation">6.12 Cross-validation</h2>
+<ul>
+<li><strong>Hold-out:</strong> one train/test split. The estimate has
+high variance.</li>
+<li><strong>k-fold CV:</strong> split the data into k folds. Train on k
+− 1 folds and test on the remaining one, rotating k times, and average
+the results. <strong>This fits k models.</strong> Common choices are k =
+5 or 10.</li>
+<li><strong>Leave-one-out CV (LOOCV):</strong> k = n, so you <strong>fit
+n models</strong>.
+<ul>
+<li>Its estimate is nearly unbiased but can have high variance, and it
+is expensive.</li>
+<li>For linear regression there is a shortcut: CV = (1/n) Σ((yᵢ − ŷᵢ)/(1
+− hᵢᵢ))², where hᵢᵢ is the leverage.</li>
+</ul></li>
+<li><strong>Stratified k-fold</strong> keeps the class proportions in
+each fold.</li>
+<li>Use CV to choose <strong>hyperparameters</strong> (k in kNN, λ in
+ridge, C in SVM, tree depth). The test set should be used only once, at
+the end.</li>
+<li>Leakage: preprocessing (for example scaling) must be fitted inside
+each fold.</li>
+</ul>
+<hr />
+<h2 id="neural-networks-perceptron-mlp-and-feed-forward-networks">6.13
+Neural networks: perceptron, MLP and feed-forward networks</h2>
+<ul>
+<li><strong>Perceptron:</strong> ŷ = sign(wᵀx + b). The update rule on a
+mistake is w ← w + η y x.
+<ul>
+<li>It converges if the data is linearly separable. <strong>It cannot
+learn XOR.</strong></li>
+</ul></li>
+<li><strong>MLP / feed-forward network:</strong> the layers are h⁽ˡ⁾ =
+g(W⁽ˡ⁾h⁽ˡ⁻¹⁾ + b⁽ˡ⁾).
+<ul>
+<li>The connections form a DAG: there are no cycles.</li>
+<li><strong>Universal approximation:</strong> one hidden layer with
+enough units can approximate any continuous function.</li>
+<li>Without non-linear activations, a deep network collapses to a single
+linear map.</li>
+</ul></li>
+<li><strong>Activations:</strong> | g(z) | Range | Derivative | |—|—|—|
+| sigmoid | (0, 1) | σ(1 − σ), at most 0.25, which leads to
+<strong>vanishing gradients</strong> | | tanh | (−1, 1) | 1 − tanh², at
+most 1 | | ReLU | [0, ∞) | 0 or 1 (units can “die”) | | softmax | a
+probability vector | used at the output layer |</li>
+<li><strong>Number of parameters</strong> in a dense layer with n_in
+inputs and n_out outputs: n_in·n_out + n_out (the biases).</li>
+<li><strong>Backpropagation</strong> applies the chain rule from the
+output back to the input. With sigmoid or softmax outputs and
+cross-entropy loss, the gradient with respect to the pre-activation of
+the output layer is <strong>ŷ − y</strong>.
+<ul>
+<li>δ⁽ˡ⁾ = (W⁽ˡ⁺¹⁾ᵀ δ⁽ˡ⁺¹⁾) ⊙ g′(z⁽ˡ⁾), and ∂L/∂W⁽ˡ⁾ = δ⁽ˡ⁾
+h⁽ˡ⁻¹⁾ᵀ.</li>
+</ul></li>
+<li><strong>Training:</strong> SGD or mini-batch gradient descent, with
+momentum or Adam. Regularise with L2 (weight decay), dropout and early
+stopping.</li>
+<li><strong>Initialisation:</strong> don’t set all the weights to zero,
+because the hidden units would then stay identical (symmetry is never
+broken).</li>
+</ul>
+<hr />
+<h2 id="clustering">6.14 Clustering</h2>
+<p><strong>k-means.</strong> 1. Initialise k centroids. 2. Assign each
+point to its nearest centroid. 3. Recompute each centroid as the
+<strong>mean</strong> of its cluster. 4. Repeat until the assignments
+stop changing.</p>
+<ul>
+<li>It minimises the within-cluster sum of squares (SSE) = Σ_k Σ_{x ∈
+C_k} ‖x − μ_k‖².</li>
+<li>The SSE never increases from one iteration to the next. The
+algorithm converges, but <strong>only to a local minimum</strong> that
+depends on the initialisation. Use k-means++ and several restarts.</li>
+<li>Each iteration costs O(nkd).</li>
+<li>It assumes spherical clusters of similar size and is sensitive to
+outliers and to feature scale.</li>
+<li>Choose k with the elbow method or the silhouette score. The SSE
+always decreases as k increases.</li>
+</ul>
+<p><strong>k-medoids (PAM).</strong> - The cluster centres must be
+<strong>actual data points</strong> (medoids). - It minimises the sum of
+dissimilarities, so it works with any distance. - It is <strong>more
+robust to outliers</strong> than k-means. It is also more expensive:
+O(k(n − k)²) per iteration.</p>
+<p><strong>Hierarchical clustering.</strong> - <strong>Agglomerative
+(bottom-up):</strong> start with n singleton clusters and repeatedly
+merge the closest pair. <strong>Divisive (top-down):</strong> start with
+one cluster and split recursively (for example with DIANA, or by
+bisecting with k-means). - <strong>Linkage</strong> (the distance
+between clusters A and B): - <strong>Single:</strong> min d(a, b). It
+produces long “chaining” clusters. It is the same as building an MST. -
+<strong>Complete (maximum):</strong> max d(a, b). It produces compact
+clusters. - <strong>Average:</strong> the mean of all pairwise distances
+(UPGMA). - Centroid, and Ward’s method (minimum increase in SSE). - The
+result is a <strong>dendrogram</strong>. Cut it at a chosen height to
+get clusters. You don’t need to choose k in advance. - The cost is O(n²)
+memory and O(n³) time (naively), or O(n² log n).</p>
+<hr />
+<h2 id="principal-component-analysis-pca">6.15 Principal Component
+Analysis (PCA)</h2>
+<ol type="1">
+<li>Centre the data (and standardise it if the features use different
+units): X̃ = X − mean.</li>
+<li>Compute the covariance matrix S = X̃ᵀX̃/(n − 1).</li>
+<li>Eigen-decompose S. The <strong>principal components</strong> are the
+eigenvectors, ordered by eigenvalue.</li>
+<li>Project onto the top k components: Z = X̃ V_k.</li>
+</ol>
+<p><strong>Facts:</strong> - PC1 is the direction of maximum variance.
+Its variance is λ₁. - The PCs are orthogonal and the projected
+coordinates are uncorrelated. - <strong>Proportion of variance
+explained</strong> by the first k PCs = Σ_{i≤k} λᵢ / Σλᵢ. The total
+variance is trace(S) = Σλᵢ. - <strong>Via the SVD:</strong> X̃ = UΣVᵀ.
+The PCs are the columns of V, and λᵢ = σᵢ²/(n − 1). - PCA minimises the
+reconstruction error (the squared distance from each point to its
+projection). - It is unsupervised and linear, and it is sensitive to the
+scale of the features. - The number of PCs is at most min(n − 1, d).</p>
+<hr />
+<h2 id="worked-examples-5">6.16 Worked examples</h2>
+<p><strong>Example 1 (simple linear regression).</strong> x = 1, 2, 3,
+4, 5 and y = 2, 4, 5, 4, 5. <em>Solution.</em> - x̄ = 3 and ȳ = 4. - Sxy
+= (−2)(−2) + (−1)(0) + 0 + (1)(0) + (2)(1) = 6. - Sxx = 10.</p>
+<p><strong>β₁ = 0.6, β₀ = 4 − 1.8 = 2.2</strong>, so ŷ = 2.2 + 0.6x. At
+x = 6, ŷ = 5.8. SST = 4 + 0 + 1 + 0 + 1 = 6 and SSR = 0.36·10 = 3.6, so
+<strong>R² = 0.6</strong>. SSE = 2.4.</p>
+<hr />
+<p><strong>Example 2 (normal equations).</strong> Fit y = β₀ + β₁x to
+(0, 1), (1, 3), (2, 5). <em>Solution.</em> XᵀX = [3 3; 3 5] and Xᵀy =
+[9; 13]. det = 6, so (XᵀX)⁻¹ = (1/6)[5 −3; −3 3]. β = (1/6)[45 − 39; −27
++ 39] = <strong>[1; 2]</strong>, so y = 1 + 2x, which fits the points
+exactly.</p>
+<hr />
+<p><strong>Example 3 (ridge in one dimension).</strong> x = (1, 2), y =
+(1, 3), no intercept. Compare OLS with ridge for λ = 2.
+<em>Solution.</em> OLS gives 7/5 = <strong>1.4</strong>. Ridge gives
+7/(5 + 2) = <strong>1.0</strong>. The coefficient has shrunk.</p>
+<hr />
+<p><strong>Example 4 (logistic regression).</strong> w = (2, −1) and b =
+−1. <em>Solution.</em> - At x = (1, 1): z = 0, so p =
+<strong>0.5</strong>. The point lies on the boundary. - At x = (2, 1): z
+= 2, so p = 1/(1 + e^{−2}) = <strong>0.881</strong>. - The odds ratio
+for x₁ is e² ≈ 7.39.</p>
+<hr />
+<p><strong>Example 5 (one gradient step).</strong> One sigmoid neuron
+with cross-entropy loss: x = 2, y = 1, w = 0.5, b = 0, learning rate η =
+0.1. <em>Solution.</em> - z = 1 and a = σ(1) = 0.7311. - ∂L/∂w = (a −
+y)x = (−0.2689)(2) = −0.5379. - w_new = 0.5 + 0.1·0.5379 =
+<strong>0.5538</strong>.</p>
+<hr />
+<p><strong>Example 6 (naive Bayes).</strong> P(spam) = 0.4. P(free |
+spam) = 0.6, P(free | ham) = 0.1, P(win | spam) = 0.5, P(win | ham) =
+0.2. An email contains both “free” and “win”. <em>Solution.</em> - Spam
+score: 0.4·0.6·0.5 = 0.12 - Ham score: 0.6·0.1·0.2 = 0.012</p>
+<p>P(spam | email) = 0.12/0.132 = <strong>0.909</strong>.</p>
+<hr />
+<p><strong>Example 7 (Laplace smoothing).</strong> The word “lottery”
+appears 0 times in the 50 ham words, and the vocabulary has 20 words.
+<em>Solution.</em> P(lottery | ham) = (0 + 1)/(50 + 20) =
+<strong>1/70</strong>, instead of 0.</p>
+<hr />
+<p><strong>Example 8 (decision tree).</strong> There are 14 samples, 9
+positive and 5 negative. Attribute A splits them into (6+, 2−) and (3+,
+3−). <em>Solution.</em> - H(root) = −(9/14)log₂(9/14) − (5/14)log₂(5/14)
+= <strong>0.940</strong> - H(left) = 0.811 and H(right) = 1.0 - Weighted
+entropy = (8/14)(0.811) + (6/14)(1) = 0.892 - <strong>IG =
+0.048</strong></p>
+<p>Gini at the root = 1 − (81 + 25)/196 = <strong>0.459</strong>.</p>
+<hr />
+<p><strong>Example 9 (kNN, k = 1 vs k = 3).</strong> Class A: (1, 1),
+(2, 1), (1, 2). Class B: (2, 2.5), (4, 4). Query: (2, 2).
+<em>Solution.</em> The distances are (2, 2.5) → 0.5, (2, 1) → 1, (1, 2)
+→ 1, (1, 1) → 1.414, (4, 4) → 2.83. - <strong>k = 1 → B</strong> -
+<strong>k = 3 → {B, A, A} → A</strong></p>
+<p>This shows how sensitive kNN can be to the choice of k.</p>
+<hr />
+<p><strong>Example 10 (LDA threshold in one dimension).</strong> μ₁ = 2,
+μ₂ = 6, σ² = 1. <em>Solution.</em> - With equal priors the threshold is
+<strong>4</strong>. - With π₁ = 0.8 and π₂ = 0.2: 4 + ln(4)/4 =
+<strong>4.347</strong>. The threshold moves towards class 2, which
+enlarges the region assigned to the more likely class 1.</p>
+<hr />
+<p><strong>Example 11 (SVM in one dimension).</strong> The positives are
+at x = 3, 4 and the negatives at x = 0, 1. <em>Solution.</em> The
+support vectors are x = 1 and x = 3. Solve w·3 + b = 1 and w·1 + b = −1,
+which gives <strong>w = 1, b = −2</strong>. The boundary is x = 2 and
+the <strong>margin is 2/|w| = 2</strong>.</p>
+<hr />
+<p><strong>Example 12 (k-means).</strong> One-dimensional data 1, 2, 3,
+8, 9, 10, 25 with k = 2 and initial centroids 1 and 10.
+<em>Solution.</em> - Iteration 1: the clusters are {1, 2, 3} and {8, 9,
+10, 25}, so the centroids become 2 and 13. - Iteration 2: 8 is 6 from 2
+and 5 from 13, so it stays in cluster 2. The assignments don’t change,
+so the algorithm has <strong>converged</strong>. - SSE = 2 + (25 + 16 +
+9 + 144) = <strong>196</strong>.</p>
+<p>The outlier 25 pulls the centroid to 13. A k-medoids medoid for
+cluster 2 would be 9 or 10, because their total absolute distances are
+18 each, compared with 20 for 8.</p>
+<hr />
+<p><strong>Example 13 (hierarchical clustering).</strong> Points on a
+line: 0, 1, 3, 7, 8. <em>Solution.</em> - <strong>Single
+linkage:</strong> {0, 1} at 1, {7, 8} at 1, {0, 1, 3} at 2, then
+everything at 7 − 3 = <strong>4</strong>. - <strong>Complete
+linkage:</strong> {0, 1} at 1, {7, 8} at 1, {0, 1, 3} at 3 (because 3 −
+0 = 3), then everything at 8 − 0 = <strong>8</strong>.</p>
+<p>The dendrograms have the same shape but different merge heights.</p>
+<hr />
+<p><strong>Example 14 (PCA).</strong> The covariance matrix is [2 1; 1
+2]. <em>Solution.</em> - λ = 3, 1, and PC1 = (1, 1)/√2. - PC1 explains
+<strong>3/4 = 75%</strong> of the variance. - The centred point (2, 0)
+projects onto PC1 at 2/√2 = <strong>√2 ≈ 1.414</strong>.</p>
+<hr />
+<p><strong>Example 15 (counting parameters).</strong> A network has
+layers 10 → 20 → 5. <em>Solution.</em> (10·20 + 20) + (20·5 + 5) = 220 +
+105 = <strong>325</strong>.</p>
+<hr />
+<p><strong>Example 16 (XOR with a two-layer network).</strong> Use step
+activations: - h₁ = step(x₁ + x₂ − 0.5), which computes OR - h₂ =
+step(x₁ + x₂ − 1.5), which computes AND - y = step(h₁ − h₂ − 0.5)</p>
+<p>Check: (0, 0) → 0; (1, 0) → h = (1, 0) → 1; (0, 1) → 1; (1, 1) → h =
+(1, 1) → step(−0.5) = 0. ✓</p>
+<hr />
+<p><strong>Example 17 (metrics).</strong> TP = 40, FP = 10, FN = 20, TN
+= 30. <em>Solution.</em> Precision = <strong>0.8</strong>, recall =
+<strong>0.667</strong>, F1 = <strong>0.727</strong>, accuracy =
+<strong>0.7</strong>.</p>
+<hr />
+<p><strong>Example 18 (cross-validation cost).</strong> n = 1000, with 5
+candidate values of λ. <em>Solution.</em> 10-fold CV fits 5·10 =
+<strong>50</strong> models. LOOCV fits 5·1000 = <strong>5000</strong>
+models.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-5">6.17 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (MSQ).</strong> Which statements about ridge regression
+are true? (A) It can set coefficients exactly to zero (B) Increasing λ
+increases bias (C) XᵀX + λI is invertible for λ &gt; 0 (D) It is
+equivalent to MAP estimation with a Gaussian prior</p>
+<p><strong>Q2 (NAT).</strong> For the points (1, 1), (2, 2), (3, 2),
+find the least-squares slope.</p>
+<p><strong>Q3 (MCQ).</strong> The decision boundary of logistic
+regression with the raw features is (A) quadratic (B) linear (C)
+piecewise linear (D) circular</p>
+<p><strong>Q4 (NAT).</strong> Find the entropy (base 2) of a node with 4
+positive and 4 negative examples.</p>
+<p><strong>Q5 (MCQ).</strong> As k increases in kNN, (A) bias decreases,
+variance increases (B) bias increases, variance decreases (C) both
+increase (D) both decrease</p>
+<p><strong>Q6 (NAT).</strong> An SVM has w = (3, 4). Find the margin
+width 2/‖w‖.</p>
+<p><strong>Q7 (MSQ).</strong> Which statements about k-means are true?
+(A) It always reaches the global optimum (B) Its objective is
+non-increasing across iterations (C) The centroids must be data points
+(D) It is sensitive to the initialisation</p>
+<p><strong>Q8 (NAT).</strong> A covariance matrix has eigenvalues 5, 3,
+1, 1. Find the fraction of variance explained by the first two principal
+components.</p>
+<p><strong>Q9 (MCQ).</strong> The Gini index of a pure node is (A) 0 (B)
+0.5 (C) 1 (D) undefined</p>
+<p><strong>Q10 (NAT).</strong> Find the number of trainable parameters
+in an MLP with layers 4 → 8 → 8 → 3, including biases.</p>
+<p><strong>Q11 (MCQ).</strong> Which of these cannot be solved by a
+single perceptron? (A) AND (B) OR (C) NAND (D) XOR</p>
+<p><strong>Q12 (NAT).</strong> A Gaussian naive Bayes classifier works
+with 10 features and 3 classes. How many mean and variance parameters
+does it have, not counting the priors?</p>
+<p><strong>Q13 (MCQ).</strong> Single linkage tends to produce (A)
+compact spherical clusters (B) elongated, chained clusters (C) clusters
+of equal size (D) exactly k clusters</p>
+<p><strong>Q14 (NAT).</strong> σ(z) = 0.8. Find σ′(z).</p>
+<p><strong>Q15 (MSQ).</strong> Which of these reduce overfitting? (A)
+more training data (B) increasing the tree depth (C) dropout (D) L2
+regularisation</p>
+<p><strong>Q16 (NAT).</strong> Fisher’s LDA with S_W = I, μ₁ = (1, 2)
+and μ₂ = (3, 6). Find the slope (w₂/w₁) of the direction w.</p>
+<hr />
+<h3 id="answer-key-with-solutions-5">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>(B), (C), (D).</strong> Lasso is the method that sets
+coefficients exactly to zero.</li>
+<li><strong>0.5.</strong> x̄ = 2 and ȳ = 5/3. Sxy = (−1)(−2/3) + 0 +
+(1)(1/3) = 1 and Sxx = 2.</li>
+<li><strong>(B).</strong></li>
+<li><strong>1.</strong></li>
+<li><strong>(B).</strong></li>
+<li><strong>0.4.</strong> ‖w‖ = 5.</li>
+<li><strong>(B), (D).</strong></li>
+<li><strong>0.8.</strong> 8/10.</li>
+<li><strong>(A).</strong></li>
+<li><strong>139.</strong> (4·8 + 8) + (8·8 + 8) + (8·3 + 3) = 40 + 72 +
+27.</li>
+<li><strong>(D).</strong></li>
+<li><strong>60.</strong> 10·3 means + 10·3 variances.</li>
+<li><strong>(B).</strong></li>
+<li><strong>0.16.</strong> 0.8·0.2.</li>
+<li><strong>(A), (C), (D).</strong></li>
+<li><strong>2.</strong> w ∝ μ₁ − μ₂ = (−2, −4), so w₂/w₁ = 2.</li>
+</ol>
+<h1 id="section-7-artificial-intelligence">Section 7 — Artificial
+Intelligence</h1>
+<hr />
+<h2 id="search-problem-formulation">7.1 Search: problem formulation</h2>
+<p>A search problem is defined by: - an initial state - the actions
+available in each state - a transition model - a goal test - a path
+cost</p>
+<p>The <strong>state space</strong> forms a graph. <strong>Tree
+search</strong> may revisit states. <strong>Graph search</strong> keeps
+an explored (closed) set so that each state is expanded at most
+once.</p>
+<p>Notation: - <strong>b</strong> = branching factor -
+<strong>d</strong> = depth of the shallowest goal - <strong>m</strong> =
+maximum depth of the search space - <strong>C*</strong> = cost of the
+optimal solution - <strong>ε</strong> = the minimum edge cost</p>
+<hr />
+<h2 id="uninformed-blind-search">7.2 Uninformed (blind) search</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Frontier</th>
+<th>Complete?</th>
+<th>Optimal?</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BFS</td>
+<td>FIFO queue</td>
+<td>Yes (finite b)</td>
+<td>Yes, <strong>if all step costs are equal</strong></td>
+<td>O(b^d)</td>
+<td><strong>O(b^d)</strong></td>
+</tr>
+<tr class="even">
+<td>Uniform-cost search (UCS)</td>
+<td>priority queue ordered by g(n)</td>
+<td>Yes (ε &gt; 0)</td>
+<td><strong>Yes</strong></td>
+<td>O(b^{1+⌊C*/ε⌋})</td>
+<td>same as time</td>
+</tr>
+<tr class="odd">
+<td>DFS</td>
+<td>LIFO stack</td>
+<td>No (infinite paths or loops in tree search)</td>
+<td>No</td>
+<td>O(b^m)</td>
+<td><strong>O(bm)</strong></td>
+</tr>
+<tr class="even">
+<td>Depth-limited (limit l)</td>
+<td>stack</td>
+<td>No, if l &lt; d</td>
+<td>No</td>
+<td>O(b^l)</td>
+<td>O(bl)</td>
+</tr>
+<tr class="odd">
+<td><strong>Iterative deepening (IDS)</strong></td>
+<td>repeated DLS with l = 0, 1, 2, …</td>
+<td>Yes</td>
+<td>Yes (equal costs)</td>
+<td>O(b^d)</td>
+<td><strong>O(bd)</strong></td>
+</tr>
+<tr class="even">
+<td>Bidirectional</td>
+<td>two BFS searches</td>
+<td>Yes</td>
+<td>Yes (equal costs)</td>
+<td>O(b^{d/2})</td>
+<td>O(b^{d/2})</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>IDS combines the low memory use of DFS with the completeness and
+optimality of BFS. The nodes at depth d are generated once, those at
+depth d − 1 twice, and so on. The total is (d)b + (d−1)b² + … +
+1·b^d.</li>
+<li>UCS is Dijkstra’s algorithm applied to the implicit state graph. It
+applies the <strong>goal test when a node is expanded</strong>, not when
+it is generated.</li>
+</ul>
+<hr />
+<h2 id="informed-heuristic-search">7.3 Informed (heuristic) search</h2>
+<p>Here h(n) is an estimate of the cost from n to the goal, g(n) is the
+path cost so far, and f(n) = g(n) + h(n).</p>
+<ul>
+<li><strong>Greedy best-first search:</strong> expand the node with the
+smallest h(n). It is fast but <strong>not optimal</strong>, and it is
+incomplete in tree search.</li>
+<li><strong>A*:</strong> expand the node with the smallest f(n) = g(n) +
+h(n).
+<ul>
+<li><strong>Admissible:</strong> h(n) ≤ h*(n), the true cost, for every
+n. An admissible heuristic never overestimates. <strong>A* tree search
+is optimal when h is admissible.</strong></li>
+<li><strong>Consistent (monotone):</strong> h(n) ≤ c(n, n′) + h(n′) for
+every edge, and h(goal) = 0. A consistent h is admissible. With a
+consistent h, f never decreases along a path, and <strong>A* graph
+search is optimal</strong>.</li>
+<li>h = 0 turns A* into UCS. A perfect h (h = h*) means A* expands only
+nodes on an optimal path.</li>
+<li><strong>Dominance:</strong> if h₂(n) ≥ h₁(n) for all n, and both are
+admissible, then h₂ is better because A* expands fewer nodes with
+it.</li>
+<li>max(h₁, h₂) of two admissible heuristics is admissible. h₁ + h₂ may
+not be.</li>
+<li>Example (8-puzzle): h₁ = the number of misplaced tiles, h₂ = the
+total Manhattan distance. Both are admissible and h₂ dominates h₁.</li>
+<li>A* is optimally efficient, but its space complexity is exponential.
+IDA* and SMA* use less memory.</li>
+</ul></li>
+<li><strong>Weighted A*:</strong> f = g + w·h with w &gt; 1. It is
+faster but not optimal.</li>
+<li><strong>Local search:</strong> hill climbing (can get stuck in local
+maxima, plateaus or ridges), simulated annealing, and genetic
+algorithms.</li>
+</ul>
+<hr />
+<h2 id="adversarial-search-games">7.4 Adversarial search (games)</h2>
+<p><strong>Minimax:</strong> MAX picks the move with the highest value
+and MIN picks the move with the lowest value. Values are passed up from
+the leaves. - It is complete (for finite trees) and optimal against an
+optimal opponent. - Time O(b^m), space O(bm).</p>
+<p><strong>Alpha–beta pruning:</strong> - α is the best value that
+<strong>MAX</strong> can already guarantee along the current path (a
+lower bound). - β is the best value that <strong>MIN</strong> can
+already guarantee (an upper bound). - <strong>Prune</strong> as soon as
+α ≥ β. - At a MAX node: v = max(v, child) and α = max(α, v). If v ≥ β,
+prune the remaining children. - At a MIN node: v = min(v, child) and β =
+min(β, v). If v ≤ α, prune the remaining children. - <strong>The root
+value is the same as with plain minimax.</strong> Pruning only skips
+work. - <strong>Move ordering matters:</strong> - With the best ordering
+the time is O(b^{m/2}), so you can search about twice as deep. - With
+random ordering it is about O(b^{3m/4}). - With the worst ordering there
+is no pruning at all: O(b^m).</p>
+<p><strong>Expectimax:</strong> chance nodes take the <strong>expected
+value</strong> of their children. It is used for games with dice and
+similar randomness. Chance nodes cannot be pruned in the usual way.</p>
+<hr />
+<h2 id="propositional-logic">7.5 Propositional logic</h2>
+<ul>
+<li><strong>Syntax:</strong> ¬, ∧, ∨, → (implication), ↔︎
+(biconditional).</li>
+<li>p → q is false <strong>only when p is true and q is
+false</strong>.</li>
+<li><strong>Kinds of formula:</strong>
+<ul>
+<li><strong>Valid (tautology):</strong> true under every assignment</li>
+<li><strong>Satisfiable:</strong> true under at least one
+assignment</li>
+<li><strong>Unsatisfiable (contradiction):</strong> true under no
+assignment</li>
+</ul></li>
+<li><strong>KB ⊨ α</strong> (KB entails α) holds if and only if (KB → α)
+is valid, which is the same as (KB ∧ ¬α) being unsatisfiable. This is
+the basis of refutation proofs.</li>
+</ul>
+<p><strong>Key equivalences:</strong> - p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (the
+contrapositive) - The converse (q → p) and the inverse (¬p → ¬q) are
+<strong>not</strong> equivalent to p → q. - De Morgan: ¬(p ∧ q) ≡ ¬p ∨
+¬q, and ¬(p ∨ q) ≡ ¬p ∧ ¬q - p ↔︎ q ≡ (p → q) ∧ (q → p) - Exportation: (p
+∧ q) → r ≡ p → (q → r) - (p → r) ∧ (q → r) ≡ (p ∨ q) → r -
+Distributivity: p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</p>
+<p><strong>Inference rules:</strong> - <strong>Modus ponens:</strong>
+from p → q and p, infer q. - <strong>Modus tollens:</strong> from p → q
+and ¬q, infer ¬p. - <strong>Hypothetical syllogism:</strong> from p → q
+and q → r, infer p → r. - <strong>Disjunctive syllogism:</strong> from p
+∨ q and ¬p, infer q. - <strong>Resolution:</strong> from (p ∨ q) and (¬p
+∨ r), infer (q ∨ r). - Resolution is
+<strong>refutation-complete</strong> for formulas in CNF.</p>
+<p><strong>Converting to CNF:</strong> 1. Eliminate ↔︎ and →. 2. Push ¬
+inwards (De Morgan, double negation). 3. Distribute ∨ over ∧.</p>
+<p><strong>Horn clauses</strong> have at most one positive literal. With
+Horn clauses, forward and backward chaining are complete and run in
+linear time.</p>
+<p><strong>Counting:</strong> - A formula with n variables has 2ⁿ rows
+in its truth table. - There are <strong>2^{2ⁿ}</strong> distinct Boolean
+functions of n variables.</p>
+<p><strong>Common fallacies:</strong> - Affirming the consequent: from p
+→ q and q, concluding p ✗ - Denying the antecedent: from p → q and ¬p,
+concluding ¬q ✗</p>
+<hr />
+<h2 id="predicate-first-order-logic">7.6 Predicate (first-order)
+logic</h2>
+<p>The building blocks are objects, predicates, functions, variables and
+quantifiers (∀, ∃).</p>
+<p><strong>Translation patterns (very frequently tested):</strong> |
+English | FOL | |—|—| | All A are B | ∀x (A(x) <strong>→</strong> B(x))
+| | Some A are B | ∃x (A(x) <strong>∧</strong> B(x)) | | No A is B | ∀x
+(A(x) → ¬B(x)) ≡ ¬∃x (A(x) ∧ B(x)) | | Not all A are B | ∃x (A(x) ∧
+¬B(x)) | | Every student likes some course | ∀x (S(x) → ∃y (C(y) ∧
+L(x,y))) | | There is a course every student likes | ∃y (C(y) ∧ ∀x (S(x)
+→ L(x,y))) |</p>
+<p>Typical mistakes: - ∀x (A(x) ∧ B(x)) says that <em>everything</em> is
+both A and B. That is not “all A are B”. - ∃x (A(x) → B(x)) is true as
+soon as some x is not A, so it is almost always true. That is not “some
+A are B”.</p>
+<p><strong>Quantifier rules:</strong> - ¬∀x P ≡ ∃x ¬P, and ¬∃x P ≡ ∀x ¬P
+- ∀x∀y ≡ ∀y∀x and ∃x∃y ≡ ∃y∃x - <strong>∃y∀x P(x, y) ⇒ ∀x∃y P(x, y), but
+not the other way round.</strong> - ∀ distributes over ∧: ∀x(P ∧ Q) ≡
+∀xP ∧ ∀xQ. ∃ distributes over ∨. - ∀xP ∨ ∀xQ ⇒ ∀x(P ∨ Q), but not
+conversely. - ∃x(P ∧ Q) ⇒ ∃xP ∧ ∃xQ, but not conversely.</p>
+<p><strong>Inference in FOL:</strong> - <strong>Universal
+instantiation:</strong> from ∀x P(x), infer P(a) for any a. -
+<strong>Existential instantiation:</strong> from ∃x P(x), infer P(C) for
+a fresh constant C (a <strong>Skolem constant</strong>). -
+<strong>Skolemisation:</strong> ∀x∃y P(x, y) becomes ∀x P(x, f(x)),
+where f is a Skolem function. - <strong>Unification:</strong> find the
+most general unifier (MGU). For example, Knows(John, x) and Knows(y,
+Mother(y)) unify with {y/John, x/Mother(John)}. The occurs check rejects
+bindings like x/f(x). - <strong>Resolution in FOL:</strong> convert to
+CNF (eliminate →, push ¬ in, standardise variables apart, Skolemise,
+drop the ∀ quantifiers, distribute), then resolve using unification. -
+FOL is <strong>semi-decidable</strong>. If KB ⊨ α, resolution will
+eventually find a proof, but if KB does not entail α, it may run
+forever.</p>
+<hr />
+<h2 id="reasoning-under-uncertainty-bayesian-networks">7.7 Reasoning
+under uncertainty: Bayesian networks</h2>
+<p><strong>Basics:</strong> - Joint: P(X₁, …, Xₙ) = Π P(Xᵢ | X₁ … Xᵢ₋₁)
+(the chain rule) - <strong>Independence:</strong> P(X, Y) = P(X)P(Y) -
+<strong>Conditional independence:</strong> X ⊥ Y | Z ⇔ P(X, Y | Z) = P(X
+| Z)P(Y | Z) ⇔ P(X | Y, Z) = P(X | Z)</p>
+<p><strong>A Bayesian network</strong> is a DAG with one node per random
+variable. Each node has a conditional probability table (CPT) P(Xᵢ |
+Parents(Xᵢ)). <strong>P(x₁, …, xₙ) = Π P(xᵢ | parents(Xᵢ))</strong> -
+<strong>Local Markov property:</strong> each node is conditionally
+independent of its non-descendants given its parents. - <strong>Markov
+blanket:</strong> a node’s parents, its children, and its children’s
+other parents. Given its Markov blanket, a node is independent of every
+other node. - <strong>Number of parameters:</strong> a Boolean node with
+k Boolean parents needs 2^k independent numbers. A full joint
+distribution over n Boolean variables needs 2ⁿ − 1.</p>
+<p><strong>d-separation.</strong> Look at each triple along a path: |
+Structure | Path when Z is <strong>unobserved</strong> | Path when Z is
+<strong>observed</strong> | |—|—|—| | Chain X → Z → Y | open (dependent)
+| <strong>blocked</strong> | | Fork X ← Z → Y (common cause) | open |
+<strong>blocked</strong> | | Collider X → Z ← Y (common effect,
+“v-structure”) | <strong>blocked</strong> | open (explaining away) |</p>
+<p>For a collider, observing <strong>Z or any descendant of Z</strong>
+opens the path. X ⊥ Y | E if <strong>every</strong> path between X and Y
+is blocked.</p>
+<p><strong>Exact inference by enumeration:</strong> P(X | e) = α
+Σ_hidden P(X, e, hidden). This takes exponential time.</p>
+<p><strong>Variable elimination (VE):</strong> 1. Write the query as a
+sum over products of CPT factors. 2. Push each sum as far inwards as
+possible. 3. Eliminate the hidden variables one at a time: multiply the
+factors that mention the variable, then sum the variable out to produce
+a new factor. 4. Normalise the result.</p>
+<p>Notes: - The cost depends on the <strong>largest factor
+created</strong>. This is determined by the elimination order (more
+precisely, by the treewidth). Finding the best order is NP-hard. - On
+polytrees (singly connected networks) the cost is linear. In general,
+exact inference is #P-hard. - <strong>Irrelevant variables</strong>
+(those that are neither ancestors of the query variable nor of the
+evidence) can be removed before you start.</p>
+<p><strong>Approximate inference by sampling:</strong> | Method | Idea |
+Notes | |—|—|—| | <strong>Prior (direct) sampling</strong> | sample each
+variable in topological order from P(Xᵢ | parents) | estimates the
+joint; P(x) ≈ count/N | | <strong>Rejection sampling</strong> | prior
+sampling, but <strong>throw away samples that disagree with the
+evidence</strong> | consistent, but <strong>wasteful when the evidence
+is unlikely</strong> | | <strong>Likelihood weighting</strong> |
+<strong>fix</strong> the evidence variables and sample the rest; weight
+each sample by Π P(eᵢ | parents) | no samples are rejected; it struggles
+when the evidence is downstream of the variables being sampled | |
+<strong>Gibbs sampling (MCMC)</strong> | start from any state consistent
+with the evidence; repeatedly resample one non-evidence variable from
+P(Xᵢ | Markov blanket) | the samples are correlated; it converges to the
+true posterior |</p>
+<p>All of these estimates are <strong>consistent</strong>: they converge
+to the true value as the number of samples N → ∞. The error shrinks like
+O(1/√N).</p>
+<hr />
+<h2 id="worked-examples-6">7.8 Worked examples</h2>
+<p><strong>Example 1 (A* vs greedy).</strong> The edges are S→A (1), S→B
+(4), A→B (2), A→G (12), B→G (5). The heuristic values are h(S) = 5, h(A)
+= 4, h(B) = 2, h(G) = 0.</p>
+<p><em>Check the heuristic.</em> The true costs are h*(B) = 5, h*(A) =
+7, h*(S) = 8, so h is admissible. Every edge satisfies h(n) ≤ c + h(n′);
+for example h(S) = 5 ≤ 1 + 4, so h is also
+<strong>consistent</strong>.</p>
+<p><em>A* trace:</em> | Step | Expand | Frontier (f = g + h) after
+expansion | |—|—|—| | 1 | S (f = 5) | A(1 + 4 = 5), B(4 + 2 = 6) | | 2 |
+A (f = 5) | B updated to g = 3, f = 5; G(13 + 0 = 13) | | 3 | B (f = 5)
+| G updated to g = 8, f = 8 | | 4 | G (f = 8) | goal |</p>
+<p><strong>Path S → A → B → G with cost 8 (optimal).</strong></p>
+<p><em>Greedy best-first:</em> from S it chooses B (h = 2 &lt; 4), then
+G. This gives the path <strong>S → B → G with cost 9, which is not
+optimal</strong>.</p>
+<hr />
+<p><strong>Example 2 (minimax with alpha–beta).</strong> The root is a
+MAX node with three MIN children. The leaves, from left to right, are
+[3, 12, 8], [2, 4, 6], [14, 5, 2]. <em>Solution.</em> - The MIN values
+are 3, 2 and 2, so the <strong>root value is 3</strong>. - After the
+first child, α = 3. - In the second child, the first leaf gives 2 ≤ α =
+3, so the leaves <strong>4 and 6 are pruned</strong>. - In the third
+child, the leaves give 14 (β = 14), then 5 (β = 5), then 2. None of
+these is ≤ 3 until the last leaf, so nothing is pruned.</p>
+<p><strong>2 leaves are pruned in total.</strong> If the third child’s
+leaves were ordered [2, 5, 14], two more leaves would be pruned.</p>
+<hr />
+<p><strong>Example 3 (BFS vs DFS vs IDS).</strong> A tree has b = 2 and
+the goal is at depth d = 3. <em>Solution.</em> - BFS generates up to 2 +
+4 + 8 = 14 nodes below the root. - IDS generates 3·2 + 2·4 + 1·8 = 22
+nodes, which is not much more, and it uses only O(bd) memory.</p>
+<hr />
+<p><strong>Example 4 (tautology check).</strong> Is ((p → q) ∧ (q → r))
+→ (p → r) valid? <em>Solution.</em> Yes, it is hypothetical syllogism.
+To check: for the formula to be false, p → r must be false, so p = T and
+r = F. Then p → q needs q = T, and q → r then fails. So the formula can
+never be false.</p>
+<hr />
+<p><strong>Example 5 (resolution proof).</strong> KB = {P → Q, Q → R,
+P}. Prove R. <em>Solution.</em> The clauses are (¬P ∨ Q), (¬Q ∨ R), (P),
+and the negated goal (¬R). 1. ¬Q ∨ R and ¬R give ¬Q. 2. ¬P ∨ Q and ¬Q
+give ¬P. 3. ¬P and P give □, the empty clause.</p>
+<p><strong>Since we derived a contradiction, KB ⊨ R.</strong></p>
+<hr />
+<p><strong>Example 6 (FOL translation).</strong> - “Every student who
+studies passes”: ∀x ((Student(x) ∧ Studies(x)) → Passes(x)) - “Not every
+bird can fly”: ¬∀x (Bird(x) → Fly(x)) ≡ ∃x (Bird(x) ∧ ¬Fly(x)) -
+“Everyone loves someone”: ∀x ∃y Loves(x, y) - “Someone is loved by
+everyone”: ∃y ∀x Loves(x, y). This is the stronger statement.</p>
+<hr />
+<p><strong>Example 7 (factorising a Bayesian network).</strong> The
+network is Burglary (B) → Alarm (A) ← Earthquake (E), with A → JohnCalls
+(J) and A → MaryCalls (M). The CPTs are: - P(B) = 0.001, P(E) = 0.002 -
+P(a | ¬b, ¬e) = 0.001 - P(j | a) = 0.9, P(m | a) = 0.7</p>
+<p><em>Solution.</em> P(j, m, a, ¬b, ¬e) =
+P(j|a)P(m|a)P(a|¬b,¬e)P(¬b)P(¬e) = 0.9 × 0.7 × 0.001 × 0.999 × 0.998 =
+<strong>0.000628</strong>.</p>
+<p>The network needs 1 + 1 + 4 + 2 + 2 = <strong>10</strong> parameters,
+whereas the full joint distribution needs 2⁵ − 1 = 31.</p>
+<p>Conditional independence facts for this network: - J ⊥ M | A (fork) -
+B ⊥ E, but they become dependent given A, and also given J (collider,
+explaining away) - J ⊥ B | A (chain)</p>
+<hr />
+<p><strong>Example 8 (variable elimination on a chain).</strong> The
+network is A → B → C, with P(A = 1) = 0.3, P(B = 1 | A = 1) = 0.8, P(B =
+1 | A = 0) = 0.1, P(C = 1 | B = 1) = 0.9, P(C = 1 | B = 0) = 0.2.</p>
+<p><em>Find P(C = 1).</em> - Eliminate A: f(B = 1) = 0.3·0.8 + 0.7·0.1 =
+0.31, so f(B = 0) = 0.69. - Eliminate B: P(C = 1) = 0.31·0.9 + 0.69·0.2
+= 0.279 + 0.138 = <strong>0.417</strong>.</p>
+<p><em>Find P(A = 1 | C = 1).</em> - P(A = 1, C = 1) = 0.3·(0.8·0.9 +
+0.2·0.2) = 0.3·0.76 = 0.228. - P(A = 1 | C = 1) = 0.228/0.417 =
+<strong>0.5468</strong>.</p>
+<hr />
+<p><strong>Example 9 (rejection sampling).</strong> 1000 prior samples
+are drawn from the chain above. 417 of them have C = 1, and 228 of those
+have A = 1. <em>Solution.</em> The estimate is P(A = 1 | C = 1) ≈
+228/417 ≈ 0.547. <strong>583 samples were wasted.</strong></p>
+<hr />
+<p><strong>Example 10 (likelihood weighting).</strong> The evidence is C
+= 1. One sample draws A = 1 and then B = 0. <em>Solution.</em> The
+weight is P(C = 1 | B = 0) = <strong>0.2</strong>. The sample
+contributes 0.2 to the weighted count for A = 1.</p>
+<hr />
+<p><strong>Example 11 (d-separation).</strong> The network has the edges
+X → Y → Z and X → W ← Z. - Is X ⊥ Z given Y? The path X–Y–Z is blocked
+because Y is observed. The path X–W–Z goes through the collider W, which
+is unobserved, so it is also blocked. <strong>Yes.</strong> - Is X ⊥ Z
+given {Y, W}? Observing W opens the collider, so
+<strong>no</strong>.</p>
+<hr />
+<h2 id="pyq-pattern-practice-questions-6">7.9 PYQ-pattern practice
+questions</h2>
+<p><strong>Q1 (MCQ).</strong> Which search strategy is complete and
+optimal (with unit step costs) and uses O(bd) memory? (A) BFS (B) DFS
+(C) IDS (D) greedy best-first</p>
+<p><strong>Q2 (MSQ).</strong> h₁ and h₂ are both admissible. Which of
+these are guaranteed to be admissible? (A) max(h₁, h₂) (B) h₁ + h₂ (C)
+(h₁ + h₂)/2 (D) min(h₁, h₂)</p>
+<p><strong>Q3 (NAT).</strong> How many distinct Boolean functions are
+there of 3 variables?</p>
+<p><strong>Q4 (MCQ).</strong> Which of these is equivalent to ¬∀x (P(x)
+→ Q(x))? (A) ∀x (P(x) ∧ ¬Q(x)) (B) ∃x (P(x) ∧ ¬Q(x)) (C) ∃x (¬P(x) →
+Q(x)) (D) ∀x (¬P(x) ∨ Q(x))</p>
+<p><strong>Q5 (NAT).</strong> In a Bayesian network, a Boolean node has
+3 Boolean parents. How many independent parameters does its CPT
+need?</p>
+<p><strong>Q6 (MCQ).</strong> In the v-structure A → C ← B, with nothing
+observed, A and B are (A) dependent (B) independent (C) conditionally
+independent given C (D) cannot say</p>
+<p><strong>Q7 (NAT).</strong> A MIN node has the leaf children 7, 3, 9,
+and its parent MAX node already has α = 5. After the first leaf (7) and
+the second leaf (3), how many leaves of this MIN node are pruned?</p>
+<p><strong>Q8 (MSQ).</strong> Which sampling methods never discard
+samples? (A) rejection sampling (B) likelihood weighting (C) Gibbs
+sampling (D) prior sampling used to estimate a conditional
+probability</p>
+<p><strong>Q9 (MCQ).</strong> Which of these is a tautology? (A) p → (p
+∧ q) (B) (p ∧ q) → p (C) p ∨ q → p (D) (p → q) → (q → p)</p>
+<p><strong>Q10 (NAT).</strong> P(A) = 0.5, P(B | A) = 0.6 and P(B | ¬A)
+= 0.2. Find P(A | B).</p>
+<p><strong>Q11 (MCQ).</strong> A* with a consistent heuristic in graph
+search is (A) complete but not optimal (B) optimal (C) not complete (D)
+the same as greedy search</p>
+<p><strong>Q12 (NAT).</strong> Uniform-cost search runs on the edges S→A
+(2), S→B (5), A→B (1), B→G (2), A→G (6). Find the cost of the path it
+returns.</p>
+<hr />
+<h3 id="answer-key-with-solutions-6">Answer key with solutions</h3>
+<ol type="1">
+<li><strong>(C).</strong></li>
+<li><strong>(A), (C), (D).</strong> h₁ + h₂ may overestimate.</li>
+<li><strong>256.</strong> 2^{2³}.</li>
+<li><strong>(B).</strong></li>
+<li><strong>8.</strong> 2³.</li>
+<li><strong>(B).</strong> The path is blocked at the unobserved
+collider.</li>
+<li><strong>1.</strong> After 3 the MIN value is ≤ 3 &lt; α = 5, so the
+remaining leaf 9 is pruned.</li>
+<li><strong>(B), (C).</strong></li>
+<li><strong>(B).</strong></li>
+<li><strong>0.75.</strong> 0.3/(0.3 + 0.1).</li>
+<li><strong>(B).</strong></li>
+<li><strong>5.</strong> The best path is S → A → B → G, with cost 2 + 1
++ 2 = 5. The alternatives cost 8 (S → A → G) and 7 (S → B → G).</li>
+</ol>
+</body>
+</html>
