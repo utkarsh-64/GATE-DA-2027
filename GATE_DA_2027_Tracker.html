@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE DA 2027 Progress Tracker</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1f2328; --muted:#656d76; --border:#d8dee4;
+    --accent:#2b6cb0; --accent-soft:#e8f0fa; --good:#1f883d; --warn:#bf8700; --bad:#cf222e;
+    --bar:#e6e9ed;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8d96a0; --border:#30363d;
+      --accent:#58a6ff; --accent-soft:#1c2a3d; --good:#3fb950; --warn:#d29922; --bad:#f85149;
+      --bar:#2d333b;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto;padding:1rem}
+  h1{font-size:1.5rem;margin:.5rem 0 .25rem}
+  h2{font-size:1.1rem;margin:0}
+  .sub{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem}
+  .stat .k{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+  .stat .v{font-size:1.6rem;font-weight:650;margin-top:.15rem}
+  .stat .s{color:var(--muted);font-size:.8rem}
+  .bar{height:8px;background:var(--bar);border-radius:99px;overflow:hidden;margin-top:.4rem}
+  .bar > span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+  .bar.good > span{background:var(--good)}
+  details.sec{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:.75rem}
+  details.sec > summary{list-style:none;cursor:pointer;padding:.8rem 1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+  details.sec > summary::-webkit-details-marker{display:none}
+  details.sec > summary .chev{display:inline-block;transition:transform .2s;color:var(--muted)}
+  details.sec[open] > summary .chev{transform:rotate(90deg)}
+  .sec-title{flex:1 1 220px;font-weight:600}
+  .sec-meta{flex:0 0 220px;font-size:.85rem;color:var(--muted)}
+  .sec-body{padding:0 1rem 1rem;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+  th,td{border-bottom:1px solid var(--border);padding:.4rem .35rem;text-align:center}
+  th{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+  td.topic,th.topic{text-align:left}
+  tr.done td.topic{color:var(--good)}
+  input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+  select,input[type=date],input[type=number],input[type=text],textarea{
+    background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.3rem .4rem;font:inherit;font-size:.85rem}
+  textarea{width:100%;min-height:70px;resize:vertical}
+  .conf-1{color:var(--bad)} .conf-2{color:var(--warn)} .conf-3{color:var(--good)}
+  .links a{color:var(--accent);text-decoration:none;font-size:.85rem}
+  .links a:hover{text-decoration:underline}
+  button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--muted);font-size:.85rem}
+  .weak li{margin:.15rem 0}
+  .pill{display:inline-block;font-size:.75rem;padding:.05rem .45rem;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-left:.35rem}
+  .toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.5rem 1rem;border-radius:8px;font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:.92}
+  .legend{font-size:.8rem;color:var(--muted);margin:.25rem 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GATE DA 2027 Progress Tracker</h1>
+  <div class="sub">Your progress is saved automatically in this browser on this device. To move it to another device, use <b>Export</b> here and <b>Import</b> there.</div>
+
+  <!-- Dashboard -->
+  <div class="grid" style="margin-bottom:1rem">
+    <div class="stat">
+      <div class="k">Overall progress</div>
+      <div class="v" id="overallPct">0%</div>
+      <div class="bar"><span id="overallBar" style="width:0"></span></div>
+      <div class="s" id="overallSub"></div>
+    </div>
+    <div class="stat">
+      <div class="k">Topics fully done</div>
+      <div class="v" id="topicsDone">0</div>
+      <div class="s" id="topicsDoneSub"></div>
+    </div>
+    <div class="stat">
+      <div class="k">Days to exam</div>
+      <div class="v" id="daysLeft">–</div>
+      <div class="s">Exam date: <input type="date" id="examDate"></div>
+    </div>
+    <div class="stat">
+      <div class="k">Study streak</div>
+      <div class="v" id="streak">0</div>
+      <div class="s" id="streakSub">Tick something today to keep it going</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Weak topics <span class="muted">(confidence marked "Low")</span></h2>
+    <ul class="weak" id="weakList"></ul>
+  </div>
+
+  <p class="legend">
+    For each topic, tick <b>Notes</b> once you've read the notes, <b>Examples</b> once you've solved the worked examples yourself, <b>Practice</b> once you've done the practice questions, and <b>Revised</b> after your final revision. Then set your <b>Confidence</b>.
+  </p>
+
+  <div id="sections"></div>
+
+  <!-- PYQs -->
+  <details class="sec" open>
+    <summary><span class="chev">▶</span><span class="sec-title">Official previous-year papers (DA)</span>
+      <span class="sec-meta"><span id="pyqMeta"></span><div class="bar good"><span id="pyqBar" style="width:0"></span></div></span>
+    </summary>
+    <div class="sec-body">
+      <table>
+        <thead><tr><th class="topic">Paper</th><th>Attempted</th><th>Score (/100)</th><th>Analysed mistakes</th><th>Re-attempted wrong Qs</th></tr></thead>
+        <tbody id="pyqBody"></tbody>
+      </table>
+      <p class="muted">Download these from the official GATE website, in the previous year question papers section.</p>
+    </div>
+  </details>
+
+  <!-- Mock tests -->
+  <details class="sec" open>
+    <summary><span class="chev">▶</span><span class="sec-title">Mock test log</span>
+      <span class="sec-meta" id="mockMeta"></span>
+    </summary>
+    <div class="sec-body">
+      <div class="row" style="margin-bottom:.6rem">
+        <input type="date" id="mockDate">
+        <input type="text" id="mockName" placeholder="Test name / source" style="flex:1;min-width:160px">
+        <input type="number" id="mockScore" placeholder="Score" min="-33" max="100" step="0.01" style="width:90px">
+        <button id="addMock">Add</button>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th class="topic">Test</th><th>Score</th><th></th></tr></thead>
+        <tbody id="mockBody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- Notes -->
+  <div class="card">
+    <h2>My notes and reminders</h2>
+    <p class="muted" style="margin:.25rem 0 .5rem">Formulas you keep forgetting, doubts to clear, anything else you want to remember.</p>
+    <textarea id="freeNotes" placeholder="e.g. Revise the B+ tree order formula. Clear doubts on d-separation."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <button id="exportBtn">Export progress (JSON)</button>
+      <button class="ghost" id="importBtn">Import progress</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="danger" id="resetBtn">Reset everything</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const REPO = "https://github.com/utkarsh-64/GATE-DA-2027/blob/main/";
+  const KEY = "gateDA2027Tracker_v1";
+  const STEPS = ["notes", "examples", "practice", "revised"];
+  const STEP_LABELS = ["Notes", "Examples", "Practice", "Revised"];
+
+  const SECTIONS = [
+    { id:"s1", title:"1. Probability & Statistics", file:"01_Probability_Statistics.md", topics:[
+      "Counting: permutations & combinations",
+      "Probability axioms, sample space, events",
+      "Independent & mutually exclusive events",
+      "Marginal, conditional & joint probability",
+      "Bayes' theorem",
+      "Conditional expectation & variance",
+      "Mean, median, mode, standard deviation",
+      "Correlation & covariance",
+      "Random variables, PMF & CDF",
+      "Uniform, Bernoulli & binomial distributions",
+      "Continuous random variables & PDF",
+      "Exponential & Poisson distributions",
+      "Normal & standard normal",
+      "t-distribution & chi-squared distribution",
+      "Conditional PDF",
+      "Central limit theorem",
+      "Confidence intervals",
+      "z-test, t-test, chi-squared test"
+    ]},
+    { id:"s2", title:"2. Linear Algebra", file:"02_Linear_Algebra.md", topics:[
+      "Vector spaces & subspaces",
+      "Linear dependence & independence",
+      "Matrices & determinants",
+      "Projection matrix",
+      "Orthogonal matrix",
+      "Idempotent matrix",
+      "Partitioned (block) matrices",
+      "Quadratic forms",
+      "Systems of linear equations",
+      "Gaussian elimination",
+      "Eigenvalues & eigenvectors",
+      "Rank & nullity",
+      "Projections",
+      "LU decomposition",
+      "Singular value decomposition (SVD)"
+    ]},
+    { id:"s3", title:"3. Calculus & Optimization", file:"03_Calculus_Optimization.md", topics:[
+      "Functions of a single variable",
+      "Limits",
+      "Continuity & differentiability",
+      "Taylor series",
+      "Maxima & minima",
+      "Single-variable optimization"
+    ]},
+    { id:"s4", title:"4. Programming, DS & Algorithms", file:"04_Programming_DSA.md", topics:[
+      "Python programming (output tracing)",
+      "Stacks",
+      "Queues",
+      "Linked lists",
+      "Trees (binary trees, BST, heaps)",
+      "Hash tables",
+      "Linear search & binary search",
+      "Selection, bubble & insertion sort",
+      "Merge sort",
+      "Quick sort",
+      "Introduction to graph theory",
+      "Graph traversals (BFS, DFS)",
+      "Shortest paths"
+    ]},
+    { id:"s5", title:"5. DBMS & Warehousing", file:"05_DBMS_Warehousing.md", topics:[
+      "ER model",
+      "Relational algebra",
+      "Tuple calculus",
+      "SQL",
+      "Integrity constraints",
+      "Normal forms (FDs, keys, decomposition)",
+      "File organization",
+      "Indexing (B/B+ trees)",
+      "Data types",
+      "Data normalization (scaling)",
+      "Discretization",
+      "Sampling",
+      "Compression",
+      "Data warehouse schemas (star, snowflake)",
+      "Concept hierarchies",
+      "Measures: categorization & computation"
+    ]},
+    { id:"s6", title:"6. Machine Learning", file:"06_Machine_Learning.md", topics:[
+      "Regression vs classification",
+      "Simple linear regression",
+      "Multiple linear regression",
+      "Ridge regression",
+      "Logistic regression",
+      "k-nearest neighbour",
+      "Naive Bayes classifier",
+      "Linear discriminant analysis",
+      "Support vector machine",
+      "Decision trees",
+      "Bias-variance trade-off",
+      "Cross-validation (LOOCV, k-fold)",
+      "Multi-layer perceptron / feed-forward NN",
+      "k-means / k-medoid",
+      "Hierarchical clustering (single/complete linkage)",
+      "Principal component analysis"
+    ]},
+    { id:"s7", title:"7. Artificial Intelligence", file:"07_Artificial_Intelligence.md", topics:[
+      "Uninformed search",
+      "Informed search (A*, heuristics)",
+      "Adversarial search (minimax, alpha-beta)",
+      "Propositional logic",
+      "Predicate logic",
+      "Conditional independence & Bayesian networks",
+      "Exact inference: variable elimination",
+      "Approximate inference: sampling"
+    ]},
+    { id:"ga", title:"General Aptitude (15 marks)", file:"00_README_Exam_Strategy.md", topics:[
+      "Verbal aptitude (grammar, vocabulary, reading)",
+      "Quantitative aptitude (arithmetic, data interpretation)",
+      "Analytical aptitude (logic, reasoning)",
+      "Spatial aptitude (patterns, transformations)"
+    ]}
+  ];
+  const PYQS = ["GATE DA 2024", "GATE DA 2025", "GATE DA 2026"];
+
+  // ---------- state ----------
+  const defaultState = () => ({ topics:{}, pyq:{}, mocks:[], notes:"", examDate:"", activity:[] });
+  let state;
+  try { state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY) || "{}")); }
+  catch { state = defaultState(); }
+
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  };
+  function save(markActivity){
+    if (markActivity) {
+      const t = todayStr();
+      if (!state.activity.includes(t)) state.activity.push(t);
+    }
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+  function toast(msg){
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  const tkey = (sid, i) => `${sid}-${i}`;
+  const topicState = k => (state.topics[k] ||= { notes:false, examples:false, practice:false, revised:false, conf:"" });
+
+  // ---------- render sections ----------
+  const secWrap = document.getElementById("sections");
+  SECTIONS.forEach(sec => {
+    const d = document.createElement("details");
+    d.className = "sec"; d.dataset.sid = sec.id;
+    d.innerHTML = `
+      <summary><span class="chev">▶</span><span class="sec-title">${sec.title}</span>
+        <span class="sec-meta"><span class="meta-text"></span><div class="bar"><span style="width:0"></span></div></span>
+      </summary>
+      <div class="sec-body">
+        <div class="links" style="margin-bottom:.4rem"><a href="${REPO}${sec.file}" target="_blank" rel="noopener">Open the notes for this section ↗</a></div>
+        <table>
+          <thead><tr><th class="topic">Topic</th>${STEP_LABELS.map(l=>`<th>${l}</th>`).join("")}<th>Confidence</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>`;
+    const tbody = d.querySelector("tbody");
+    sec.topics.forEach((name, i) => {
+      const k = tkey(sec.id, i);
+      const ts = topicState(k);
+      const tr = document.createElement("tr");
+      tr.dataset.key = k;
+      tr.innerHTML = `<td class="topic">${name}</td>` +
+        STEPS.map(s => `<td><input type="checkbox" data-step="${s}" aria-label="${name}: ${s}" ${ts[s]?"checked":""}></td>`).join("") +
+        `<td><select aria-label="${name}: confidence">
+            <option value="">–</option>
+            <option value="1" class="conf-1">Low</option>
+            <option value="2" class="conf-2">Medium</option>
+            <option value="3" class="conf-3">High</option>
+          </select></td>`;
+      tr.querySelector("select").value = ts.conf;
+      tbody.appendChild(tr);
+    });
+    secWrap.appendChild(d);
+  });
+
+  secWrap.addEventListener("change", e => {
+    const tr = e.target.closest("tr[data-key]"); if (!tr) return;
+    const ts = topicState(tr.dataset.key);
+    if (e.target.matches("input[type=checkbox]")) ts[e.target.dataset.step] = e.target.checked;
+    if (e.target.matches("select")) ts.conf = e.target.value;
+    save(true); refresh();
+  });
+
+  // ---------- PYQs ----------
+  const pyqBody = document.getElementById("pyqBody");
+  PYQS.forEach(p => {
+    const ps = (state.pyq[p] ||= { attempted:false, score:"", analysed:false, reattempt:false });
+    const tr = document.createElement("tr"); tr.dataset.p = p;
+    tr.innerHTML = `<td class="topic">${p}</td>
+      <td><input type="checkbox" data-f="attempted" ${ps.attempted?"checked":""}></td>
+      <td><input type="number" data-f="score" min="-33" max="100" step="0.01" style="width:80px" value="${ps.score}"></td>
+      <td><input type="checkbox" data-f="analysed" ${ps.analysed?"checked":""}></td>
+      <td><input type="checkbox" data-f="reattempt" ${ps.reattempt?"checked":""}></td>`;
+    pyqBody.appendChild(tr);
+  });
+  pyqBody.addEventListener("change", e => {
+    const tr = e.target.closest("tr[data-p]"); if (!tr) return;
+    const ps = state.pyq[tr.dataset.p]; const f = e.target.dataset.f;
+    ps[f] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    save(true); refresh();
+  });
+
+  // ---------- mocks ----------
+  const mockBody = document.getElementById("mockBody");
+  document.getElementById("mockDate").value = todayStr();
+  function renderMocks(){
+    mockBody.innerHTML = "";
+    if (!state.mocks.length) {
+      mockBody.innerHTML = `<tr><td colspan="4" class="muted">No mock tests logged yet.</td></tr>`;
+    }
+    state.mocks.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(m => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${m.date}</td><td class="topic"></td><td>${m.score}</td><td><button class="ghost" data-id="${m.id}">Delete</button></td>`;
+      tr.children[1].textContent = m.name;
+      mockBody.appendChild(tr);
+    });
+    const meta = document.getElementById("mockMeta");
+    if (state.mocks.length) {
+      const scores = state.mocks.map(m => +m.score);
+      const avg = scores.reduce((a,b)=>a+b,0)/scores.length;
+      meta.textContent = `${state.mocks.length} tests · best ${Math.max(...scores)} · average ${avg.toFixed(1)}`;
+    } else meta.textContent = "No tests yet";
+  }
+  document.getElementById("addMock").addEventListener("click", () => {
+    const date = document.getElementById("mockDate").value || todayStr();
+    const name = document.getElementById("mockName").value.trim() || "Mock test";
+    const score = document.getElementById("mockScore").value;
+    if (score === "") { toast("Enter a score first"); return; }
+    state.mocks.push({ id: Date.now(), date, name, score: +score });
+    document.getElementById("mockName").value = ""; document.getElementById("mockScore").value = "";
+    save(true); renderMocks(); toast("Mock test added");
+  });
+  mockBody.addEventListener("click", e => {
+    const id = e.target.dataset.id; if (!id) return;
+    if (!confirm("Delete this mock test entry?")) return;
+    state.mocks = state.mocks.filter(m => String(m.id) !== id);
+    save(false); renderMocks();
+  });
+
+  // ---------- notes & exam date ----------
+  const notes = document.getElementById("freeNotes");
+  notes.value = state.notes;
+  notes.addEventListener("input", () => { state.notes = notes.value; save(false); });
+
+  const examInput = document.getElementById("examDate");
+  examInput.value = state.examDate || "2027-02-06";
+  examInput.addEventListener("change", () => { state.examDate = examInput.value; save(false); refresh(); });
+
+  // ---------- refresh dashboard ----------
+  function refresh(){
+    let total = 0, done = 0, fullTopics = 0, topicCount = 0;
+    const weak = [];
+    SECTIONS.forEach(sec => {
+      let sTotal = 0, sDone = 0, sFull = 0;
+      sec.topics.forEach((name, i) => {
+        const ts = topicState(tkey(sec.id, i));
+        const n = STEPS.filter(s => ts[s]).length;
+        sTotal += STEPS.length; sDone += n;
+        if (n === STEPS.length) sFull++;
+        if (ts.conf === "1") weak.push(`${sec.title.replace(/^\d+\.\s*/, "")}: ${name}`);
+        const tr = document.querySelector(`tr[data-key="${tkey(sec.id, i)}"]`);
+        tr.classList.toggle("done", n === STEPS.length);
+      });
+      total += sTotal; done += sDone; fullTopics += sFull; topicCount += sec.topics.length;
+      const el = document.querySelector(`details[data-sid="${sec.id}"]`);
+      const pct = Math.round(100 * sDone / sTotal);
+      el.querySelector(".meta-text").textContent = `${pct}% · ${sFull}/${sec.topics.length} topics done`;
+      const bar = el.querySelector(".bar"); bar.classList.toggle("good", pct === 100);
+      bar.querySelector("span").style.width = pct + "%";
+    });
+    const pct = Math.round(100 * done / total);
+    document.getElementById("overallPct").textContent = pct + "%";
+    document.getElementById("overallBar").style.width = pct + "%";
+    document.getElementById("overallSub").textContent = `${done} of ${total} checkpoints`;
+    document.getElementById("topicsDone").textContent = fullTopics;
+    document.getElementById("topicsDoneSub").textContent = `out of ${topicCount} topics (all 4 boxes ticked)`;
+
+    // PYQ
+    const att = PYQS.filter(p => state.pyq[p]?.attempted).length;
+    document.getElementById("pyqMeta").textContent = `${att}/${PYQS.length} attempted`;
+    document.getElementById("pyqBar").style.width = Math.round(100*att/PYQS.length) + "%";
+
+    // weak list
+    const wl = document.getElementById("weakList");
+    wl.innerHTML = "";
+    if (!weak.length) wl.innerHTML = `<li class="muted">None yet. Mark a topic's confidence as "Low" and it will show up here.</li>`;
+    weak.forEach(w => { const li = document.createElement("li"); li.textContent = w; wl.appendChild(li); });
+
+    // countdown
+    const ex = examInput.value;
+    if (ex) {
+      const [y,m,d] = ex.split("-").map(Number);
+      const diff = Math.ceil((new Date(y, m-1, d) - new Date(new Date().toDateString())) / 86400000);
+      document.getElementById("daysLeft").textContent = diff >= 0 ? diff : "Done";
+    }
+
+    // streak
+    const set = new Set(state.activity);
+    let streak = 0; const cur = new Date();
+    const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    if (!set.has(fmt(cur))) cur.setDate(cur.getDate() - 1);   // today not yet studied: count up to yesterday
+    while (set.has(fmt(cur))) { streak++; cur.setDate(cur.getDate() - 1); }
+    document.getElementById("streak").textContent = streak + (streak === 1 ? " day" : " days");
+    document.getElementById("streakSub").textContent = set.has(todayStr())
+      ? `Studied today ✓ · ${state.activity.length} active day${state.activity.length===1?"":"s"} in total`
+      : "Tick something today to keep it going";
+  }
+
+  // ---------- export / import / reset ----------
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `gate-da-2027-progress-${todayStr()}.json`;
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  const file = document.getElementById("importFile");
+  document.getElementById("importBtn").addEventListener("click", () => file.click());
+  file.addEventListener("change", async () => {
+    try {
+      const data = JSON.parse(await file.files[0].text());
+      if (typeof data !== "object" || !data.topics) throw new Error();
+      localStorage.setItem(KEY, JSON.stringify(Object.assign(defaultState(), data)));
+      location.reload();
+    } catch { toast("That file isn't a valid progress export"); }
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("This erases ALL your progress in this browser. Export a backup first if you might want it back. Continue?")) return;
+    localStorage.removeItem(KEY); location.reload();
+  });
+
+  save(false);
+  renderMocks();
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -15,6 +15,9 @@ Complete notes for the GATE 2027 DA paper (Organising Institute: IIT Madras). Th
 | 6 | Machine Learning | [06_Machine_Learning.md](06_Machine_Learning.md) |
 | 7 | Artificial Intelligence | [07_Artificial_Intelligence.md](07_Artificial_Intelligence.md) |
 
+**Progress tracker:**
+- [GATE_DA_2027_Tracker.html](GATE_DA_2027_Tracker.html): a checklist of every syllabus topic (Notes / Examples / Practice / Revised plus a confidence level), with progress bars, an exam countdown, a study streak, a weak-topics list, a log for the PYQ papers and mock tests, and export/import. Download the file and open it in your browser. Your progress is saved in that browser.
+
 **Combined versions:**
 - [GATE_DA_2027_Complete_Notes.pdf](GATE_DA_2027_Complete_Notes.pdf): 75 pages, good for printing
 - [GATE_DA_2027_Complete_Notes.html](GATE_DA_2027_Complete_Notes.html): a single page with a clickable table of contents
