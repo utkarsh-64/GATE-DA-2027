@@ -14,7 +14,7 @@ const strip = s => s.replace(/<[^>]+>/g, '');
 const val = o => { const t = strip(o).replace(/,/g, '').replace(/−/g, '-').trim(), m = t.match(/^(-?\d+)\/(\d+)$/); return m ? m[1] / m[2] : /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; };
 const answer = q => q.type === 'nat' ? (q.lo + q.hi) / 2 : q.type === 'msq' ? null : val(q.o[q.a]);
 
-let n = 0, bad = 0, solved = 0; const ext = [], fail = (id, s, q, why) => { if (bad++ < 25) console.log('FAIL', id, 'seed', s, why, '\n  ', strip(q.q).slice(0, 220)); };
+let n = 0, bad = 0, solved = 0; const ext = [], byId = {}, fail = (id, s, q, why) => { byId[id] = (byId[id] || 0) + 1; if (byId[id] <= 2 && bad < 60) console.log('FAIL', id, 'seed', s, why, '\n  ', strip(q.q).slice(0, 220)); bad++; };
 for (const id in G.T) {
   const runs = G.T[id].bank ? 2 : 250;
   for (let s = 1; s <= runs; s++) {
@@ -31,7 +31,7 @@ for (const id in G.T) {
       if (q.type === 'mcq' && !(q.a >= 0 && q.a < 4)) fail(id, s, q, 'mcq answer');
       if (q.type === 'mcq' && !(q.chk && q.chk.py) && isFinite(answer(q)) && q.o.filter(o => Math.abs(val(o) - answer(q)) < 1e-9).length > 1) fail(id, s, q, 'two equal options');
     }
-    if (V[id]) { let want; try { want = V[id](q); } catch (e) { fail(id, s, q, "solver could not read the question: " + e.message); continue; } if (want !== null && want !== undefined) { solved++; const got = q.type === 'mcq' ? q.o[q.a] : q.type === 'nat' ? null : q.a.map(i => q.o[i]).sort().join('|'); const ok = q.type === 'nat' ? G.grade(q, String(want)) : typeof want === 'number' ? Math.abs(val(got) - want) < 1e-6 : got === want; if (!ok) fail(id, s, q, `re-solved ${want}, site says ${q.type === 'nat' ? q.ans : got}`); } }
+    if (V[id]) { let want; try { want = V[id](q); } catch (e) { fail(id, s, q, "solver could not read the question: " + e.message); continue; } if (want !== null && want !== undefined) { solved++; const got = q.type === 'mcq' ? q.o[q.a] : q.type === 'nat' ? null : q.a.map(i => q.o[i]).sort().join('|'); const ok = q.type === 'nat' ? typeof want === 'number' && want >= q.lo - 1e-6 * Math.max(1, Math.abs(want)) && want <= q.hi + 1e-6 * Math.max(1, Math.abs(want)) : typeof want === 'number' ? Math.abs(val(got) - want) < 1e-6 : got === want; if (!ok) fail(id, s, q, `re-solved ${want}, site says ${q.type === 'nat' ? q.ans : got}`); } }
     const c = q.chk || {};
     if (c.py) ext.push({ kind: 'py', id, s, code: c.py, want: c.out });
     if (c.sql) ext.push({ kind: 'sql', id, s, code: c.sql, q: c.q, lo: q.lo, hi: q.hi });
@@ -66,6 +66,7 @@ SITE.mocks.forEach(m => (typeof m.parts === 'function' ? m.parts(pickAll) : m.pa
   if (!ids.length) { console.log('mock', m.id, 'cannot fill', areas.join('+'), mk + '-mark'); bad++; }
   else if (ids.length < cnt) console.log('note: mock', m.id, areas.join('+'), `${mk}-mark has ${ids.length} templates for ${cnt} questions (some repeat with new numbers)`);
 }));
+if (Object.keys(byId).length) console.log('failures by template:', JSON.stringify(byId));
 const kinds = Object.keys(G.T).reduce((a, k) => { const q = G.make(k, 1); a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
 console.log(`${Object.keys(G.T).length} templates (${Object.entries(kinds).map(([k, v]) => v + ' ' + k.toUpperCase()).join(', ')}), ${n} questions built, ${solved} answers checked independently, ${bad} problems`);
 process.exit(bad ? 1 : 0);
