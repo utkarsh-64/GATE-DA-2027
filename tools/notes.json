@@ -1,0 +1,10 @@
+[
+  { "id": "guide", "file": "00_README_Exam_Strategy.md", "title": "Exam pattern and study plan" },
+  { "id": "prob", "area": "prob", "file": "01_Probability_Statistics.md", "title": "Probability and Statistics" },
+  { "id": "la", "area": "la", "file": "02_Linear_Algebra.md", "title": "Linear Algebra" },
+  { "id": "calc", "area": "calc", "file": "03_Calculus_Optimization.md", "title": "Calculus and Optimization" },
+  { "id": "dsa", "area": "dsa", "file": "04_Programming_DSA.md", "title": "Programming, Data Structures and Algorithms" },
+  { "id": "db", "area": "db", "file": "05_DBMS_Warehousing.md", "title": "Database Management and Warehousing" },
+  { "id": "ml", "area": "ml", "file": "06_Machine_Learning.md", "title": "Machine Learning" },
+  { "id": "ai", "area": "ai", "file": "07_Artificial_Intelligence.md", "title": "Artificial Intelligence" }
+]

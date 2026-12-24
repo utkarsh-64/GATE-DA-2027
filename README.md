@@ -7,7 +7,8 @@ Complete notes for the GATE 2027 DA paper (Organising Institute: IIT Madras). Th
 `index.html` is a practice site in the same style as the GATE Aptitude site:
 
 - **Today:** a day-by-day plan over all 37 DA topics. It counts down to your exam date and rebalances if you miss a day
-- **Topics:** short notes and a common trap for each topic, with a link to the full notes, plus 10-question practice sets
+- **Notes:** the full notes for all seven sections, read directly on the site with contents, worked examples and practice questions
+- **Topics:** short notes and a common trap for each topic, a link to its part of the full notes, and 10-question practice sets
 - **Questions:** 240 templates in GATE's three formats: MCQ, MSQ (one or more correct) and NAT (type a number). Most generate fresh numbers every time
 - **Mock:** a full DA subject mock (55 questions, 85 marks, 150 minutes) and a 10-question test for each section. MCQs carry GATE negative marking; MSQ and NAT do not
 - **Mistakes:** wrong answers come back after 1, 3 and 7 days, with new numbers where possible
@@ -17,7 +18,7 @@ Progress is stored in your browser. There is no server, account or tracking.
 
 **Publish with GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save.
 
-**Develop:** open `index.html` in a browser; there is no build step. After changing questions, run `node test/test.js` (needs Node and Python 3). It builds every template on hundreds of seeds, runs the Python questions through Python and the SQL questions through SQLite, and re-solves many numeric answers independently from the question text.
+**Develop:** open `index.html` in a browser. After editing a notes file (`0*.md`), run `node tools/build-notes.js` (needs pandoc) to refresh `js/articles.js`, which the site reads. After changing questions, run `node test/test.js` (needs Node and Python 3). It builds every template on hundreds of seeds, runs the Python questions through Python and the SQL questions through SQLite, and re-solves many numeric answers independently from the question text.
 
 ## Contents
 

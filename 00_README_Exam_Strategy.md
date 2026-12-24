@@ -5,16 +5,16 @@ Organising Institute: **IIT Madras** (GATE 2027)
 
 ### How these notes are organised
 
-| File | Section | Typical weight* |
-|---|---|---|
-| `01_Probability_Statistics.md` | Probability & Statistics | High (≈ 12–16 marks) |
-| `02_Linear_Algebra.md` | Linear Algebra | High (≈ 10–14 marks) |
-| `03_Calculus_Optimization.md` | Calculus & Optimization | Medium (≈ 5–8 marks) |
-| `04_Programming_DSA.md` | Python, Data Structures, Algorithms | High (≈ 10–14 marks) |
-| `05_DBMS_Warehousing.md` | DBMS & Data Warehousing | Medium (≈ 8–10 marks) |
-| `06_Machine_Learning.md` | Machine Learning | Very high (≈ 15–20 marks) |
-| `07_Artificial_Intelligence.md` | AI: Search, Logic, Uncertainty | Medium (≈ 8–10 marks) |
-| General Aptitude (GA) | Verbal + quantitative + reasoning | 15 marks (fixed) |
+| Section | Typical weight* |
+|---|---|
+| [Probability & Statistics](01_Probability_Statistics.md) | High (≈ 12–16 marks) |
+| [Linear Algebra](02_Linear_Algebra.md) | High (≈ 10–14 marks) |
+| [Calculus & Optimization](03_Calculus_Optimization.md) | Medium (≈ 5–8 marks) |
+| [Python, Data Structures, Algorithms](04_Programming_DSA.md) | High (≈ 10–14 marks) |
+| [DBMS & Data Warehousing](05_DBMS_Warehousing.md) | Medium (≈ 8–10 marks) |
+| [Machine Learning](06_Machine_Learning.md) | Very high (≈ 15–20 marks) |
+| [AI: Search, Logic, Uncertainty](07_Artificial_Intelligence.md) | Medium (≈ 8–10 marks) |
+| General Aptitude (GA): verbal, quantitative, reasoning | 15 marks (fixed) |
 
 \*Weights are rough estimates based on how the DA papers from 2024 to 2026 were distributed. They change from year to year, so treat them as a guide for planning your time.
 

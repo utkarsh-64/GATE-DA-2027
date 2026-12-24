@@ -53,3 +53,17 @@ textarea{width:100%;min-height:90px;font-size:.85rem}
 .q table{font-size:.95rem}.q pre,.sol pre{background:var(--soft);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.9rem;line-height:1.45}
 .q code,.sol code,.notes code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 .mat{display:inline-block;position:relative;vertical-align:middle;margin:4px 6px;padding:0 5px}.mat::before,.mat::after{content:'';position:absolute;top:0;bottom:0;width:6px;border:2px solid var(--ink)}.mat::before{left:0;border-right:0}.mat::after{right:0;border-left:0}.mat table{margin:0;border:0}.mat td{border:0;padding:1px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.crumb{margin-bottom:4px}.crumb a{text-decoration:none}
+.toc{padding:12px 18px}.toc summary{cursor:pointer}.toc ol{margin:10px 0 0;padding-left:22px;columns:2;column-gap:28px}.toc li{margin:3px 0;break-inside:avoid}.toc a{text-decoration:none}
+.article{line-height:1.7;overflow-wrap:break-word}
+.article h2{font-size:1.3rem;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.article h3{font-size:1.08rem;margin:26px 0 8px;scroll-margin-top:12px}
+.article p,.article ul,.article ol{margin:0 0 14px}.article li{margin:4px 0}.article li>ul,.article li>ol{margin:4px 0 0}
+.article hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
+.article blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--ac);background:var(--soft);border-radius:0 8px 8px 0}.article blockquote p{margin:0}
+.article pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}.article :not(pre)>code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.tw{overflow-x:auto;margin:14px 0}.tw table{margin:0;min-width:60%}.article th{background:var(--soft)}
+.pn{margin-top:28px}.pn .btn{max-width:48%;text-align:left}
+@media(max-width:640px){.toc ol{columns:1}}
+@media(max-width:520px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:0}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:8px 9px}}

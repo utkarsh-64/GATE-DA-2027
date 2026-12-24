@@ -1,6 +1,9 @@
 (function () {
   const $ = s => document.querySelector(s), app = $('#app'), KEY = SITE.key, EXAMS = SITE.exams, LET = 'ABCD';
   const byId = Object.fromEntries(TOPICS.map(t => [t.id, t])), area = Object.fromEntries(SITE.areas.map(a => [a.id, a]));
+  const ART = typeof ARTICLES !== 'undefined' ? ARTICLES : [], artById = Object.fromEntries(ART.map(x => [x.id, x])), artOf = ar => ART.find(x => x.area === ar);
+  // Link from a topic to its section of the notes: SITE.refs maps topic id → section number such as '1.2' or 'A.3'
+  const noteLink = t => { const x = artOf(t.area), r = (SITE.refs || {})[t.id]; if (!x) return null; const id = r ? 's' + r.replace('.', '-') : null, h = id && x.toc.find(e => e[0] === id); return { href: `#/notes/${x.id}${h ? '/' + id : ''}`, label: h ? h[1] : x.title }; };
   const P = SITE.pick, mockById = Object.fromEntries(SITE.mocks.map(m => [m.id, m]));
   const fresh = () => ({ exam: EXAMS[0], pick: P ? P.def.slice() : [], stats: {}, done: {}, log: {}, wrong: {}, seen: {}, mocks: [], live: null });
   let S = fresh(), timer = null, onKey = null;
@@ -65,7 +68,7 @@
       ${wk.length ? `<h2>Next ${wk.length} day${wk.length > 1 ? 's' : ''}</h2>${list(wk.map(x => `<div class="it"><span>${x.T.map(t => t[1]).join('; ')}</span><span class="r">${nice(x.d)}</span></div>`))}` : ''}${examPick()}${pickBox()}`, bindSet);
     },
     topics: () => html(`<h1>Topics</h1><p class="mut">Listed in study order. A topic counts as covered after one 10-question set.</p>${areasOn().map(a => { const ts = TOPICS.filter(t => t.area === a.id); return `<h2>${a.name}<span class="mut" style="font-weight:400"> · ${ts.filter(t => S.done[t.id]).length}/${ts.length}</span></h2>${list(ts.map(t => `<a href="#/topic/${t.id}"><span class="tick ${S.done[t.id] ? 'on' : ''}">${S.done[t.id] ? '✓' : ''}</span><span>${t.name}</span><span class="r">${acc(t.id) === null ? 'Not started' : pct(acc(t.id)) + ' correct'}</span></a>`))}`; }).join('')}<p style="margin-top:16px"><a class="btn" href="#/practice/mixed">Mixed practice, all topics</a></p>`),
-    topic: id => { const t = byId[id]; if (!t) return V.topics(); const a = area[t.area]; html(`<h1>${t.name}</h1><p class="mut">${a.name}${acc(id) === null ? '' : ` · ${S.stats[id].n} answered, ${pct(acc(id))} correct, ${Math.round(S.stats[id].t / S.stats[id].n)} s each`}</p><div class="card"><ul class="notes" style="margin:0 0 12px;padding-left:20px">${t.notes.map(n => `<li>${n}</li>`).join('')}</ul><p style="margin:0"><b>Common trap:</b> ${t.trap}</p></div>${a.link ? `<p class="mut">Longer notes with worked examples: <a href="${a.link}" target="_blank" rel="noopener">${a.name} notes ↗</a></p>` : ''}<a class="btn pri" href="#/practice/${id}">Practise 10 questions</a>`); },
+    topic: id => { const t = byId[id]; if (!t) return V.topics(); const a = area[t.area]; html(`<h1>${t.name}</h1><p class="mut">${a.name}${acc(id) === null ? '' : ` · ${S.stats[id].n} answered, ${pct(acc(id))} correct, ${Math.round(S.stats[id].t / S.stats[id].n)} s each`}</p><div class="card"><ul class="notes" style="margin:0 0 12px;padding-left:20px">${t.notes.map(n => `<li>${n}</li>`).join('')}</ul><p style="margin:0"><b>Common trap:</b> ${t.trap}</p></div>${(n => n ? `<p class="mut">Full notes with worked examples: <a href="${n.href}">${n.label}</a></p>` : '')(noteLink(t))}<a class="btn pri" href="#/practice/${id}">Practise 10 questions</a>`); },
     practice: id => {
       const w = weak(), T = byId[id] ? [id] : id === 'weak' && w.length ? w : act().map(t => t.id);
       quiz(byId[id] ? byId[id].name : id === 'weak' && w.length ? 'Weak topics' : 'Mixed practice', Gen.draw(T, 10, { seen: S.seen }), full => { if (!full) return; if (byId[id]) { S.done[id] = S.done[id] || today(); log('topic:' + id); } else log(id === 'weak' ? 'weak' : 'mixed'); }, '#/practice/' + id);
@@ -79,6 +82,20 @@
       const row = m => { const i = mockInfo(m); return `<div class="it"><span><b>${m.name}</b><br><span class="mut" style="font-size:.9rem">${i.n} questions · ${i.x} marks · ${m.min} min</span></span><button class="go ${m.area ? '' : 'pri'}" data-m="${m.id}">Start</button></div>`; };
       html(`<h1>Timed mocks</h1><p>${SITE.mockIntro}</p><div class="card"><table style="margin-top:0"><tr><th>Type</th><th>Correct</th><th>Wrong</th></tr><tr><td>MCQ, 1 mark</td><td>+1</td><td>−1/3</td></tr><tr><td>MCQ, 2 marks</td><td>+2</td><td>−2/3</td></tr><tr><td>MSQ or NAT</td><td>+1 or +2</td><td>0</td></tr></table><p style="margin:0">An MSQ scores only if you choose exactly the right options. Unanswered questions score 0.</p></div>
       ${list(SITE.mocks.filter(m => !m.area).map(row))}<h2>Section tests</h2>${list(SITE.mocks.filter(m => m.area && mockOn(m)).map(row))}${S.mocks.length ? `<h2>Past mocks</h2>${mockList()}` : ''}`, () => app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => start(mockById[b.dataset.m])));
+    },
+    notes: (id, anchor) => {
+      const x = artById[id];
+      if (!x) return html(`<h1>Notes</h1><p class="mut">Concept notes, formulas, worked examples and practice questions for every section. Each topic page links to the matching part.</p>${ART.map(a => `<h2><a href="#/notes/${a.id}">${a.title}</a></h2>${list(a.toc.filter(e => e[2] === 2).map(e => `<a href="#/notes/${a.id}/${e[0]}">${e[1]}</a>`))}`).join('')}`);
+      const i = ART.indexOf(x), pv = ART[i - 1], nx = ART[i + 1], toc = x.toc.filter(e => e[2] === 2 || x.toc.filter(f => f[2] === 2).length < 3), ts = x.area ? TOPICS.filter(t => t.area === x.area) : [];
+      html(`<p class="mut crumb"><a href="#/notes">Notes</a> › ${x.title}</p><h1>${x.title}</h1>
+      <details class="card toc" ${innerWidth > 900 ? 'open' : ''}><summary><b>On this page</b></summary><ol>${toc.map(e => `<li><a href="#/notes/${x.id}/${e[0]}">${e[1].replace(/^[0-9A-Z]+\.\d+\s/, '')}</a></li>`).join('')}</ol></details>
+      <article class="article">${x.html}</article>
+      ${ts.length ? `<h2>Practise this section</h2>${list(ts.map(t => `<a href="#/topic/${t.id}"><span class="tick ${S.done[t.id] ? 'on' : ''}">${S.done[t.id] ? '✓' : ''}</span>${t.name}<span class="r">${acc(t.id) === null ? 'Not started' : pct(acc(t.id)) + ' correct'}</span></a>`))}` : ''}
+      <div class="row sp pn">${pv ? `<a class="btn" href="#/notes/${pv.id}">← ${pv.title}</a>` : '<span></span>'}${nx ? `<a class="btn" href="#/notes/${nx.id}">${nx.title} →</a>` : ''}</div>`, () => {
+        app.querySelectorAll('.article a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+        if (anchor) { const el = document.getElementById(anchor); if (el) requestAnimationFrame(() => el.scrollIntoView()); }
+      });
+      return true;
     },
     progress: () => {
       const A = act(), tot = A.reduce((a, t) => { const x = S.stats[t.id]; return x ? [a[0] + x.n, a[1] + x.c] : a; }, [0, 0]);
@@ -170,7 +187,7 @@
     };
     draw();
   }
-  function route() { const [a, b] = location.hash.replace(/^#\/?/, '').split('/'), v = Object.hasOwn(V, a) ? a : ''; document.querySelectorAll('nav a').forEach(x => { const h = x.getAttribute('href').slice(2); if (h === (['topic', 'practice'].includes(v) ? 'topics' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); V[v](b); scrollTo(0, 0); }
+  function route() { const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/'), v = Object.hasOwn(V, a) ? a : ''; document.querySelectorAll('nav a').forEach(x => { const h = x.getAttribute('href').slice(2); if (h === (['topic', 'practice'].includes(v) ? 'topics' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); const keep = V[v](b, c); if (!(keep && c)) scrollTo(0, 0); }
   addEventListener('hashchange', route); addEventListener('keydown', e => { if (onKey && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) onKey(e); });
   route();
 })();
