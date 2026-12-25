@@ -37,7 +37,7 @@ for (const id in G.T) {
     const c = q.chk || {};
     if (c.py) ext.push({ kind: 'py', id, s, code: c.py, want: c.out });
     if (c.sql) ext.push({ kind: 'sql', id, s, code: c.sql, q: c.q, lo: q.lo, hi: q.hi });
-    if (G.T[id].bank && q.type === 'mcq' && /<pre><code>/.test(q.q) && /print/.test(q.q)) ext.push({ kind: 'py', id, s, code: unesc(q.q.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]), want: unesc(strip(q.o[q.a])) });
+    if (G.T[id].bank && q.type === 'mcq' && /<pre><code>/.test(q.q) && /print/.test(q.q)) ext.push({ kind: 'py', id, s, code: unesc(q.q.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]), want: unesc(strip(q.o[q.a].replace(/<br>/g, '\n'))) });
     if (c.g) { const { n: N, E, s: S, t } = c.g, d = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => i === j ? 0 : Infinity)); E.forEach(([a, b, w]) => { d[a][b] = Math.min(d[a][b], w); d[b][a] = Math.min(d[b][a], w); }); for (let k = 0; k < N; k++) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]); solved++; if (G.grade(q, String(d[S][t])) !== true) fail(id, s, q, 'Floyd says ' + d[S][t]); }
     if (c.dsep) { // independence checked numerically with random CPTs
       const { E, items } = c.dsep, par = [0, 1, 2, 3, 4].map(v => E.filter(e => e[1] === v).map(e => e[0]));
