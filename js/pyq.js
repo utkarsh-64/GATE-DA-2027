@@ -144,7 +144,7 @@
   for (const src of [more, D26b]) for (const t in src) { if (!src[t].length) continue; (P[t] = P[t] || []).push(...src[t]); }
   // Shown under each paper on the PYQs page
   const NOTES = {
-    'GATE DA 2026': 'All 54 subject questions except Q.42, whose official key (A) does not match the printed question. Q.1–Q.10 are General Aptitude.',
+    'GATE DA 2026': '54 of the 55 subject questions (Q.11–Q.65). Q.42 is left out because its official key (A) does not match the printed question. Q.1–Q.10 are General Aptitude.',
     'GATE DA 2024': 'Only Q.13, Q.17, Q.18 and Q.19 so far.'
   };
   if (typeof module !== 'undefined') module.exports = P; else { root.Gen.addPYQ(P); root.PYQ_NOTES = NOTES; }

@@ -123,3 +123,4 @@ mark{background:#ffe58a;color:#1a1a1a;border-radius:3px;padding:0 2px}
 .tag.pyq{background:var(--mark);color:#fff;margin-right:4px}
 .paper summary{cursor:pointer;color:var(--ac);margin-top:8px}.paper .list{margin-top:8px}.paper .row{flex-wrap:nowrap;align-items:flex-start}.paper .btn{flex:none}
 .qfig{display:block;max-width:100%;height:auto;margin:12px 0;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--line)}
+.qfig.qopt{margin:0;max-width:240px;padding:4px}

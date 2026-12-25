@@ -73,7 +73,7 @@ if (Object.keys(byId).length) console.log('failures by template:', JSON.stringif
 const AP = path.join(root, 'js/articles.js');
 if (fs.existsSync(AP)) { const ART = require(AP); TOPICS.forEach(t => { const a = ART.find(x => x.area === t.area), r = (SITE.refs || {})[t.id]; if (!a) { console.log('no notes article for area', t.area); bad++; } else if (!r || !a.toc.some(e => e[0] === 's' + r.replace('.', '-'))) { console.log('topic', t.id, 'has no matching notes section', r); bad++; } }); ART.forEach(a => { if (/github\.com/i.test(a.html)) { console.log('article', a.id, 'links to GitHub'); bad++; } if (/href="#(?!\/notes)/.test(a.html)) { console.log('article', a.id, 'has a hash link the router cannot follow'); bad++; } }); console.log(`${ART.length} notes articles, ${ART.reduce((s, a) => s + a.toc.filter(e => e[2] === 2).length, 0)} sections`); }
 else { console.log('missing js/articles.js'); bad++; }
-const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · Q')[0])).size} paper(s)`);
+const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · ')[0])).size} paper(s)`);
 const kinds = Object.keys(G.T).reduce((a, k) => { const q = G.make(k, 1); a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
 console.log(`${Object.keys(G.T).length} templates (${Object.entries(kinds).map(([k, v]) => v + ' ' + k.toUpperCase()).join(', ')}), ${n} questions built, ${solved} answers checked independently, ${bad} problems`);
 process.exit(bad ? 1 : 0);
