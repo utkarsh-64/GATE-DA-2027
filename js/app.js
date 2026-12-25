@@ -43,6 +43,10 @@
   const streak = () => { let n = 0, d = today(); if (!(S.log[d] || []).length) d = plus(d, -1); while ((S.log[d] || []).length) { n++; d = plus(d, -1); } return n; };
   const ring = (f, label) => { const r = 26, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="ring-bg"/><circle cx="32" cy="32" r="${r}" class="ring-fg" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, f))}"/><text x="32" y="37" text-anchor="middle">${label}</text></svg>`; };
   const toast = msg => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
+  // Previous-year questions: grouped by paper ("GATE DA 2024"), ordered by question number
+  const PYQ = Object.keys(Gen.T).filter(k => Gen.T[k].pyq).map(k => { const src = Gen.T[k].pyq, [paper, qn] = src.split(' · '); return { id: k, src, paper, qn: +(qn || '').replace(/\D/g, '') || 0, t: Gen.T[k].t, m: Gen.T[k].m }; });
+  const papers = () => { const g = {}; PYQ.filter(x => act().some(t => t.id === x.t)).forEach(x => (g[x.paper] = g[x.paper] || []).push(x)); return Object.entries(g).map(([name, xs]) => ({ name, slug: name.toLowerCase().replace(/^gate\s*/, '').replace(/[^a-z0-9]+/g, '-'), year: +(name.match(/\d{4}/) || [0])[0], xs: xs.sort((a, b) => a.qn - b.qn) })).sort((a, b) => b.year - a.year || a.name.localeCompare(b.name)); };
+  const pyqOf = tid => PYQ.filter(x => x.t === tid).sort((a, b) => a.src.localeCompare(b.src));
   const readFrac = x => { const n = h2s(x).length; return n ? (S.read[x.id] || []).filter(id => h2s(x).some(e => e[0] === id)).length / n : 0; };
 
   /* Plan: unfinished topics are spread over the first 55% of the days left, then mocks and revision. Recomputed daily. */
@@ -97,7 +101,7 @@
       const t = byId[id]; if (!t) return V.topics(); const a = area[t.area], ts = TOPICS.filter(x => x.area === t.area), k = ts.indexOf(t), pv = ts[k - 1], nx = ts[k + 1], nl = noteLink(t);
       html(`<p class="mut crumb"><a href="#/topics">Topics</a> › ${a.name}</p><h1>${t.name}</h1><p class="mut">${acc(id) === null ? 'Not practised yet' : `${S.stats[id].n} answered · ${pct(acc(id))} correct · ${Math.round(S.stats[id].t / S.stats[id].n)} s each`}${S.done[id] ? ' · <b class="v g">covered ✓</b>' : ''}</p>
       <div class="card"><h3 style="margin-top:0">Key points</h3><ul class="notes" style="margin:0 0 12px;padding-left:20px">${t.notes.map(n => `<li>${n}</li>`).join('')}</ul><p class="trap"><b>Common trap:</b> ${t.trap}</p></div>
-      <div class="row">${nl ? `<a class="btn" href="${nl.href}">📖 Read the full notes</a>` : ''}<a class="btn pri" href="#/practice/${id}">Practise 10 questions →</a></div>
+      <div class="row">${nl ? `<a class="btn" href="${nl.href}">📖 Read the full notes</a>` : ''}<a class="btn pri" href="#/practice/${id}">Practise 10 questions →</a>${pyqOf(id).length ? `<a class="btn" href="#/pyq/t-${id}">📝 ${pyqOf(id).length} previous-year question${pyqOf(id).length > 1 ? 's' : ''}</a>` : ''}</div>
       <div class="row sp pn">${pv ? `<a class="btn ghost" href="#/topic/${pv.id}">← ${pv.name}</a>` : '<span></span>'}${nx ? `<a class="btn ghost" href="#/topic/${nx.id}">${nx.name} →</a>` : ''}</div>`, () => {
         onKey = e => { if (e.key === 'ArrowLeft' && pv) location.hash = '#/topic/' + pv.id; if (e.key === 'ArrowRight' && nx) location.hash = '#/topic/' + nx.id; };
       });
@@ -105,6 +109,15 @@
     practice: id => {
       const w = weak(), T = byId[id] ? [id] : id === 'weak' && w.length ? w : act().map(t => t.id);
       quiz(byId[id] ? byId[id].name : id === 'weak' && w.length ? 'Weak topics' : 'Mixed practice', Gen.draw(T, 10, { seen: S.seen }), () => { if (byId[id]) { S.done[id] = S.done[id] || today(); log('topic:' + id); } else log(id === 'weak' ? 'weak' : 'mixed'); }, byId[id] ? '#/topic/' + id : '#/topics');
+    },
+    pyq: id => {
+      const ps = papers(), fresh = refs => refs.map(x => [x.id, 1]);
+      if (id && id.startsWith('t-') && byId[id.slice(2)]) { const t = byId[id.slice(2)]; return quiz(`Previous-year questions · ${t.name}`, fresh(pyqOf(t.id)), () => log('pyq'), '#/topic/' + t.id); }
+      const p = ps.find(x => x.slug === id); if (p) return quiz(p.name, fresh(p.xs), () => log('pyq'), '#/pyq');
+      if (id === 'all') return quiz('All previous-year questions', Gen.shuf(fresh(ps.flatMap(x => x.xs))), () => log('pyq'), '#/pyq');
+      const tried = x => S.seen[x.id] > 0, right = x => tried(x) && !S.wrong[x.id];
+      html(`<h1>Previous-year questions</h1><p class="mut">Questions from past GATE papers, with the year and question number on each. Options are in the official order and answers follow the official keys; the solutions are ours. Practise a paper in question order, or open a topic to see its PYQs.</p>
+      ${ps.length ? ps.map(p => { const by = {}; p.xs.forEach(x => { const a = byId[x.t].area; by[a] = (by[a] || 0) + 1; }); return `<div class="card paper"><div class="row sp"><span><b class="art-t">${p.name}</b><br><span class="mut small">${p.xs.length} question${p.xs.length > 1 ? 's' : ''} · ${p.xs.filter(tried).length} tried · ${Object.entries(by).map(([a, n]) => `${area[a].name} ${n}`).join(' · ')}</span></span><a class="btn pri" href="#/pyq/${p.slug}">Practise →</a></div><details><summary class="small">Questions</summary>${list(p.xs.map(x => `<a href="#/topic/${x.t}"><span class="tick ${right(x) ? 'on' : ''}">${right(x) ? '✓' : ''}</span>Q.${x.qn} · ${byId[x.t].name}<span class="r">${x.m} mark${x.m > 1 ? 's' : ''}</span></a>`))}</details></div>`; }).join('') + `<p class="row"><a class="btn" href="#/pyq/all">Mix all PYQs</a></p>` : '<p class="mut">No previous-year questions for your chosen sections yet.</p>'}`);
     },
     mistakes: () => {
       const n = due().length, all = Object.keys(S.wrong).length, soon = Object.values(S.wrong).filter(w => w.due > today()).sort((a, b) => a.due < b.due ? -1 : 1)[0];
@@ -185,7 +198,7 @@
     if (!ok) S.wrong[q.id] = { s: q.seed, b: 0, due: plus(today(), 1) };
     else if (w && w.due <= today()) { if (w.b >= 2) delete S.wrong[q.id]; else { w.b++; w.due = plus(today(), [1, 3, 7][w.b]); } }
   }
-  const tag = q => q.type === 'msq' ? '<span class="tag">MSQ · one or more correct</span>' : q.type === 'nat' ? '<span class="tag">NAT · type a number</span>' : '<span class="tag">MCQ · one correct</span>';
+  const tag = q => (q.src ? `<span class="tag pyq">PYQ · ${q.src}</span> ` : '') + (q.type === 'msq' ? '<span class="tag">MSQ · one or more correct</span>' : q.type === 'nat' ? '<span class="tag">NAT · type a number</span>' : '<span class="tag">MCQ · one correct</span>');
   const opts = (q, f) => q.type === 'nat' ? '' : `<div class="opts ${q.type === 'msq' ? 'multi' : ''}">${q.o.map((o, i) => `<button class="opt ${f(i)}" data-i="${i}" ${q.type === 'msq' ? `aria-pressed="${/sel/.test(f(i))}"` : ''}><span class="k">${LET[i]}</span><span>${o}</span></button>`).join('')}</div>`;
   const natBox = v => `<div class="nat"><label for="nat">Your answer</label><input id="nat" type="text" inputmode="decimal" autocomplete="off" value="${esc(v || '')}"></div>`;
   const shown = q => q.type === 'nat' ? `<b>${q.ans}</b>${q.lo !== q.hi ? ` <span class="mut">(accepted ${Gen.num(q.lo, 4)} to ${Gen.num(q.hi, 4)})</span>` : ''}` : q.type === 'msq' ? q.a.map(i => LET[i]).join(', ') : LET[q.a];

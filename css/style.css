@@ -120,3 +120,5 @@ mark{background:#ffe58a;color:#1a1a1a;border-radius:3px;padding:0 2px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:.92rem;transition:.25s;z-index:50;pointer-events:none;max-width:90vw}#toast.on{opacity:.95;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .art .row{flex-wrap:nowrap;align-items:flex-start}.art .ring{flex:none}
+.tag.pyq{background:var(--mark);color:#fff;margin-right:4px}
+.paper summary{cursor:pointer;color:var(--ac);margin-top:8px}.paper .list{margin-top:8px}.paper .row{flex-wrap:nowrap;align-items:flex-start}.paper .btn{flex:none}

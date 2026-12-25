@@ -66,9 +66,19 @@
       else T[id] = { t, m: r.m, bank: 1, f: () => NT(r.q, r.nat, r.s, { dp: r.dp, tol: r.tol, unit: r.unit }) };
     });
   }
+  // Previous-year questions keep the official option order (so they match the answer key) and carry their source.
+  // { m, src: 'GATE DA 2024 · Q.13', q, o: [A, B, C, D], a: index (MCQ) or [indices] (MSQ), s }   or   { m, src, q, nat: shown, lo, hi, s }
+  function addPYQ(b) {
+    for (const t in b) b[t].forEach(r => {
+      const id = 'pyq-' + r.src.toLowerCase().replace(/gate\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (T[id]) throw Error('duplicate PYQ ' + r.src);
+      const f = r.nat !== undefined ? () => ({ type: 'nat', q: r.q, ans: String(r.nat), lo: r.lo ?? +r.nat, hi: r.hi ?? +r.nat, s: r.s }) : Array.isArray(r.a) ? () => ({ type: 'msq', q: r.q, o: r.o.slice(), a: r.a.slice().sort(), s: r.s }) : () => ({ q: r.q, o: r.o.slice(), a: r.a, s: r.s });
+      T[id] = { t, m: r.m, bank: 1, pyq: r.src, f };
+    });
+  }
   // A bank MSQ keeps exactly its listed options; only their order changes
   function MSfixed(r) { const o = shuf(r.ok.concat(r.no)); if (o.length !== 4) throw Error('bank msq needs 4 options: ' + r.q); return { type: 'msq', q: r.q, o, a: r.ok.map(x => o.indexOf(x)).sort(), s: r.s }; }
-  function make(id, seed) { const e = T[id]; if (!e) return null; rnd = seeded(seed); try { return Object.assign({ id, seed, t: e.t, m: e.m, type: 'mcq' }, e.f()); } finally { rnd = Math.random; } }
+  function make(id, seed) { const e = T[id]; if (!e) return null; rnd = seeded(seed); try { return Object.assign({ id, seed, t: e.t, m: e.m, type: 'mcq' }, e.pyq ? { src: e.pyq } : {}, e.f()); } finally { rnd = Math.random; } }
   const newSeed = () => Math.floor(Math.random() * 2 ** 31);
   // Draw n refs from topics; no template repeats until every one is used. Bank items least recently seen come first.
   function draw(topics, n, o = {}) {
@@ -87,6 +97,6 @@
     if (q.type === 'nat') { const v = parseFloat(String(a).replace(/,/g, '')); return isFinite(v) && v >= q.lo - 1e-9 && v <= q.hi + 1e-9; }
     return a === q.a;
   }
-  const api = { T, make, draw, addBank, grade, def, N, X, Q, MS, NT, ri, R, pick, shuf, gcd, lcm, C, F, fr, num, round };
+  const api = { T, make, draw, addBank, addPYQ, grade, def, N, X, Q, MS, NT, ri, R, pick, shuf, gcd, lcm, C, F, fr, num, round };
   if (typeof module !== 'undefined') module.exports = api; else root.Gen = api;
 })(typeof self !== 'undefined' ? self : this);

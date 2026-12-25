@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..'), html = fs.readFileSync(path.join(root, 
 const G = require(path.join(root, 'js/gen.js'));
 [...html.matchAll(/src="(js\/q-[\w-]+\.js)"/g)].forEach(m => require(path.join(root, m[1])));
 const B = require(path.join(root, 'js/bank.js')); G.addBank(B);
+const PQ = path.join(root, 'js/pyq.js'); if (fs.existsSync(PQ)) G.addPYQ(require(PQ));
 const TOPICS = require(path.join(root, 'js/notes.js')), SITE = require(path.join(root, 'js/config.js'));
 const V = fs.existsSync(path.join(__dirname, 'solvers.js')) ? require('./solvers.js') : {};
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
@@ -32,6 +33,7 @@ for (const id in G.T) {
       if (q.type === 'mcq' && !(q.chk && q.chk.py) && isFinite(answer(q)) && q.o.filter(o => Math.abs(val(o) - answer(q)) < 1e-9).length > 1) fail(id, s, q, 'two equal options');
     }
     if (V[id]) { let want; try { want = V[id](q); } catch (e) { fail(id, s, q, "solver could not read the question: " + e.message); continue; } if (want !== null && want !== undefined) { solved++; const got = q.type === 'mcq' ? q.o[q.a] : q.type === 'nat' ? null : q.a.map(i => q.o[i]).sort().join('|'); const ok = q.type === 'nat' ? typeof want === 'number' && want >= q.lo - 1e-6 * Math.max(1, Math.abs(want)) && want <= q.hi + 1e-6 * Math.max(1, Math.abs(want)) : typeof want === 'number' ? Math.abs(val(got) - want) < 1e-6 : got === want; if (!ok) fail(id, s, q, `re-solved ${want}, site says ${q.type === 'nat' ? q.ans : got}`); } }
+    if (G.T[id].pyq && !/^GATE (DA|XE) \d{4} · (XE-[A-H] · )?Q\.\d+$/.test(q.src || '')) fail(id, s, q, 'bad PYQ source label ' + q.src);
     const c = q.chk || {};
     if (c.py) ext.push({ kind: 'py', id, s, code: c.py, want: c.out });
     if (c.sql) ext.push({ kind: 'sql', id, s, code: c.sql, q: c.q, lo: q.lo, hi: q.hi });
@@ -71,6 +73,7 @@ if (Object.keys(byId).length) console.log('failures by template:', JSON.stringif
 const AP = path.join(root, 'js/articles.js');
 if (fs.existsSync(AP)) { const ART = require(AP); TOPICS.forEach(t => { const a = ART.find(x => x.area === t.area), r = (SITE.refs || {})[t.id]; if (!a) { console.log('no notes article for area', t.area); bad++; } else if (!r || !a.toc.some(e => e[0] === 's' + r.replace('.', '-'))) { console.log('topic', t.id, 'has no matching notes section', r); bad++; } }); ART.forEach(a => { if (/github\.com/i.test(a.html)) { console.log('article', a.id, 'links to GitHub'); bad++; } if (/href="#(?!\/notes)/.test(a.html)) { console.log('article', a.id, 'has a hash link the router cannot follow'); bad++; } }); console.log(`${ART.length} notes articles, ${ART.reduce((s, a) => s + a.toc.filter(e => e[2] === 2).length, 0)} sections`); }
 else { console.log('missing js/articles.js'); bad++; }
+const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · Q')[0])).size} paper(s)`);
 const kinds = Object.keys(G.T).reduce((a, k) => { const q = G.make(k, 1); a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
 console.log(`${Object.keys(G.T).length} templates (${Object.entries(kinds).map(([k, v]) => v + ' ' + k.toUpperCase()).join(', ')}), ${n} questions built, ${solved} answers checked independently, ${bad} problems`);
 process.exit(bad ? 1 : 0);
