@@ -76,4 +76,14 @@ else { console.log('missing js/articles.js'); bad++; }
 const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · ')[0])).size} paper(s)`);
 const kinds = Object.keys(G.T).reduce((a, k) => { const q = G.make(k, 1); a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
 console.log(`${Object.keys(G.T).length} templates (${Object.entries(kinds).map(([k, v]) => v + ' ' + k.toUpperCase()).join(', ')}), ${n} questions built, ${solved} answers checked independently, ${bad} problems`);
+// ---- calculator engine ----
+{
+  const C = require('../js/calc.js'); let cb = 0;
+  const T = [['2+3×4', 14], ['2^3^2', 512], ['−2^2', -4], ['5!', 120], ['sin(30)', 0.5], ['sin(180)', 0], ['tan(45)', 1], ['ln(e)', 1], ['log(1000)', 3], ['log₂(8)', 3], ['27 yroot 3', 3], ['−8 yroot 3', -2], ['8 logbase 2', 3], ['17 mod 5', 2], ['50%', 0.5], ['6.02E23', 6.02e23], ['1.5E−3', 0.0015], ['2π', 2 * Math.PI], ['(1+2)(3+4)', 21], ['√(16)', 4], ['abs(−5)', 5], ['2^−1', 0.5], ['sin⁻¹(1)', 90], ['sin(30', 0.5], ['3^2!', 9], ['2×−3', -6]];
+  for (const [e, v] of T) { const r = C.evaluate(e, { deg: true }); if (Math.abs(r - v) > 1e-9 * Math.max(1, Math.abs(v))) { cb++; console.log('calc', e, r, v); } }
+  if (Math.abs(C.evaluate('sin(π÷2)', { deg: false }) - 1) > 1e-12) { cb++; console.log('calc rad'); }
+  for (const e of ['5÷0', 'tan(90)', 'ln(0)', '√(−4)', '2.5!', 'sin⁻¹(2)', '2++', '()', '3 mod 0']) try { C.evaluate(e, { deg: true }); cb++; console.log('calc: no error for', e); } catch (x) { if (!x.calc) { cb++; console.log('calc raw error', e); } }
+  if (cb) { console.log(cb + ' calculator problems'); bad += cb; } else console.log(`calculator: ${T.length + 10} checks passed`);
+}
+
 process.exit(bad ? 1 : 0);
